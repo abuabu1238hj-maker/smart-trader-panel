@@ -170,12 +170,16 @@
       outline: none;
     }
 
-    textarea {
+    textarea, input[type="datetime-local"] {
       background: var(--bg);
       border: 1px solid var(--line-soft);
       border-radius: 11px;
       padding: 10px 12px;
       resize: vertical;
+    }
+
+    input[type="datetime-local"]:focus, textarea:focus {
+      border-color: var(--gold);
     }
 
     .btn-paste {
@@ -299,6 +303,25 @@
       cursor: pointer;
     }
 
+    .config-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-clear {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .hidden { display: none; }
 
     /* Broadcast state */
@@ -348,7 +371,7 @@
     /* Red notice result */
     .badge-red {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--err-bg);
       border: 1px solid var(--err-line);
@@ -363,13 +386,33 @@
       border: 1px solid var(--err-line);
       border-right: 4px solid var(--err);
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 14px 18px;
       color: #fee2e2;
       font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.75;
-      white-space: pre-wrap;
+      line-height: 1.7;
       margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .alert-main {
+      white-space: pre-wrap;
+      max-width: 100%;
+    }
+
+    .alert-deadline {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fca5a5;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(239, 68, 68, 0.35);
+      width: 100%;
     }
 
     .rows {
@@ -425,8 +468,23 @@
         <span>إعداد إشعار المطلوب</span>
         <span class="step-meta">يُحفظ محلياً</span>
       </div>
-      <textarea id="noticeArea" rows="3" placeholder="اكتب المطلوب الذي سيظهر باللون الأحمر في شاشة المراجعة..."></textarea>
-      <button type="button" class="btn-primary" style="margin-top:10px" onclick="saveConfig()">حفظ الإشعار</button>
+
+      <div class="step-head" style="margin-top:4px">
+        <span>1. نص المطلوب</span>
+        <span class="step-meta">مطلوب</span>
+      </div>
+      <textarea id="noticeArea" rows="2" placeholder="مثال: أكمل إجراءات السحب الأساسية"></textarea>
+
+      <div class="step-head" style="margin-top:12px">
+        <span>2. المهلة (التاريخ والساعة)</span>
+        <span class="step-meta">اختياري</span>
+      </div>
+      <input type="datetime-local" id="deadlineInput" dir="ltr" />
+
+      <div class="config-actions">
+        <button type="button" class="btn-primary" onclick="saveConfig()">حفظ الإشعار</button>
+        <button type="button" class="btn-clear" onclick="clearDeadline()">مسح المهلة</button>
+      </div>
       <div class="saved" id="savedState">تم حفظ الإشعار بنجاح.</div>
     </section>
 
@@ -490,7 +548,11 @@
       <div style="text-align:center">
         <span class="badge-red">قيد المراجعة</span>
       </div>
-      <div class="alert-red" id="redAlert"></div>
+
+      <div class="alert-red" id="redAlert">
+        <div class="alert-main" id="redMain"></div>
+        <div class="alert-deadline hidden" id="redDeadline"></div>
+      </div>
 
       <div class="rows">
         <div class="row"><span>العملة</span><span class="val" id="outCoin"></span></div>
@@ -500,14 +562,15 @@
         <div class="row"><span>المعرّف</span><span class="val" id="outTx"></span></div>
       </div>
 
-      <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">إعادة فحص الشبكة</button>
-      <button type="button" class="btn-secondary" onclick="showForm()">العودة إلى نموذج السحب</button>
+      <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
+      <button type="button" class="btn-secondary" onclick="goHome()">العودة للصفحة الرئيسية</button>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "smart_trader_red_notice_v3";
-    const FALLBACK_NOTICE = "الطلب قيد المراجعة. يرجى استكمال المطلوب المحدد للمتابعة.";
+    const NOTICE_KEY = "smart_trader_red_notice_v4";
+    const DEADLINE_KEY = "smart_trader_red_deadline_v4";
+    const FALLBACK_NOTICE = "أكمل إجراءات السحب الأساسية";
 
     const ASSETS = {
       USDT: {
@@ -639,19 +702,46 @@
 
     function toggleConfig() {
       const panel = document.getElementById("configPanel");
-      document.getElementById("noticeArea").value = localStorage.getItem(STORAGE_KEY) || "";
+      document.getElementById("noticeArea").value = localStorage.getItem(NOTICE_KEY) || "";
+      document.getElementById("deadlineInput").value = localStorage.getItem(DEADLINE_KEY) || "";
       panel.classList.toggle("hidden");
+    }
+
+    function clearDeadline() {
+      document.getElementById("deadlineInput").value = "";
+      localStorage.removeItem(DEADLINE_KEY);
     }
 
     function saveConfig() {
       const txt = document.getElementById("noticeArea").value.trim();
-      localStorage.setItem(STORAGE_KEY, txt || FALLBACK_NOTICE);
+      const deadline = document.getElementById("deadlineInput").value.trim();
+
+      localStorage.setItem(NOTICE_KEY, txt || FALLBACK_NOTICE);
+      if (deadline) {
+        localStorage.setItem(DEADLINE_KEY, deadline);
+      } else {
+        localStorage.removeItem(DEADLINE_KEY);
+      }
+
       const state = document.getElementById("savedState");
       state.style.display = "block";
       setTimeout(() => {
         state.style.display = "none";
         document.getElementById("configPanel").classList.add("hidden");
       }, 800);
+    }
+
+    function formatDeadline(raw) {
+      if (!raw) return "";
+      const dt = new Date(raw);
+      if (Number.isNaN(dt.getTime())) return raw;
+      return dt.toLocaleString("ar-EG", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
     }
 
     function makeTx() {
@@ -707,8 +797,19 @@
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.remove("hidden");
 
-      document.getElementById("redAlert").textContent =
-        localStorage.getItem(STORAGE_KEY) || FALLBACK_NOTICE;
+      const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
+      const deadlineRaw = localStorage.getItem(DEADLINE_KEY) || "";
+      const deadlineEl = document.getElementById("redDeadline");
+
+      document.getElementById("redMain").textContent = mainText;
+      if (deadlineRaw) {
+        deadlineEl.textContent = `المهلة المحددة: ${formatDeadline(deadlineRaw)}`;
+        deadlineEl.classList.remove("hidden");
+      } else {
+        deadlineEl.textContent = "";
+        deadlineEl.classList.add("hidden");
+      }
+
       document.getElementById("outCoin").textContent = activeCoin;
       document.getElementById("outNet").textContent = activeNet;
       document.getElementById("outAmount").textContent = `${amt.toLocaleString()} ${activeCoin}`;
@@ -720,9 +821,11 @@
       document.getElementById("outTx").textContent = activeTx;
     }
 
-    function showForm() {
+    function goHome() {
       clearTimers();
       document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("broadcastPanel").classList.add("hidden");
+      document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.remove("hidden");
     }
 
@@ -731,4 +834,4 @@
     refreshBalance();
   </script>
 </body>
-  </html>
+</html>

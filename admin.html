@@ -846,6 +846,12 @@
     let timerId = null;
     let redirectId = null;
 
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     function syncHeader(mode) {
       const noticeBtn = document.getElementById("topNoticeBtn");
       const backBtn = document.getElementById("topBackBtn");

@@ -3,18 +3,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة تحكم المتداول الذكي</title>
+  <title>Smart Trader | Withdrawal</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
-    .card { max-width: 640px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 20px; }
-    h1 { margin: 0 0 8px; font-size: 20px; }
-    p { color: #cbd5e1; line-height: 1.6; }
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3d26b;
+      --text: #f5f7fa;
+      --muted: #9aa4b2;
+      --input-bg: #0e131b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b1710 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(19, 24, 34, 0.95));
+      border: 1px solid var(--card-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .settings-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--card-border);
+      color: var(--gold-light);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .paste-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--card-border);
+      color: var(--gold-light);
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: transparent;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Notice settings panel */
+    .notice-setup {
+      margin-bottom: 16px;
+    }
+
+    .saved-hint {
+      font-size: 12px;
+      color: #6ee7b7;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Review screen */
+    .review-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .spinner-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--gold-light);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+    }
+
+    .review-status {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .notice-banner {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .summary {
+      background: var(--input-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .summary span:last-child {
+      color: var(--text);
+      direction: ltr;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>لوحة تحكم المتداول الذكي</h1>
-    <p>تم نشر واجهة الإدارة عبر GitHub Pages. استبدل هذا الملف بنسخة <code>admin.html</code> الكاملة من مشروعك.</p>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Smart Trader</h1>
+      </div>
+      <button type="button" class="settings-btn" onclick="toggleSetup()">إشعار المطلوب</button>
+    </div>
+
+    <!-- Setup notice card (pre-fill before withdrawal) -->
+    <div class="card notice-setup hidden" id="setupCard">
+      <div class="card-title">إعداد إشعار المطلوب المسبق</div>
+      <div class="field">
+        <label for="noticeInput">اكتب الإشعار الذي سيظهر تلقائياً بعد الضغط على «سحب»:</label>
+        <textarea id="noticeInput" rows="3" placeholder="مثال: طلب السحب قيد المراجعة الآن، يرجى الانتظار..."></textarea>
+      </div>
+      <button type="button" class="primary-btn" onclick="saveNotice()">حفظ الإشعار</button>
+      <div class="saved-hint" id="savedHint">تم حفظ الإشعار بنجاح</div>
+    </div>
+
+    <!-- Withdrawal form -->
+    <div class="card" id="withdrawCard">
+      <div class="card-title">قسم السحب</div>
+
+      <div class="field">
+        <label for="addressInput">العنوان</label>
+        <div class="input-row">
+          <input type="text" id="addressInput" placeholder="ألصق عنوان السحب هنا" dir="ltr" />
+          <button type="button" class="paste-btn" onclick="pasteAddress()">لصق</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amountInput">المبلغ</label>
+        <input type="number" id="amountInput" placeholder="أدخل المبلغ" min="0" step="any" dir="ltr" />
+      </div>
+
+      <button type="button" class="primary-btn" onclick="submitWithdraw()">سحب</button>
+    </div>
+
+    <!-- Review result card -->
+    <div class="card hidden" id="reviewCard">
+      <div class="review-box">
+        <div class="spinner-wrap">⏳</div>
+        <div class="review-status">قيد المراجعة</div>
+        <div class="notice-banner" id="noticeDisplay"></div>
+        <div class="summary">
+          <div><span>المبلغ:</span><span id="summaryAmount"></span></div>
+          <div><span>العنوان:</span><span id="summaryAddress"></span></div>
+        </div>
+        <button type="button" class="secondary-btn" onclick="resetForm()">رجوع</button>
+      </div>
+    </div>
   </div>
+
+  <script>
+    const NOTICE_KEY = "smart_trader_required_notice";
+    const DEFAULT_NOTICE = "تم استلام طلب السحب بنجاح وهو الآن قيد المراجعة.";
+
+    function getSavedNotice() {
+      return localStorage.getItem(NOTICE_KEY) || DEFAULT_NOTICE;
+    }
+
+    function toggleSetup() {
+      const card = document.getElementById("setupCard");
+      const input = document.getElementById("noticeInput");
+      input.value = localStorage.getItem(NOTICE_KEY) || "";
+      card.classList.toggle("hidden");
+    }
+
+    function saveNotice() {
+      const val = document.getElementById("noticeInput").value.trim();
+      localStorage.setItem(NOTICE_KEY, val || DEFAULT_NOTICE);
+      const hint = document.getElementById("savedHint");
+      hint.style.display = "block";
+      setTimeout(() => {
+        hint.style.display = "none";
+        document.getElementById("setupCard").classList.add("hidden");
+      }, 900);
+    }
+
+    async function pasteAddress() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById("addressInput").value = text.trim();
+        }
+      } catch (e) {
+        document.getElementById("addressInput").focus();
+      }
+    }
+
+    function submitWithdraw() {
+      const address = document.getElementById("addressInput").value.trim();
+      const amount = document.getElementById("amountInput").value.trim();
+
+      if (!address) {
+        alert("يرجى لصق العنوان أولاً.");
+        return;
+      }
+      if (!amount || Number(amount) <= 0) {
+        alert("يرجى تحديد مبلغ صحيح.");
+        return;
+      }
+
+      document.getElementById("summaryAddress").textContent = address;
+      document.getElementById("summaryAmount").textContent = amount;
+      document.getElementById("noticeDisplay").textContent = getSavedNotice();
+
+      document.getElementById("setupCard").classList.add("hidden");
+      document.getElementById("withdrawCard").classList.add("hidden");
+      document.getElementById("reviewCard").classList.remove("hidden");
+    }
+
+    function resetForm() {
+      document.getElementById("reviewCard").classList.add("hidden");
+      document.getElementById("withdrawCard").classList.remove("hidden");
+    }
+  </script>
 </body>
 </html>

@@ -19,6 +19,8 @@
       --err: #ef4444;
       --err-bg: rgba(239, 68, 68, 0.14);
       --err-line: rgba(239, 68, 68, 0.45);
+      --warn-bg: rgba(244, 213, 109, 0.16);
+      --warn-line: rgba(244, 213, 109, 0.65);
     }
 
     * {
@@ -46,7 +48,7 @@
 
     .header {
       display: grid;
-      grid-template-columns: 76px 1fr 76px;
+      grid-template-columns: 82px 1fr 82px;
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
@@ -361,7 +363,7 @@
 
     .hidden { display: none !important; }
 
-    /* Broadcast state */
+    /* Broadcast / Execution state */
     .center { text-align: center; padding: 14px 4px; }
 
     .spinner {
@@ -405,6 +407,20 @@
       text-overflow: ellipsis;
     }
 
+    .confirm-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-right: 4px solid var(--gold-hi);
+      color: var(--gold-hi);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.5;
+    }
+
     /* Red notice result */
     .badge-red {
       display: inline-block;
@@ -428,27 +444,22 @@
       margin-bottom: 14px;
     }
 
-    .alert-inner {
-      display: grid;
-      grid-template-columns: 1fr;
+    .alert-stack {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
+      justify-content: center;
       gap: 8px;
-    }
-
-    .alert-inner.has-deadline {
-      grid-template-columns: 1.25fr 0.95fr;
     }
 
     .alert-subbox {
       width: 100%;
-      min-height: 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-radius: 9px;
       border: 1px solid rgba(239, 68, 68, 0.35);
       background: rgba(10, 12, 18, 0.35);
@@ -456,29 +467,28 @@
     }
 
     .alert-subbox.req {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 1.65;
       white-space: pre-wrap;
     }
 
-    .alert-inner:not(.has-deadline) .alert-subbox.req {
+    .alert-stack:not(.has-deadline) .alert-subbox.req {
       border: none;
       background: transparent;
-      min-height: 0;
       padding: 4px 8px;
     }
 
     .alert-subbox.time {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #fecaca;
-      gap: 3px;
+      gap: 2px;
     }
 
     .alert-sublabel {
-      font-size: 10px;
+      font-size: 10.5px;
       color: #fca5a5;
       font-weight: 600;
     }
@@ -659,16 +669,19 @@
       </div>
 
       <div class="hint" id="formHint"></div>
-      <button type="button" class="btn-primary" onclick="beginBroadcast()">متابعة وبث السحب</button>
+      <button type="button" class="btn-primary" onclick="beginBroadcast()">متابعة السحب</button>
     </section>
 
     <section class="panel hidden" id="broadcastPanel">
       <div class="center">
         <div class="spinner"></div>
-        <div style="font-size:16px;font-weight:800;color:var(--gold-hi)">جاري بث المعاملة على الشبكة</div>
+        <div style="font-size:16px;font-weight:800;color:var(--gold-hi)">جاري تنفيذ المعاملة على الشبكة</div>
         <div class="step-meta" style="margin-top:5px" id="stepStatus">التحقق من العقد وتأكيد الكتل (0/12)</div>
         <div class="bar"><i id="progressFill"></i></div>
         <div class="tx-code" id="txPreview">TxHash: 0x0000...0000</div>
+        <div class="confirm-banner hidden" id="confirmBanner">
+          تأكيد — تم اكتمال التحقق من الكتل، جاري الانتقال لصفحة المراجعة...
+        </div>
       </div>
     </section>
 
@@ -678,10 +691,10 @@
       </div>
 
       <div class="alert-red" id="redAlert">
-        <div class="alert-inner" id="redAlertInner">
+        <div class="alert-stack" id="redAlertStack">
           <div class="alert-subbox req" id="redMain"></div>
           <div class="alert-subbox time hidden" id="redDeadline">
-            <span class="alert-sublabel">المهلة</span>
+            <span class="alert-sublabel">المهلة المحددة</span>
             <span id="redDeadlineVal"></span>
           </div>
         </div>
@@ -766,6 +779,7 @@
     let activeTx = "";
     let currentAddr = "";
     let timerId = null;
+    let redirectId = null;
 
     function syncHeader(mode) {
       const noticeBtn = document.getElementById("topNoticeBtn");
@@ -783,7 +797,7 @@
       } else {
         noticeBtn.classList.add("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = "Escrow";
+        tag.textContent = "On-Chain";
       }
     }
 
@@ -791,6 +805,10 @@
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
+      }
+      if (redirectId) {
+        clearTimeout(redirectId);
+        redirectId = null;
       }
     }
 
@@ -965,6 +983,7 @@
       document.getElementById("formPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.remove("hidden");
+      document.getElementById("confirmBanner").classList.add("hidden");
 
       document.getElementById("txPreview").textContent = `TxHash: ${activeTx}`;
       const fill = document.getElementById("progressFill");
@@ -979,8 +998,12 @@
         fill.style.width = `${(blocks / 12) * 100}%`;
         status.textContent = `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
         if (blocks >= 12) {
-          clearTimers();
-          showResult(addr, amt);
+          clearInterval(timerId);
+          timerId = null;
+          document.getElementById("confirmBanner").classList.remove("hidden");
+          redirectId = setTimeout(() => {
+            showResult(addr, amt);
+          }, 1500);
         }
       }, 500);
     }
@@ -992,7 +1015,7 @@
 
       const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
       const deadlineRaw = localStorage.getItem(DEADLINE_KEY) || "";
-      const alertInner = document.getElementById("redAlertInner");
+      const alertStack = document.getElementById("redAlertStack");
       const deadlineBox = document.getElementById("redDeadline");
       const deadlineVal = document.getElementById("redDeadlineVal");
 
@@ -1000,11 +1023,11 @@
       if (deadlineRaw) {
         deadlineVal.textContent = formatDeadline(deadlineRaw);
         deadlineBox.classList.remove("hidden");
-        alertInner.classList.add("has-deadline");
+        alertStack.classList.add("has-deadline");
       } else {
         deadlineVal.textContent = "";
         deadlineBox.classList.add("hidden");
-        alertInner.classList.remove("has-deadline");
+        alertStack.classList.remove("has-deadline");
       }
 
       document.getElementById("caseCode").textContent = makeCaseRef();
@@ -1039,4 +1062,4 @@
     syncHeader("form");
   </script>
 </body>
-</html>
+  </html>

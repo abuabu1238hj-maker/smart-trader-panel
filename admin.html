@@ -45,58 +45,95 @@
     }
 
     .header {
-      display: flex;
+      display: grid;
+      grid-template-columns: 76px 1fr 76px;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 15px;
+      gap: 8px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: var(--panel);
       border: 1px solid var(--line);
       margin-bottom: 12px;
     }
 
-    .brand {
+    .header-side-start {
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: flex-start;
+    }
+
+    .header-side-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .brand-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       direction: ltr;
+      text-align: center;
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--gold-hi);
-      box-shadow: 0 0 10px rgba(244, 213, 109, 0.7);
+      box-shadow: 0 0 8px rgba(244, 213, 109, 0.7);
+      flex-shrink: 0;
     }
 
     .brand-name {
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       color: var(--gold-hi);
+      white-space: nowrap;
     }
 
     .tag {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--line-soft);
       background: var(--panel-2);
+      white-space: nowrap;
     }
 
     .btn-config {
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid var(--line);
       color: var(--gold-hi);
-      padding: 7px 11px;
+      padding: 6px 9px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .btn-back-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-soft);
+      color: var(--ink);
+      padding: 6px 9px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-back-icon:hover {
+      border-color: var(--line);
+      color: var(--gold-hi);
     }
 
     .panel {
@@ -322,7 +359,7 @@
       white-space: nowrap;
     }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     /* Broadcast state */
     .center { text-align: center; padding: 14px 4px; }
@@ -386,37 +423,90 @@
       border: 1px solid var(--err-line);
       border-right: 4px solid var(--err);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px;
       color: #fee2e2;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.7;
       margin-bottom: 14px;
+    }
+
+    .alert-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .alert-inner.has-deadline {
+      grid-template-columns: 1.25fr 0.95fr;
+    }
+
+    .alert-subbox {
+      width: 100%;
+      min-height: 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(10, 12, 18, 0.35);
       overflow-wrap: anywhere;
     }
 
-    .alert-main {
+    .alert-subbox.req {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
       white-space: pre-wrap;
-      max-width: 100%;
     }
 
-    .alert-deadline {
-      font-size: 12px;
-      font-weight: 600;
+    .alert-inner:not(.has-deadline) .alert-subbox.req {
+      border: none;
+      background: transparent;
+      min-height: 0;
+      padding: 4px 8px;
+    }
+
+    .alert-subbox.time {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fecaca;
+      gap: 3px;
+    }
+
+    .alert-sublabel {
+      font-size: 10px;
       color: #fca5a5;
-      padding-top: 4px;
-      border-top: 1px dashed rgba(239, 68, 68, 0.35);
-      width: 100%;
+      font-weight: 600;
+    }
+
+    .details-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+
+    .details-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold-hi);
+      letter-spacing: 0.2px;
+    }
+
+    .details-case {
+      font-size: 11px;
+      color: var(--muted);
+      direction: ltr;
     }
 
     .rows {
       background: var(--bg);
+      border: 1px solid var(--line-soft);
       border-radius: 12px;
       padding: 6px 12px;
       font-size: 12.5px;
@@ -434,14 +524,42 @@
     .row:last-child { border-bottom: none; }
     .row span:first-child { color: var(--muted); white-space: nowrap; }
 
+    .val-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 72%;
+      min-width: 0;
+    }
+
     .val {
       color: var(--ink);
       font-weight: 600;
       direction: ltr;
-      max-width: 68%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .mini-copy {
+      background: var(--panel-2);
+      border: 1px solid var(--line-soft);
+      color: var(--gold-hi);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .audit-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 2px;
     }
 
     .saved {
@@ -455,12 +573,22 @@
 <body>
   <main class="wrap">
     <header class="header">
-      <div class="brand">
+      <div class="header-side-start">
+        <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إشعار المطلوب</button>
+        <button type="button" class="btn-back-icon hidden" id="topBackBtn" onclick="goHome()" title="العودة للمحفظة">
+          <span>→</span>
+          <span>المحفظة</span>
+        </button>
+      </div>
+
+      <div class="brand-center">
         <span class="dot"></span>
         <span class="brand-name">Smart Trader</span>
-        <span class="tag">On-Chain</span>
       </div>
-      <button type="button" class="btn-config" onclick="toggleConfig()">إشعار المطلوب</button>
+
+      <div class="header-side-end">
+        <span class="tag" id="headerTag">On-Chain</span>
+      </div>
     </header>
 
     <section class="panel hidden" id="configPanel">
@@ -550,16 +678,43 @@
       </div>
 
       <div class="alert-red" id="redAlert">
-        <div class="alert-main" id="redMain"></div>
-        <div class="alert-deadline hidden" id="redDeadline"></div>
+        <div class="alert-inner" id="redAlertInner">
+          <div class="alert-subbox req" id="redMain"></div>
+          <div class="alert-subbox time hidden" id="redDeadline">
+            <span class="alert-sublabel">المهلة</span>
+            <span id="redDeadlineVal"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-bar">
+        <span class="details-title">تفاصيل السحب</span>
+        <span class="details-case" id="caseCode">REF #ST-0000</span>
       </div>
 
       <div class="rows">
         <div class="row"><span>العملة</span><span class="val" id="outCoin"></span></div>
         <div class="row"><span>الشبكة</span><span class="val" id="outNet"></span></div>
         <div class="row"><span>المبلغ</span><span class="val" id="outAmount"></span></div>
-        <div class="row"><span>العنوان</span><span class="val" id="outAddr"></span></div>
-        <div class="row"><span>المعرّف</span><span class="val" id="outTx"></span></div>
+        <div class="row">
+          <span>العنوان</span>
+          <span class="val-group">
+            <span class="val" id="outAddr"></span>
+            <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
+          </span>
+        </div>
+        <div class="row">
+          <span>المعرّف</span>
+          <span class="val-group">
+            <span class="val" id="outTx"></span>
+            <button type="button" class="mini-copy" onclick="copyText(activeTx, this)">نسخ</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="audit-foot">
+        <span>حالة الفحص: مقيد بالمتطلبات</span>
+        <span id="auditTime">--:--</span>
       </div>
 
       <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
@@ -609,7 +764,28 @@
     let activeCoin = "USDT";
     let activeNet = "TRC20";
     let activeTx = "";
+    let currentAddr = "";
     let timerId = null;
+
+    function syncHeader(mode) {
+      const noticeBtn = document.getElementById("topNoticeBtn");
+      const backBtn = document.getElementById("topBackBtn");
+      const tag = document.getElementById("headerTag");
+
+      if (mode === "form") {
+        noticeBtn.classList.remove("hidden");
+        backBtn.classList.add("hidden");
+        tag.textContent = "On-Chain";
+      } else if (mode === "broadcast") {
+        noticeBtn.classList.add("hidden");
+        backBtn.classList.add("hidden");
+        tag.textContent = "Sync";
+      } else {
+        noticeBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+        tag.textContent = "Escrow";
+      }
+    }
 
     function clearTimers() {
       if (timerId) {
@@ -700,6 +876,16 @@
       }
     }
 
+    async function copyText(text, btn) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = "تم";
+        setTimeout(() => { btn.textContent = prev; }, 900);
+      } catch {}
+    }
+
     function toggleConfig() {
       const panel = document.getElementById("configPanel");
       document.getElementById("noticeArea").value = localStorage.getItem(NOTICE_KEY) || "";
@@ -749,6 +935,10 @@
       return `0x${hex()}${hex()}...${hex()}${hex()}`;
     }
 
+    function makeCaseRef() {
+      return `REF #ST-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
     function beginBroadcast() {
       clearTimers();
       const addr = document.getElementById("addressInput").value.trim();
@@ -768,7 +958,9 @@
       hint.textContent = "";
       hint.className = "hint";
 
+      currentAddr = addr;
       activeTx = makeTx();
+      syncHeader("broadcast");
       document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
@@ -794,22 +986,28 @@
     }
 
     function showResult(addr, amt) {
+      syncHeader("result");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.remove("hidden");
 
       const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
       const deadlineRaw = localStorage.getItem(DEADLINE_KEY) || "";
-      const deadlineEl = document.getElementById("redDeadline");
+      const alertInner = document.getElementById("redAlertInner");
+      const deadlineBox = document.getElementById("redDeadline");
+      const deadlineVal = document.getElementById("redDeadlineVal");
 
       document.getElementById("redMain").textContent = mainText;
       if (deadlineRaw) {
-        deadlineEl.textContent = `المهلة المحددة: ${formatDeadline(deadlineRaw)}`;
-        deadlineEl.classList.remove("hidden");
+        deadlineVal.textContent = formatDeadline(deadlineRaw);
+        deadlineBox.classList.remove("hidden");
+        alertInner.classList.add("has-deadline");
       } else {
-        deadlineEl.textContent = "";
-        deadlineEl.classList.add("hidden");
+        deadlineVal.textContent = "";
+        deadlineBox.classList.add("hidden");
+        alertInner.classList.remove("has-deadline");
       }
 
+      document.getElementById("caseCode").textContent = makeCaseRef();
       document.getElementById("outCoin").textContent = activeCoin;
       document.getElementById("outNet").textContent = activeNet;
       document.getElementById("outAmount").textContent = `${amt.toLocaleString()} ${activeCoin}`;
@@ -818,11 +1016,17 @@
       addrEl.textContent = addr;
       addrEl.title = addr;
 
-      document.getElementById("outTx").textContent = activeTx;
+      const txEl = document.getElementById("outTx");
+      txEl.textContent = activeTx;
+      txEl.title = activeTx;
+
+      document.getElementById("auditTime").textContent =
+        new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     }
 
     function goHome() {
       clearTimers();
+      syncHeader("form");
       document.getElementById("resultPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("configPanel").classList.add("hidden");
@@ -832,6 +1036,7 @@
     renderCoins();
     renderNets();
     refreshBalance();
+    syncHeader("form");
   </script>
 </body>
 </html>

@@ -3,36 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Trader | Withdrawal</title>
+  <title>Smart Trader | On-Chain Withdrawal</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131822;
-      --card-border: rgba(212, 175, 55, 0.25);
+      --bg: #07090e;
+      --panel: #10141d;
+      --panel-2: #161b26;
+      --line: rgba(212, 175, 55, 0.22);
+      --line-soft: rgba(255, 255, 255, 0.08);
       --gold: #d4af37;
-      --gold-light: #f3d26b;
-      --text: #f5f7fa;
-      --muted: #9aa4b2;
-      --input-bg: #0e131b;
+      --gold-hi: #f4d56d;
+      --ink: #f5f7fa;
+      --muted: #98a2b3;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-line: rgba(239, 68, 68, 0.45);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #1b1710 0%, var(--bg) 55%);
-      color: var(--text);
       min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--ink);
       display: flex;
       justify-content: center;
-      padding: 20px 14px 40px;
+      padding: 16px 12px 36px;
     }
 
-    .container {
+    .wrap {
       width: 100%;
       max-width: 440px;
     }
@@ -41,339 +48,687 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(19, 24, 34, 0.95));
-      border: 1px solid var(--card-border);
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       direction: ltr;
     }
 
-    .brand-dot {
-      width: 12px;
-      height: 12px;
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+      background: var(--gold-hi);
+      box-shadow: 0 0 10px rgba(244, 213, 109, 0.7);
     }
 
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--gold-hi);
     }
 
-    .settings-btn {
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+    }
+
+    .btn-config {
       background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--card-border);
-      color: var(--gold-light);
-      padding: 7px 12px;
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      color: var(--gold-hi);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
       font-size: 13px;
+      font-weight: 700;
+    }
+
+    .step-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .grid-coins {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .coin {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .coin.active {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #090c12;
+      border-color: transparent;
     }
 
     .field {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .input-row {
       display: flex;
+      align-items: center;
       gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      padding: 3px 10px;
+    }
+
+    .field:focus-within {
+      border-color: var(--gold);
     }
 
     input, textarea {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-size: 14px;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      padding: 10px 4px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--gold);
+    textarea {
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      padding: 10px 12px;
+      resize: vertical;
     }
 
-    .paste-btn {
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--card-border);
-      color: var(--gold-light);
-      padding: 0 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+    .btn-paste {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--gold-hi);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
       white-space: nowrap;
+    }
+
+    .hint {
+      min-height: 18px;
+      font-size: 11.5px;
+      margin: 6px 0 14px;
+      color: var(--muted);
+    }
+
+    .hint.ok { color: var(--ok); }
+    .hint.err { color: #fca5a5; }
+
+    .grid-nets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+
+    .net {
+      text-align: right;
+      padding: 9px;
+      border-radius: 11px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
       cursor: pointer;
     }
 
-    .primary-btn {
+    .net.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .net strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold-hi);
+    }
+
+    .net span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pcts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .pct {
+      padding: 7px 0;
+      border-radius: 8px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pct:hover {
+      color: var(--gold-hi);
+      border-color: var(--line);
+    }
+
+    .summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .summary-box strong {
+      color: var(--gold-hi);
+      direction: ltr;
+    }
+
+    .btn-primary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #111;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #090c12;
+      font-size: 14.5px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
     }
 
-    .primary-btn:active {
-      transform: scale(0.99);
-    }
-
-    .secondary-btn {
+    .btn-secondary {
       width: 100%;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gold-light);
+      padding: 11px;
+      margin-top: 8px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
       background: transparent;
-      border: 1px solid var(--card-border);
+      color: var(--gold-hi);
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .hidden {
-      display: none;
-    }
+    .hidden { display: none; }
 
-    /* Notice settings panel */
-    .notice-setup {
-      margin-bottom: 16px;
-    }
+    /* Broadcast state */
+    .center { text-align: center; padding: 14px 4px; }
 
-    .saved-hint {
-      font-size: 12px;
-      color: #6ee7b7;
-      margin-top: 8px;
-      display: none;
-    }
-
-    /* Review screen */
-    .review-box {
-      text-align: center;
-      padding: 10px 4px;
-    }
-
-    .spinner-wrap {
+    .spinner {
       width: 68px;
       height: 68px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: rgba(212, 175, 55, 0.12);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: var(--gold-light);
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+      border: 3px solid rgba(212, 175, 55, 0.18);
+      border-top-color: var(--gold-hi);
+      animation: rot 0.9s linear infinite;
     }
 
-    .review-status {
-      font-size: 18px;
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+      transition: width 0.35s ease;
+    }
+
+    .tx-code {
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      direction: ltr;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Red notice result */
+    .badge-red {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-line);
+      color: #fecaca;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--gold-light);
       margin-bottom: 12px;
     }
 
-    .notice-banner {
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--card-border);
+    .alert-red {
+      background: var(--err-bg);
+      border: 1px solid var(--err-line);
+      border-right: 4px solid var(--err);
       border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text);
-      margin-bottom: 14px;
+      padding: 13px 14px;
+      color: #fee2e2;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.75;
       white-space: pre-wrap;
+      margin-bottom: 14px;
     }
 
-    .summary {
-      background: var(--input-bg);
+    .rows {
+      background: var(--bg);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--muted);
-      text-align: right;
+      padding: 6px 12px;
+      font-size: 12.5px;
     }
 
-    .summary div {
+    .row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      padding: 4px 0;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-soft);
     }
 
-    .summary span:last-child {
-      color: var(--text);
+    .row:last-child { border-bottom: none; }
+    .row span:first-child { color: var(--muted); white-space: nowrap; }
+
+    .val {
+      color: var(--ink);
+      font-weight: 600;
       direction: ltr;
-      word-break: break-all;
+      max-width: 68%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ok);
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <div class="header">
+  <main class="wrap">
+    <header class="header">
       <div class="brand">
-        <span class="brand-dot"></span>
-        <h1>Smart Trader</h1>
+        <span class="dot"></span>
+        <span class="brand-name">Smart Trader</span>
+        <span class="tag">On-Chain</span>
       </div>
-      <button type="button" class="settings-btn" onclick="toggleSetup()">إشعار المطلوب</button>
-    </div>
+      <button type="button" class="btn-config" onclick="toggleConfig()">إشعار المطلوب</button>
+    </header>
 
-    <!-- Setup notice card (pre-fill before withdrawal) -->
-    <div class="card notice-setup hidden" id="setupCard">
-      <div class="card-title">إعداد إشعار المطلوب المسبق</div>
+    <section class="panel hidden" id="configPanel">
+      <div class="step-head">
+        <span>إعداد إشعار المطلوب</span>
+        <span class="step-meta">يُحفظ محلياً</span>
+      </div>
+      <textarea id="noticeArea" rows="3" placeholder="اكتب المطلوب الذي سيظهر باللون الأحمر في شاشة المراجعة..."></textarea>
+      <button type="button" class="btn-primary" style="margin-top:10px" onclick="saveConfig()">حفظ الإشعار</button>
+      <div class="saved" id="savedState">تم حفظ الإشعار بنجاح.</div>
+    </section>
+
+    <section class="panel" id="formPanel">
+      <div class="step-head">
+        <span>1. اختيار العملة</span>
+        <span class="step-meta" id="coinMeta">USDT</span>
+      </div>
+      <div class="grid-coins" id="coinsBox"></div>
+
+      <div class="step-head">
+        <span>2. عنوان المحفظة</span>
+        <span class="step-meta">Destination</span>
+      </div>
       <div class="field">
-        <label for="noticeInput">اكتب الإشعار الذي سيظهر تلقائياً بعد الضغط على «سحب»:</label>
-        <textarea id="noticeInput" rows="3" placeholder="مثال: طلب السحب قيد المراجعة الآن، يرجى الانتظار..."></textarea>
+        <input type="text" id="addressInput" dir="ltr" placeholder="أدخل عنوان الاستلام" oninput="checkAddress()" />
+        <button type="button" class="btn-paste" onclick="pasteAddr()">لصق</button>
       </div>
-      <button type="button" class="primary-btn" onclick="saveNotice()">حفظ الإشعار</button>
-      <div class="saved-hint" id="savedHint">تم حفظ الإشعار بنجاح</div>
-    </div>
+      <div class="hint" id="addressHint"></div>
 
-    <!-- Withdrawal form -->
-    <div class="card" id="withdrawCard">
-      <div class="card-title">قسم السحب</div>
+      <div class="step-head">
+        <span>3. شبكة التحويل</span>
+        <span class="step-meta" id="netMeta">TRC20</span>
+      </div>
+      <div class="grid-nets" id="netsBox"></div>
 
+      <div class="step-head">
+        <span>4. مبلغ السحب</span>
+        <span class="step-meta" id="balanceMeta">الرصيد: 100,000 USDT</span>
+      </div>
       <div class="field">
-        <label for="addressInput">العنوان</label>
-        <div class="input-row">
-          <input type="text" id="addressInput" placeholder="ألصق عنوان السحب هنا" dir="ltr" />
-          <button type="button" class="paste-btn" onclick="pasteAddress()">لصق</button>
-        </div>
+        <input type="number" id="amountInput" dir="ltr" min="0" step="any" placeholder="0.00" oninput="refreshReceive()" />
+      </div>
+      <div class="pcts">
+        <button type="button" class="pct" onclick="setRatio(0.25)">25%</button>
+        <button type="button" class="pct" onclick="setRatio(0.5)">50%</button>
+        <button type="button" class="pct" onclick="setRatio(0.75)">75%</button>
+        <button type="button" class="pct" onclick="setRatio(1)">100%</button>
       </div>
 
-      <div class="field">
-        <label for="amountInput">المبلغ</label>
-        <input type="number" id="amountInput" placeholder="أدخل المبلغ" min="0" step="any" dir="ltr" />
+      <div class="summary-box">
+        <span>الكمية المستلمة</span>
+        <strong id="receiveText">0.00 USDT</strong>
       </div>
 
-      <button type="button" class="primary-btn" onclick="submitWithdraw()">سحب</button>
-    </div>
+      <div class="hint" id="formHint"></div>
+      <button type="button" class="btn-primary" onclick="beginBroadcast()">متابعة وبث السحب</button>
+    </section>
 
-    <!-- Review result card -->
-    <div class="card hidden" id="reviewCard">
-      <div class="review-box">
-        <div class="spinner-wrap">⏳</div>
-        <div class="review-status">قيد المراجعة</div>
-        <div class="notice-banner" id="noticeDisplay"></div>
-        <div class="summary">
-          <div><span>المبلغ:</span><span id="summaryAmount"></span></div>
-          <div><span>العنوان:</span><span id="summaryAddress"></span></div>
-        </div>
-        <button type="button" class="secondary-btn" onclick="resetForm()">رجوع</button>
+    <section class="panel hidden" id="broadcastPanel">
+      <div class="center">
+        <div class="spinner"></div>
+        <div style="font-size:16px;font-weight:800;color:var(--gold-hi)">جاري بث المعاملة على الشبكة</div>
+        <div class="step-meta" style="margin-top:5px" id="stepStatus">التحقق من العقد وتأكيد الكتل (0/12)</div>
+        <div class="bar"><i id="progressFill"></i></div>
+        <div class="tx-code" id="txPreview">TxHash: 0x0000...0000</div>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <div style="text-align:center">
+        <span class="badge-red">قيد المراجعة</span>
+      </div>
+      <div class="alert-red" id="redAlert"></div>
+
+      <div class="rows">
+        <div class="row"><span>العملة</span><span class="val" id="outCoin"></span></div>
+        <div class="row"><span>الشبكة</span><span class="val" id="outNet"></span></div>
+        <div class="row"><span>المبلغ</span><span class="val" id="outAmount"></span></div>
+        <div class="row"><span>العنوان</span><span class="val" id="outAddr"></span></div>
+        <div class="row"><span>المعرّف</span><span class="val" id="outTx"></span></div>
+      </div>
+
+      <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">إعادة فحص الشبكة</button>
+      <button type="button" class="btn-secondary" onclick="showForm()">العودة إلى نموذج السحب</button>
+    </section>
+  </main>
 
   <script>
-    const NOTICE_KEY = "smart_trader_required_notice";
-    const DEFAULT_NOTICE = "تم استلام طلب السحب بنجاح وهو الآن قيد المراجعة.";
+    const STORAGE_KEY = "smart_trader_red_notice_v3";
+    const FALLBACK_NOTICE = "الطلب قيد المراجعة. يرجى استكمال المطلوب المحدد للمتابعة.";
 
-    function getSavedNotice() {
-      return localStorage.getItem(NOTICE_KEY) || DEFAULT_NOTICE;
+    const ASSETS = {
+      USDT: {
+        balance: 100000,
+        networks: [
+          { code: "TRC20", meta: "Tron · ~1m" },
+          { code: "BEP20", meta: "BSC · ~30s" },
+          { code: "ERC20", meta: "Ethereum · ~3m" }
+        ]
+      },
+      BTC: {
+        balance: 5,
+        networks: [
+          { code: "BTC", meta: "Bitcoin · ~15m" },
+          { code: "BEP20", meta: "BSC · ~30s" }
+        ]
+      },
+      ETH: {
+        balance: 50,
+        networks: [
+          { code: "ERC20", meta: "Ethereum · ~3m" },
+          { code: "ARBITRUM", meta: "Arbitrum · ~15s" },
+          { code: "BEP20", meta: "BSC · ~30s" }
+        ]
+      },
+      SOL: {
+        balance: 1200,
+        networks: [{ code: "SOL", meta: "Solana · ~5s" }]
+      },
+      BNB: {
+        balance: 300,
+        networks: [{ code: "BEP20", meta: "BSC · ~30s" }]
+      }
+    };
+
+    let activeCoin = "USDT";
+    let activeNet = "TRC20";
+    let activeTx = "";
+    let timerId = null;
+
+    function clearTimers() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
     }
 
-    function toggleSetup() {
-      const card = document.getElementById("setupCard");
-      const input = document.getElementById("noticeInput");
-      input.value = localStorage.getItem(NOTICE_KEY) || "";
-      card.classList.toggle("hidden");
+    function renderCoins() {
+      const box = document.getElementById("coinsBox");
+      box.innerHTML = "";
+      Object.keys(ASSETS).forEach((code) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "coin" + (code === activeCoin ? " active" : "");
+        b.textContent = code;
+        b.onclick = () => {
+          activeCoin = code;
+          activeNet = ASSETS[code].networks[0].code;
+          renderCoins();
+          renderNets();
+          refreshBalance();
+          checkAddress();
+        };
+        box.appendChild(b);
+      });
     }
 
-    function saveNotice() {
-      const val = document.getElementById("noticeInput").value.trim();
-      localStorage.setItem(NOTICE_KEY, val || DEFAULT_NOTICE);
-      const hint = document.getElementById("savedHint");
-      hint.style.display = "block";
-      setTimeout(() => {
-        hint.style.display = "none";
-        document.getElementById("setupCard").classList.add("hidden");
-      }, 900);
+    function renderNets() {
+      const box = document.getElementById("netsBox");
+      box.innerHTML = "";
+      ASSETS[activeCoin].networks.forEach((n) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "net" + (n.code === activeNet ? " active" : "");
+        b.innerHTML = `<strong>${n.code}</strong><span>${n.meta}</span>`;
+        b.onclick = () => {
+          activeNet = n.code;
+          renderNets();
+          document.getElementById("netMeta").textContent = n.code;
+        };
+        box.appendChild(b);
+      });
+      document.getElementById("netMeta").textContent = activeNet;
     }
 
-    async function pasteAddress() {
+    function refreshBalance() {
+      const bal = ASSETS[activeCoin].balance;
+      document.getElementById("coinMeta").textContent = activeCoin;
+      document.getElementById("balanceMeta").textContent = `الرصيد: ${bal.toLocaleString()} ${activeCoin}`;
+      refreshReceive();
+    }
+
+    function setRatio(r) {
+      document.getElementById("amountInput").value = (ASSETS[activeCoin].balance * r).toFixed(2);
+      refreshReceive();
+    }
+
+    function refreshReceive() {
+      const val = Number(document.getElementById("amountInput").value) || 0;
+      document.getElementById("receiveText").textContent =
+        `${val.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${activeCoin}`;
+    }
+
+    function checkAddress() {
+      const addr = document.getElementById("addressInput").value.trim();
+      const hint = document.getElementById("addressHint");
+      if (!addr) {
+        hint.textContent = "";
+        hint.className = "hint";
+        return false;
+      }
+      const ok = addr.length >= 16;
+      hint.textContent = ok ? `عنوان ${activeCoin} جاهز للتحقق.` : "طول العنوان غير مكتمل.";
+      hint.className = ok ? "hint ok" : "hint err";
+      return ok;
+    }
+
+    async function pasteAddr() {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
           document.getElementById("addressInput").value = text.trim();
+          checkAddress();
         }
-      } catch (e) {
+      } catch {
         document.getElementById("addressInput").focus();
       }
     }
 
-    function submitWithdraw() {
-      const address = document.getElementById("addressInput").value.trim();
-      const amount = document.getElementById("amountInput").value.trim();
-
-      if (!address) {
-        alert("يرجى لصق العنوان أولاً.");
-        return;
-      }
-      if (!amount || Number(amount) <= 0) {
-        alert("يرجى تحديد مبلغ صحيح.");
-        return;
-      }
-
-      document.getElementById("summaryAddress").textContent = address;
-      document.getElementById("summaryAmount").textContent = amount;
-      document.getElementById("noticeDisplay").textContent = getSavedNotice();
-
-      document.getElementById("setupCard").classList.add("hidden");
-      document.getElementById("withdrawCard").classList.add("hidden");
-      document.getElementById("reviewCard").classList.remove("hidden");
+    function toggleConfig() {
+      const panel = document.getElementById("configPanel");
+      document.getElementById("noticeArea").value = localStorage.getItem(STORAGE_KEY) || "";
+      panel.classList.toggle("hidden");
     }
 
-    function resetForm() {
-      document.getElementById("reviewCard").classList.add("hidden");
-      document.getElementById("withdrawCard").classList.remove("hidden");
+    function saveConfig() {
+      const txt = document.getElementById("noticeArea").value.trim();
+      localStorage.setItem(STORAGE_KEY, txt || FALLBACK_NOTICE);
+      const state = document.getElementById("savedState");
+      state.style.display = "block";
+      setTimeout(() => {
+        state.style.display = "none";
+        document.getElementById("configPanel").classList.add("hidden");
+      }, 800);
     }
+
+    function makeTx() {
+      const hex = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0");
+      return `0x${hex()}${hex()}...${hex()}${hex()}`;
+    }
+
+    function beginBroadcast() {
+      clearTimers();
+      const addr = document.getElementById("addressInput").value.trim();
+      const amt = Number(document.getElementById("amountInput").value);
+      const hint = document.getElementById("formHint");
+
+      if (!checkAddress()) {
+        hint.textContent = "يرجى إدخال عنوان محفظة صحيح قبل المتابعة.";
+        hint.className = "hint err";
+        return;
+      }
+      if (!amt || amt <= 0) {
+        hint.textContent = "يرجى إدخال مبلغ أكبر من الصفر.";
+        hint.className = "hint err";
+        return;
+      }
+      hint.textContent = "";
+      hint.className = "hint";
+
+      activeTx = makeTx();
+      document.getElementById("configPanel").classList.add("hidden");
+      document.getElementById("formPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("broadcastPanel").classList.remove("hidden");
+
+      document.getElementById("txPreview").textContent = `TxHash: ${activeTx}`;
+      const fill = document.getElementById("progressFill");
+      const status = document.getElementById("stepStatus");
+
+      let blocks = 0;
+      fill.style.width = "0%";
+      status.textContent = "التحقق من العقد وتأكيد الكتل (0/12)";
+
+      timerId = setInterval(() => {
+        blocks = Math.min(blocks + 3, 12);
+        fill.style.width = `${(blocks / 12) * 100}%`;
+        status.textContent = `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
+        if (blocks >= 12) {
+          clearTimers();
+          showResult(addr, amt);
+        }
+      }, 500);
+    }
+
+    function showResult(addr, amt) {
+      document.getElementById("broadcastPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.remove("hidden");
+
+      document.getElementById("redAlert").textContent =
+        localStorage.getItem(STORAGE_KEY) || FALLBACK_NOTICE;
+      document.getElementById("outCoin").textContent = activeCoin;
+      document.getElementById("outNet").textContent = activeNet;
+      document.getElementById("outAmount").textContent = `${amt.toLocaleString()} ${activeCoin}`;
+
+      const addrEl = document.getElementById("outAddr");
+      addrEl.textContent = addr;
+      addrEl.title = addr;
+
+      document.getElementById("outTx").textContent = activeTx;
+    }
+
+    function showForm() {
+      clearTimers();
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("formPanel").classList.remove("hidden");
+    }
+
+    renderCoins();
+    renderNets();
+    refreshBalance();
   </script>
 </body>
-</html>
+  </html>

@@ -327,6 +327,7 @@
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
+      text-align: center;
     }
 
     .btn-secondary {
@@ -363,7 +364,7 @@
 
     .hidden { display: none !important; }
 
-    /* Broadcast / Execution state */
+    /* Execution state */
     .center { text-align: center; padding: 14px 4px; }
 
     .spinner {
@@ -419,6 +420,43 @@
       font-weight: 800;
       text-align: center;
       line-height: 1.5;
+    }
+
+    /* Binance-style withdrawal details confirmation */
+    .hero-amount {
+      text-align: center;
+      padding: 18px 8px 20px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-amount-val {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--gold-hi);
+      direction: ltr;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .hero-amount-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-confirm-full {
+      width: 100%;
+      padding: 15px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #090c12;
+      font-size: 15.5px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
     }
 
     /* Red notice result */
@@ -527,7 +565,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -680,9 +718,30 @@
         <div class="bar"><i id="progressFill"></i></div>
         <div class="tx-code" id="txPreview">TxHash: 0x0000...0000</div>
         <div class="confirm-banner hidden" id="confirmBanner">
-          تأكيد — تم اكتمال التحقق من الكتل، جاري الانتقال لصفحة المراجعة...
+          تأكيد — تم اكتمال التحقق من الكتل، جاري فتح تفاصيل السحب...
         </div>
       </div>
+    </section>
+
+    <section class="panel hidden" id="confirmPanel">
+      <div class="hero-amount">
+        <div class="hero-amount-val" id="heroAmount">0 USDT</div>
+        <div class="hero-amount-sub">تفاصيل السحب</div>
+      </div>
+
+      <div class="rows">
+        <div class="row"><span>الشبكة</span><span class="val" id="confNet"></span></div>
+        <div class="row"><span>المبلغ</span><span class="val" id="confAmount"></span></div>
+        <div class="row">
+          <span>العنوان</span>
+          <span class="val-group">
+            <span class="val" id="confAddr"></span>
+            <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
+          </span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-confirm-full" onclick="openFinalResult()">تأكيد</button>
     </section>
 
     <section class="panel hidden" id="resultPanel">
@@ -778,6 +837,7 @@
     let activeNet = "TRC20";
     let activeTx = "";
     let currentAddr = "";
+    let currentAmt = 0;
     let timerId = null;
     let redirectId = null;
 
@@ -794,6 +854,10 @@
         noticeBtn.classList.add("hidden");
         backBtn.classList.add("hidden");
         tag.textContent = "Sync";
+      } else if (mode === "confirm") {
+        noticeBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+        tag.textContent = "Confirm";
       } else {
         noticeBtn.classList.add("hidden");
         backBtn.classList.remove("hidden");
@@ -977,10 +1041,12 @@
       hint.className = "hint";
 
       currentAddr = addr;
+      currentAmt = amt;
       activeTx = makeTx();
       syncHeader("broadcast");
       document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.add("hidden");
+      document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.remove("hidden");
       document.getElementById("confirmBanner").classList.add("hidden");
@@ -1002,15 +1068,30 @@
           timerId = null;
           document.getElementById("confirmBanner").classList.remove("hidden");
           redirectId = setTimeout(() => {
-            showResult(addr, amt);
-          }, 1500);
+            showConfirmPage(addr, amt);
+          }, 1200);
         }
       }, 500);
     }
 
-    function showResult(addr, amt) {
-      syncHeader("result");
+    function showConfirmPage(addr, amt) {
+      syncHeader("confirm");
       document.getElementById("broadcastPanel").classList.add("hidden");
+      document.getElementById("confirmPanel").classList.remove("hidden");
+
+      const formattedAmt = `${amt.toLocaleString()} ${activeCoin}`;
+      document.getElementById("heroAmount").textContent = formattedAmt;
+      document.getElementById("confNet").textContent = activeNet;
+      document.getElementById("confAmount").textContent = formattedAmt;
+
+      const addrEl = document.getElementById("confAddr");
+      addrEl.textContent = addr;
+      addrEl.title = addr;
+    }
+
+    function openFinalResult() {
+      syncHeader("result");
+      document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.remove("hidden");
 
       const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
@@ -1033,11 +1114,11 @@
       document.getElementById("caseCode").textContent = makeCaseRef();
       document.getElementById("outCoin").textContent = activeCoin;
       document.getElementById("outNet").textContent = activeNet;
-      document.getElementById("outAmount").textContent = `${amt.toLocaleString()} ${activeCoin}`;
+      document.getElementById("outAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
 
       const addrEl = document.getElementById("outAddr");
-      addrEl.textContent = addr;
-      addrEl.title = addr;
+      addrEl.textContent = currentAddr;
+      addrEl.title = currentAddr;
 
       const txEl = document.getElementById("outTx");
       txEl.textContent = activeTx;
@@ -1051,6 +1132,7 @@
       clearTimers();
       syncHeader("form");
       document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.remove("hidden");
@@ -1062,4 +1144,4 @@
     syncHeader("form");
   </script>
 </body>
-  </html>
+</html>

@@ -13,13 +13,13 @@
   <style>
     :root {
       --navy: #0b2545;
-      --blue: #1e56a0;
-      --blue-soft: #eaf1fb;
+      --blue: #1b36e6;
+      --blue-soft: #eaf0ff;
       --bg: #f3f6fa;
       --card: #ffffff;
-      --text: #0f2537;
-      --muted: #64748b;
-      --line: #e2e8f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
       --danger-bg: #fff1f2;
       --danger-bd: #fda4af;
       --danger-tx: #9f1239;
@@ -57,11 +57,7 @@
       margin-bottom: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .avatar {
       width: 40px;
@@ -75,28 +71,17 @@
       font-size: 16px;
     }
 
-    .greet small {
-      display: block;
-      font-size: 12px;
-      opacity: 0.82;
-    }
+    .greet small { display: block; font-size: 12px; opacity: 0.85; }
+    .greet strong { font-size: 16px; font-weight: 800; }
 
-    .greet strong {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .hero-actions { display: flex; gap: 8px; }
 
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
       font-size: 16px;
       cursor: pointer;
@@ -104,57 +89,34 @@
       place-items: center;
     }
 
-    .container {
-      max-width: 520px;
-      margin: -60px auto 0;
-      padding: 0 14px;
-    }
+    .container { max-width: 520px; margin: -60px auto 0; padding: 0 14px; }
 
     .account-card {
-      background: linear-gradient(135deg, #0d2b52 0%, #1a4d8f 100%);
+      background: linear-gradient(135deg, #0d2b52 0%, var(--blue) 100%);
       color: #fff;
       border-radius: 20px;
       padding: 18px;
       box-shadow: 0 14px 30px rgba(11, 37, 69, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 14px;
     }
 
-    .acc-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      opacity: 0.9;
-    }
+    .acc-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; opacity: 0.92; }
 
     .acc-badge {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 11px;
     }
 
-    .bal-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 12px 0 10px;
-      gap: 8px;
-    }
-
-    .bal-amount {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      direction: ltr;
-      text-align: right;
-    }
+    .bal-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 10px; gap: 8px; }
+    .bal-amount { font-size: 28px; font-weight: 900; letter-spacing: 0.3px; direction: ltr; text-align: right; }
 
     .eye-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       border-radius: 10px;
       padding: 6px 10px;
@@ -168,17 +130,13 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      opacity: 0.85;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0.9;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       padding-top: 10px;
       gap: 8px;
     }
 
-    .acc-iban span {
-      direction: ltr;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-    }
+    .acc-iban span { direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
 
     .due-banner {
       background: var(--danger-bg);
@@ -190,7 +148,6 @@
       display: none;
       align-items: flex-start;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
       cursor: pointer;
     }
 
@@ -251,12 +208,7 @@
       align-items: center;
     }
 
-    .card-title small {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .card-title small { color: var(--blue); font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .tx-item {
       display: flex;
@@ -287,24 +239,10 @@
     .tx-dot.in { background: #ecfdf5; color: var(--in-tx); }
     .tx-name { font-size: 13px; font-weight: 800; }
     .tx-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .tx-amt {
-      font-size: 13.5px;
-      font-weight: 900;
-      direction: ltr;
-      white-space: nowrap;
-      color: var(--out-tx);
-    }
-
+    .tx-amt { font-size: 13.5px; font-weight: 900; direction: ltr; white-space: nowrap; color: var(--out-tx); }
     .tx-amt.in { color: var(--in-tx); }
 
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 10px 0 5px;
-    }
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin: 10px 0 5px; }
 
     input, textarea, select {
       width: 100%;
@@ -319,7 +257,7 @@
 
     input:focus, textarea:focus, select:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.12);
+      box-shadow: 0 0 0 3px rgba(27, 54, 230, 0.14);
     }
 
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -337,7 +275,7 @@
       cursor: pointer;
     }
 
-    .btn.secondary { background: #e2e8f0; color: var(--navy); margin-top: 8px; }
+    .btn.secondary { background: #e5e7eb; color: var(--navy); margin-top: 8px; }
 
     .status {
       margin-top: 10px;
@@ -382,95 +320,96 @@
     .nav-btn.active { color: var(--blue); font-weight: 900; }
     .hidden { display: none !important; }
 
-    /* نافذة الإيصال وطباعة PDF */
+    /* نافذة الإيصال: ملء الصفحة بالكامل ووضوح عالٍ */
     .receipt-modal {
       position: fixed;
       inset: 0;
-      background: rgba(11, 37, 69, 0.78);
+      background: #ffffff;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
       z-index: 999;
       overflow-y: auto;
     }
 
-    .receipt-modal.show { display: flex; }
+    .receipt-modal.show { display: block; }
 
     .receipt-sheet {
       width: 100%;
-      max-width: 440px;
+      min-height: 100vh;
+      max-width: 100%;
       background: #ffffff;
-      color: #0f2537;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      color: #111827;
+      border-radius: 0;
+      padding: 22px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .rc-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      border-bottom: 2px solid #1b36e6;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
     }
 
-    .rc-brand { font-weight: 900; color: #1d4ed8; font-size: 15.5px; line-height: 1.25; }
-    .rc-brand small { display: block; color: #475569; font-weight: 700; font-size: 11.5px; }
+    .rc-brand { font-weight: 900; color: #1b36e6; font-size: 18px; line-height: 1.3; }
+    .rc-brand small { display: block; color: #1f2937; font-weight: 700; font-size: 13px; }
     .rc-title { text-align: left; }
-    .rc-title strong { display: block; font-size: 17px; font-weight: 900; }
-    .rc-title span { font-size: 12px; color: #475569; font-weight: 700; }
+    .rc-title strong { display: block; font-size: 20px; font-weight: 900; color: #111827; }
+    .rc-title span { font-size: 14px; color: #1b36e6; font-weight: 800; }
 
     .rc-sub {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
-      color: #334155;
-      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
       gap: 8px;
     }
 
     .rc-sec {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: #1e3a8a;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 5px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #1b36e6;
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 7px;
       margin-bottom: 6px;
     }
 
     .rc-row {
       display: grid;
-      grid-template-columns: 74px 1fr 74px;
+      grid-template-columns: 84px 1fr 84px;
       align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 12.5px;
+      gap: 10px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14.5px;
     }
 
-    .rc-lbl-ar { font-weight: 800; color: #334155; text-align: right; }
-    .rc-val { text-align: center; font-weight: 700; line-height: 1.45; word-break: break-word; }
-    .rc-lbl-en { font-weight: 700; color: #64748b; text-align: left; direction: ltr; }
+    .rc-lbl-ar { font-weight: 900; color: #111827; text-align: right; }
+    .rc-val { text-align: center; font-weight: 800; color: #111827; line-height: 1.55; word-break: break-word; }
+    .rc-lbl-en { font-weight: 800; color: #111827; text-align: left; direction: ltr; }
 
     .rc-foot {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid #e5e7eb;
+      gap: 12px;
     }
 
     .rc-qr {
-      width: 74px;
-      height: 74px;
-      border: 1px solid #cbd5e1;
+      width: 96px;
+      height: 96px;
+      border: 1.5px solid #111827;
       border-radius: 8px;
       padding: 4px;
       background: #fff;
@@ -480,19 +419,16 @@
     .rc-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 7px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 22px;
     }
+
+    @page { size: A4 portrait; margin: 10mm; }
 
     @media print {
       body > *:not(#receiptModal) { display: none !important; }
-      #receiptModal {
-        position: static !important;
-        background: #fff !important;
-        padding: 0 !important;
-        display: block !important;
-      }
-      .receipt-sheet { box-shadow: none !important; max-width: 100% !important; }
+      #receiptModal { position: static !important; background: #fff !important; display: block !important; }
+      .receipt-sheet { min-height: auto !important; padding: 0 !important; }
       .rc-actions { display: none !important; }
     }
   </style>
@@ -588,8 +524,19 @@
             </select>
           </div>
         </div>
-        <label>خانة المطلوب / الغرض (يظهر في التنبيه والإيصال)</label>
-        <input id="transferDue" placeholder="مثال: استثمار أو سداد خلال 24 ساعة" />
+        <label>تحديد الغرض (Purpose)</label>
+        <select id="purposeSelect" onchange="toggleCustomPurpose()">
+          <option value="استثمار">استثمار</option>
+          <option value="تحويل">تحويل</option>
+          <option value="حوالة عائلية">حوالة عائلية</option>
+          <option value="سداد التزام">سداد التزام</option>
+          <option value="رواتب">رواتب</option>
+          <option value="مشتريات">مشتريات</option>
+          <option value="custom">مخصص (اكتب يدوياً)</option>
+        </select>
+        <input id="customPurpose" class="hidden" style="margin-top:8px;" placeholder="اكتب الغرض المخصص..." />
+        <label>تنبيه خانة المطلوب (اختياري)</label>
+        <input id="transferDue" placeholder="مثال: سداد خلال 24 ساعة" />
         <button class="btn" onclick="doTransfer()">تنفيذ وإصدار الإيصال</button>
         <div id="txStatus" class="status"></div>
       </div>
@@ -626,77 +573,73 @@
   </main>
 
   <nav class="bottom-nav">
-    <button id="nav-home" class="nav-btn active" onclick="switchTab('home')">
-      <span>⌂</span>الرئيسية
-    </button>
-    <button id="nav-transfer" class="nav-btn" onclick="switchTab('transfer')">
-      <span>⇄</span>التحويل
-    </button>
-    <button id="nav-due" class="nav-btn" onclick="switchTab('due')">
-      <span>!</span>المطلوب
-    </button>
-    <button id="nav-more" class="nav-btn" onclick="switchTab('more')">
-      <span>≡</span>المزيد
-    </button>
+    <button id="nav-home" class="nav-btn active" onclick="switchTab('home')"><span>⌂</span>الرئيسية</button>
+    <button id="nav-transfer" class="nav-btn" onclick="switchTab('transfer')"><span>⇄</span>التحويل</button>
+    <button id="nav-due" class="nav-btn" onclick="switchTab('due')"><span>!</span>المطلوب</button>
+    <button id="nav-more" class="nav-btn" onclick="switchTab('more')"><span>≡</span>المزيد</button>
   </nav>
 
-  <!-- نافذة الإيصال -->
+  <!-- نافذة الإيصال (ملء الصفحة بالكامل) -->
   <div id="receiptModal" class="receipt-modal" onclick="if(event.target===this)closeReceipt()">
     <div class="receipt-sheet">
-      <div class="rc-head">
-        <div class="rc-brand">
-          <span id="rcBankName">مباشر — المحفظة المصرفية</span>
-          <small>Bank Wallet</small>
+      <div>
+        <div class="rc-head">
+          <div class="rc-brand">
+            <span id="rcBankName">مباشر — المحفظة المصرفية</span>
+            <small>Bank Wallet</small>
+          </div>
+          <div class="rc-title">
+            <strong>إيصال التحويل</strong>
+            <span>Transfer Receipt</span>
+          </div>
         </div>
-        <div class="rc-title">
-          <strong>إيصال التحويل</strong>
-          <span>Transfer Receipt</span>
+
+        <div class="rc-sub">
+          <span>تحويل داخلي / Beneficiary</span>
+          <span id="rcDate" dir="ltr"></span>
         </div>
-      </div>
 
-      <div class="rc-sub">
-        <span>تحويل داخلي / Beneficiary</span>
-        <span id="rcDate" dir="ltr"></span>
-      </div>
+        <div class="rc-sec">
+          <span>تفاصيل التحويل</span>
+          <span>Transfer Details</span>
+        </div>
 
-      <div class="rc-sec">
-        <span>تفاصيل التحويل</span>
-        <span>Transfer Details</span>
-      </div>
-
-      <div class="rc-row">
-        <div class="rc-lbl-ar">المبلغ</div>
-        <div class="rc-val" id="rcAmount"></div>
-        <div class="rc-lbl-en">Amount</div>
-      </div>
-      <div class="rc-row">
-        <div class="rc-lbl-ar">من</div>
-        <div class="rc-val" id="rcFrom"></div>
-        <div class="rc-lbl-en">From</div>
-      </div>
-      <div class="rc-row">
-        <div class="rc-lbl-ar">إلى</div>
-        <div class="rc-val" id="rcTo"></div>
-        <div class="rc-lbl-en">To</div>
-      </div>
-      <div class="rc-row">
-        <div class="rc-lbl-ar">الغرض</div>
-        <div class="rc-val" id="rcPurpose"></div>
-        <div class="rc-lbl-en">Purpose</div>
-      </div>
-
-      <div class="rc-foot">
-        <img id="rcQr" class="rc-qr" alt="QR" />
-        <div style="text-align:left;font-size:11.5px;color:#334155;line-height:1.5;">
-          <div id="rcRef" style="font-weight:800;color:#0f2537;"></div>
-          <div>Transaction-Receipt</div>
+        <div class="rc-row">
+          <div class="rc-lbl-ar">المبلغ</div>
+          <div class="rc-val" id="rcAmount"></div>
+          <div class="rc-lbl-en">Amount</div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-lbl-ar">من</div>
+          <div class="rc-val" id="rcFrom"></div>
+          <div class="rc-lbl-en">From</div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-lbl-ar">إلى</div>
+          <div class="rc-val" id="rcTo"></div>
+          <div class="rc-lbl-en">To</div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-lbl-ar">الغرض</div>
+          <div class="rc-val" id="rcPurpose"></div>
+          <div class="rc-lbl-en">Purpose</div>
         </div>
       </div>
 
-      <div class="rc-actions">
-        <button class="btn" style="margin-top:0;padding:11px 6px;font-size:12.5px;" onclick="saveReceiptPdf()">حفظ PDF</button>
-        <button class="btn" style="margin-top:0;padding:11px 6px;font-size:12.5px;background:#0f766e;" onclick="shareReceipt()">مشاركة</button>
-        <button class="btn secondary" style="margin-top:0;padding:11px 6px;font-size:12.5px;" onclick="closeReceipt()">إغلاق</button>
+      <div>
+        <div class="rc-foot">
+          <img id="rcQr" class="rc-qr" alt="QR" />
+          <div style="text-align:left;font-size:13px;color:#111827;line-height:1.6;">
+            <div id="rcRef" style="font-weight:900;"></div>
+            <div style="color:#4b5563;">Transaction-Receipt</div>
+          </div>
+        </div>
+
+        <div class="rc-actions">
+          <button class="btn" style="margin-top:0;padding:12px 6px;font-size:13px;" onclick="saveReceiptPdf()">حفظ PDF</button>
+          <button class="btn" style="margin-top:0;padding:12px 6px;font-size:13px;background:#0f766e;" onclick="shareReceipt()">مشاركة</button>
+          <button class="btn secondary" style="margin-top:0;padding:12px 6px;font-size:13px;" onclick="closeReceipt()">إغلاق</button>
+        </div>
       </div>
     </div>
   </div>
@@ -720,14 +663,25 @@
         .replace(/"/g, "&quot;");
     }
 
+    function toggleCustomPurpose() {
+      const sel = document.getElementById("purposeSelect").value;
+      document.getElementById("customPurpose").classList.toggle("hidden", sel !== "custom");
+    }
+
+    function getSelectedPurpose() {
+      const sel = document.getElementById("purposeSelect").value;
+      if (sel === "custom") {
+        return document.getElementById("customPurpose").value.trim() || "تحويل";
+      }
+      return sel;
+    }
+
     function getState() {
       let tx = [];
       try {
         tx = JSON.parse(localStorage.getItem(BANK_KEYS.tx) || "[]");
         if (!Array.isArray(tx)) tx = [];
-      } catch (_) {
-        tx = [];
-      }
+      } catch (_) { tx = []; }
       return {
         holder: localStorage.getItem(BANK_KEYS.holder) || "الحساب الجاري",
         iban: localStorage.getItem(BANK_KEYS.iban) || "SA00 0000 0000 0000 0000 0000",
@@ -740,10 +694,7 @@
     }
 
     function fmt(n) {
-      return Number(n || 0).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+      return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function formatReceiptDate(d = new Date()) {
@@ -776,9 +727,7 @@
       const banner = document.getElementById("dueBanner");
       const bannerText = document.getElementById("dueBannerText");
       if (s.due.trim()) {
-        const left = s.exp > Date.now()
-          ? ` — المهلة المتبقية: ${Math.ceil((s.exp - Date.now()) / 3600000)} ساعة`
-          : "";
+        const left = s.exp > Date.now() ? ` — المهلة المتبقية: ${Math.ceil((s.exp - Date.now()) / 3600000)} ساعة` : "";
         bannerText.textContent = s.due + left;
         banner.classList.add("show");
       } else {
@@ -791,15 +740,14 @@
       } else {
         list.innerHTML = s.tx.slice(0, 15).map((item, i) => {
           const isIn = item.type === "in";
-          const name = escHtml(item.to || "عملية");
-          const meta = escHtml(item.due ? "المطلوب: " + item.due : (item.date || ""));
+          const purposeLabel = item.purpose || item.due || "";
           return `
             <div class="tx-item" data-tx-index="${i}">
               <div class="tx-left">
                 <div class="tx-dot ${isIn ? "in" : ""}">${isIn ? "↓" : "↑"}</div>
                 <div>
-                  <div class="tx-name">${name}</div>
-                  <div class="tx-meta">${meta}</div>
+                  <div class="tx-name">${escHtml(item.to || "عملية")}</div>
+                  <div class="tx-meta">${escHtml(purposeLabel ? "الغرض: " + purposeLabel : (item.date || ""))}</div>
                 </div>
               </div>
               <div class="tx-amt ${isIn ? "in" : ""}">${isIn ? "+" : "-"}${fmt(item.amt)} ${escHtml(item.cur || "SAR")}</div>
@@ -808,10 +756,7 @@
         }).join("");
 
         list.querySelectorAll(".tx-item").forEach((el) => {
-          el.addEventListener("click", () => {
-            const idx = Number(el.getAttribute("data-tx-index"));
-            openReceiptByIndex(idx);
-          });
+          el.addEventListener("click", () => openReceiptByIndex(Number(el.getAttribute("data-tx-index"))));
         });
       }
     }
@@ -841,7 +786,8 @@
         iban: s.iban,
         amt,
         cur: "SAR",
-        due: "إيداع",
+        purpose: "إيداع",
+        due: "",
         ref: "DP-" + now.getTime().toString().slice(-8),
         date: now.toLocaleDateString("ar-SA"),
         dateFull: formatReceiptDate(now)
@@ -857,6 +803,7 @@
       const toIban = document.getElementById("toIban").value.trim();
       const amt = Number(document.getElementById("amount").value);
       const cur = document.getElementById("currency").value || "SAR";
+      const purpose = getSelectedPurpose();
       const due = document.getElementById("transferDue").value.trim();
       const status = document.getElementById("txStatus");
 
@@ -872,6 +819,7 @@
         iban: toIban,
         amt,
         cur,
+        purpose,
         due,
         ref: "TX-" + now.getTime().toString().slice(-8),
         date: now.toLocaleDateString("ar-SA"),
@@ -883,6 +831,7 @@
 
       document.getElementById("amount").value = "";
       document.getElementById("toIban").value = "";
+      document.getElementById("customPurpose").value = "";
       document.getElementById("transferDue").value = "";
       showMsg(status, "تم تسجيل التحويل وإصدار الإيصال.");
       render();
@@ -904,7 +853,7 @@
           const bit = isFinder
             ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0)
             : (((hash >>> ((r * n + c) % 31)) ^ (r * 7 + c * 13)) & 1);
-          if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#0f2537"/>`;
+          if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
         }
       }
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n * cell}" height="${n * cell}" viewBox="0 0 ${n * cell} ${n * cell}"><rect width="100%" height="100%" fill="#fff"/>${rects}</svg>`;
@@ -922,30 +871,23 @@
         const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
         document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
         document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
-        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder)}<br><span style="color:#475569;font-size:11px;">${escHtml(s.iban)}</span>`;
-        document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#475569;font-size:11px;">${escHtml(item.iban)}</span>` : ""}`;
-        document.getElementById("rcPurpose").textContent = item.due || (item.type === "in" ? "إيداع" : "تحويل");
+        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder)}<br><span style="color:#374151;font-size:12px;">${escHtml(s.iban)}</span>`;
+        document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(item.iban)}</span>` : ""}`;
+        document.getElementById("rcPurpose").textContent = item.purpose || item.due || (item.type === "in" ? "إيداع" : "تحويل");
         document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
 
         const qrEl = document.getElementById("rcQr");
         try {
           qrEl.src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
           qrEl.style.display = "block";
-        } catch (_) {
-          qrEl.style.display = "none";
-        }
+        } catch (_) { qrEl.style.display = "none"; }
       } finally {
         document.getElementById("receiptModal").classList.add("show");
       }
     }
 
-    function closeReceipt() {
-      document.getElementById("receiptModal").classList.remove("show");
-    }
-
-    function saveReceiptPdf() {
-      window.print();
-    }
+    function closeReceipt() { document.getElementById("receiptModal").classList.remove("show"); }
+    function saveReceiptPdf() { window.print(); }
 
     async function shareReceipt() {
       const ref = document.getElementById("rcRef").textContent || "Transaction-Receipt";
@@ -961,28 +903,20 @@
       ].join("\n");
 
       if (navigator.share) {
-        try {
-          await navigator.share({ title: "Transaction-Receipt", text: summary });
-          return;
-        } catch (_) {}
+        try { await navigator.share({ title: "Transaction-Receipt", text: summary }); return; } catch (_) {}
       }
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(summary).catch(() => {});
         alert("تم نسخ تفاصيل الإيصال؛ استخدم زر (حفظ PDF) لتصديره كملف PDF.");
-      } else {
-        window.print();
-      }
+      } else { window.print(); }
     }
 
     function saveDue() {
       const due = document.getElementById("dueText").value.trim();
       const hours = Number(document.getElementById("dueHours").value || "0");
       localStorage.setItem(BANK_KEYS.due, due);
-      if (hours > 0) {
-        localStorage.setItem(BANK_KEYS.exp, String(Date.now() + hours * 3600000));
-      } else {
-        localStorage.removeItem(BANK_KEYS.exp);
-      }
+      if (hours > 0) localStorage.setItem(BANK_KEYS.exp, String(Date.now() + hours * 3600000));
+      else localStorage.removeItem(BANK_KEYS.exp);
       showMsg(document.getElementById("dueStatus"), "تم تحديث خانة المطلوب.");
       render();
     }
@@ -1018,9 +952,7 @@
         if ("serviceWorker" in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
           for (const reg of regs) {
-            if (reg.scope.includes("/smart-trader-panel/bank/")) {
-              await reg.unregister();
-            }
+            if (reg.scope.includes("/smart-trader-panel/bank/")) await reg.unregister();
           }
         }
         if ("caches" in window) {

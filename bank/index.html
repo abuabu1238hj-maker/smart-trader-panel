@@ -42,7 +42,6 @@
       padding-bottom: 84px;
     }
 
-    /* الهيدر العلوي عند الدخول */
     .hero {
       background: linear-gradient(145deg, var(--navy) 0%, #153e75 55%, var(--blue) 100%);
       color: #fff;
@@ -111,7 +110,6 @@
       padding: 0 14px;
     }
 
-    /* بطاقة الحساب الرئيسية */
     .account-card {
       background: linear-gradient(135deg, #0d2b52 0%, #1a4d8f 100%);
       color: #fff;
@@ -182,7 +180,6 @@
       font-size: 11.5px;
     }
 
-    /* إشعار المطلوب */
     .due-banner {
       background: var(--danger-bg);
       border: 1px solid var(--danger-bd);
@@ -194,24 +191,13 @@
       align-items: flex-start;
       gap: 10px;
       box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
+      cursor: pointer;
     }
 
-    .due-banner.show {
-      display: flex;
-    }
+    .due-banner.show { display: flex; }
+    .due-title { font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+    .due-body { font-size: 12.5px; line-height: 1.45; }
 
-    .due-title {
-      font-size: 13px;
-      font-weight: 900;
-      margin-bottom: 2px;
-    }
-
-    .due-body {
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    /* الاختصارات السريعة */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -248,7 +234,6 @@
       font-weight: 800;
     }
 
-    /* البطاقات العامة */
     .card {
       background: var(--card);
       border-radius: 18px;
@@ -273,7 +258,6 @@
       cursor: pointer;
     }
 
-    /* سجل العمليات */
     .tx-item {
       display: flex;
       justify-content: space-between;
@@ -281,18 +265,11 @@
       padding: 10px 0;
       border-top: 1px solid #eef2f6;
       gap: 10px;
+      cursor: pointer;
     }
 
-    .tx-item:first-child {
-      border-top: 0;
-      padding-top: 2px;
-    }
-
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .tx-item:first-child { border-top: 0; padding-top: 2px; }
+    .tx-left { display: flex; align-items: center; gap: 10px; }
 
     .tx-dot {
       width: 36px;
@@ -306,21 +283,9 @@
       color: var(--out-tx);
     }
 
-    .tx-dot.in {
-      background: #ecfdf5;
-      color: var(--in-tx);
-    }
-
-    .tx-name {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .tx-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .tx-dot.in { background: #ecfdf5; color: var(--in-tx); }
+    .tx-name { font-size: 13px; font-weight: 800; }
+    .tx-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .tx-amt {
       font-size: 13.5px;
@@ -330,11 +295,8 @@
       color: var(--out-tx);
     }
 
-    .tx-amt.in {
-      color: var(--in-tx);
-    }
+    .tx-amt.in { color: var(--in-tx); }
 
-    /* النماذج */
     label {
       display: block;
       font-size: 12px;
@@ -359,11 +321,7 @@
       box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.12);
     }
 
-    .row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn {
       width: 100%;
@@ -373,16 +331,12 @@
       border-radius: 13px;
       background: linear-gradient(135deg, var(--navy), var(--blue));
       color: #fff;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .btn.secondary {
-      background: #e2e8f0;
-      color: var(--navy);
-      margin-top: 8px;
-    }
+    .btn.secondary { background: #e2e8f0; color: var(--navy); margin-top: 8px; }
 
     .status {
       margin-top: 10px;
@@ -395,11 +349,8 @@
       display: none;
     }
 
-    .status.show {
-      display: block;
-    }
+    .status.show { display: block; }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -426,18 +377,121 @@
       cursor: pointer;
     }
 
-    .nav-btn span {
-      font-size: 18px;
-      line-height: 1;
+    .nav-btn span { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--blue); font-weight: 900; }
+    .hidden { display: none !important; }
+
+    /* نافذة الإيصال وطباعة PDF */
+    .receipt-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+      overflow-y: auto;
     }
 
-    .nav-btn.active {
-      color: var(--blue);
-      font-weight: 900;
+    .receipt-modal.show { display: flex; }
+
+    .receipt-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      color: #0f2537;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .hidden {
-      display: none !important;
+    .rc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rc-brand { font-weight: 900; color: #1d4ed8; font-size: 15.5px; line-height: 1.25; }
+    .rc-brand small { display: block; color: #475569; font-weight: 700; font-size: 11.5px; }
+    .rc-title { text-align: left; }
+    .rc-title strong { display: block; font-size: 17px; font-weight: 900; }
+    .rc-title span { font-size: 12px; color: #475569; font-weight: 700; }
+
+    .rc-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #334155;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .rc-sec {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e3a8a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .rc-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 12.5px;
+    }
+
+    .rc-lbl-ar { font-weight: 800; color: #334155; text-align: right; }
+    .rc-val { text-align: center; font-weight: 700; line-height: 1.45; word-break: break-word; }
+    .rc-lbl-en { font-weight: 700; color: #64748b; text-align: left; direction: ltr; }
+
+    .rc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+
+    .rc-qr {
+      width: 74px;
+      height: 74px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px;
+      background: #fff;
+    }
+
+    .rc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    @media print {
+      body > *:not(#receiptModal) { display: none !important; }
+      #receiptModal {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .receipt-sheet { box-shadow: none !important; max-width: 100% !important; }
+      .rc-actions { display: none !important; }
     }
   </style>
 </head>
@@ -459,7 +513,6 @@
   </header>
 
   <main class="container">
-    <!-- بطاقة الحساب -->
     <section class="account-card">
       <div class="acc-head">
         <span>الرصيد المتاح</span>
@@ -475,7 +528,6 @@
       </div>
     </section>
 
-    <!-- شريط المطلوب -->
     <section id="dueBanner" class="due-banner" onclick="switchTab('due')">
       <div style="font-size:18px;line-height:1;">⚠️</div>
       <div>
@@ -484,7 +536,6 @@
       </div>
     </section>
 
-    <!-- تبويب الرئيسية -->
     <section id="tab-home">
       <div class="quick-grid">
         <button class="q-btn" onclick="switchTab('transfer')">
@@ -514,7 +565,6 @@
       </div>
     </section>
 
-    <!-- تبويب التحويل -->
     <section id="tab-transfer" class="hidden">
       <div class="card">
         <h2 class="card-title"><span>تحويل بنكي</span></h2>
@@ -536,14 +586,13 @@
             </select>
           </div>
         </div>
-        <label>خانة المطلوب (يظهر في التنبيه العلوي بعد التحويل)</label>
-        <input id="transferDue" placeholder="مثال: سداد التزام خلال 24 ساعة" />
-        <button class="btn" onclick="doTransfer()">تنفيذ التحويل</button>
+        <label>خانة المطلوب / الغرض (يظهر في التنبيه والإيصال)</label>
+        <input id="transferDue" placeholder="مثال: استثمار أو سداد خلال 24 ساعة" />
+        <button class="btn" onclick="doTransfer()">تنفيذ وإصدار الإيصال</button>
         <div id="txStatus" class="status"></div>
       </div>
     </section>
 
-    <!-- تبويب المطلوب -->
     <section id="tab-due" class="hidden">
       <div class="card">
         <h2 class="card-title"><span>إدارة خانة المطلوب</span></h2>
@@ -557,7 +606,6 @@
       </div>
     </section>
 
-    <!-- تبويب المزيد / الإعدادات -->
     <section id="tab-more" class="hidden">
       <div class="card">
         <h2 class="card-title"><span>إعدادات الحساب</span></h2>
@@ -589,8 +637,68 @@
     </button>
   </nav>
 
+  <!-- نافذة الإيصال -->
+  <div id="receiptModal" class="receipt-modal" onclick="if(event.target===this)closeReceipt()">
+    <div class="receipt-sheet">
+      <div class="rc-head">
+        <div class="rc-brand">
+          <span id="rcBankName">مباشر — المحفظة المصرفية</span>
+          <small>Bank Wallet</small>
+        </div>
+        <div class="rc-title">
+          <strong>إيصال التحويل</strong>
+          <span>Transfer Receipt</span>
+        </div>
+      </div>
+
+      <div class="rc-sub">
+        <span>تحويل داخلي / Beneficiary</span>
+        <span id="rcDate" dir="ltr"></span>
+      </div>
+
+      <div class="rc-sec">
+        <span>تفاصيل التحويل</span>
+        <span>Transfer Details</span>
+      </div>
+
+      <div class="rc-row">
+        <div class="rc-lbl-ar">المبلغ</div>
+        <div class="rc-val" id="rcAmount"></div>
+        <div class="rc-lbl-en">Amount</div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-lbl-ar">من</div>
+        <div class="rc-val" id="rcFrom"></div>
+        <div class="rc-lbl-en">From</div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-lbl-ar">إلى</div>
+        <div class="rc-val" id="rcTo"></div>
+        <div class="rc-lbl-en">To</div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-lbl-ar">الغرض</div>
+        <div class="rc-val" id="rcPurpose"></div>
+        <div class="rc-lbl-en">Purpose</div>
+      </div>
+
+      <div class="rc-foot">
+        <img id="rcQr" class="rc-qr" alt="QR" />
+        <div style="text-align:left;font-size:11.5px;color:#334155;line-height:1.5;">
+          <div id="rcRef" style="font-weight:800;color:#0f2537;"></div>
+          <div>Transaction-Receipt</div>
+        </div>
+      </div>
+
+      <div class="rc-actions">
+        <button class="btn" style="margin-top:0;padding:11px 6px;font-size:12.5px;" onclick="saveReceiptPdf()">حفظ PDF</button>
+        <button class="btn" style="margin-top:0;padding:11px 6px;font-size:12.5px;background:#0f766e;" onclick="shareReceipt()">مشاركة</button>
+        <button class="btn secondary" style="margin-top:0;padding:11px 6px;font-size:12.5px;" onclick="closeReceipt()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // مفاتيح معزولة تماماً عن Smart Trader
     const K = {
       holder: "bank_holder_v1",
       iban: "bank_iban_v1",
@@ -618,6 +726,14 @@
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
+    }
+
+    function formatReceiptDate(d = new Date()) {
+      const pad = (x) => String(x).padStart(2, "0");
+      let h = d.getHours();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} - ${pad(h)}:${pad(d.getMinutes())} ${ampm}`;
     }
 
     function render() {
@@ -655,10 +771,10 @@
       if (!s.tx.length) {
         list.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:6px 0;">لا توجد عمليات مسجّلة حتى الآن.</div>';
       } else {
-        list.innerHTML = s.tx.slice(0, 15).map(item => {
+        list.innerHTML = s.tx.slice(0, 15).map((item, i) => {
           const isIn = item.type === "in";
           return `
-            <div class="tx-item">
+            <div class="tx-item" onclick="openReceiptByIndex(${i})">
               <div class="tx-left">
                 <div class="tx-dot ${isIn ? "in" : ""}">${isIn ? "↓" : "↑"}</div>
                 <div>
@@ -691,13 +807,17 @@
       if (!amt || amt <= 0) return;
       const s = getState();
       localStorage.setItem(K.bal, String(s.bal + amt));
+      const now = new Date();
       s.tx.unshift({
         type: "in",
         to: "إضافة أموال",
+        iban: s.iban,
         amt,
         cur: "SAR",
-        due: "",
-        date: new Date().toLocaleDateString("ar-SA")
+        due: "إيداع",
+        ref: "DP-" + now.getTime().toString().slice(-8),
+        date: now.toLocaleDateString("ar-SA"),
+        dateFull: formatReceiptDate(now)
       });
       localStorage.setItem(K.tx, JSON.stringify(s.tx));
       render();
@@ -705,6 +825,7 @@
 
     function doTransfer() {
       const to = document.getElementById("beneficiary").value.trim() || "مستفيد";
+      const toIban = document.getElementById("toIban").value.trim();
       const amt = Number(document.getElementById("amount").value);
       const cur = document.getElementById("currency").value || "SAR";
       const due = document.getElementById("transferDue").value.trim();
@@ -715,21 +836,103 @@
       localStorage.setItem(K.bal, String(Math.max(0, s.bal - amt)));
       if (due) localStorage.setItem(K.due, due);
 
-      s.tx.unshift({
+      const now = new Date();
+      const txItem = {
         type: "out",
         to,
+        iban: toIban,
         amt,
         cur,
         due,
-        date: new Date().toLocaleDateString("ar-SA")
-      });
+        ref: "TX-" + now.getTime().toString().slice(-8),
+        date: now.toLocaleDateString("ar-SA"),
+        dateFull: formatReceiptDate(now)
+      };
+
+      s.tx.unshift(txItem);
       localStorage.setItem(K.tx, JSON.stringify(s.tx));
 
       document.getElementById("amount").value = "";
       document.getElementById("toIban").value = "";
       document.getElementById("transferDue").value = "";
-      showMsg(status, "تم تسجيل التحويل وتحديث الرصيد وخانة المطلوب.");
+      showMsg(status, "تم تسجيل التحويل وإصدار الإيصال.");
       render();
+      openReceipt(txItem);
+    }
+
+    function buildQrSvgDataUrl(text) {
+      const safe = String(text || "RECEIPT").slice(0, 48);
+      let hash = 2166136261;
+      for (let i = 0; i < safe.length; i++) {
+        hash ^= safe.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const n = 15, cell = 4;
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3);
+          const bit = isFinder
+            ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0)
+            : (((hash >>> ((r * n + c) % 31)) ^ (r * 7 + c * 13)) & 1);
+          if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#0f2537"/>`;
+        }
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n * cell}" height="${n * cell}" viewBox="0 0 ${n * cell} ${n * cell}"><rect width="100%" height="100%" fill="#fff"/>${rects}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function openReceiptByIndex(idx) {
+      const tx = getState().tx[idx];
+      if (tx) openReceipt(tx);
+    }
+
+    function openReceipt(item) {
+      const s = getState();
+      const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
+      document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
+      document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
+      document.getElementById("rcFrom").innerHTML = `${s.holder}<br><span style="color:#475569;font-size:11px;">${s.iban}</span>`;
+      document.getElementById("rcTo").innerHTML = `${item.to}${item.iban ? `<br><span style="color:#475569;font-size:11px;">${item.iban}</span>` : ""}`;
+      document.getElementById("rcPurpose").textContent = item.due || "تحويل";
+      document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
+      document.getElementById("rcQr").src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
+      document.getElementById("receiptModal").classList.add("show");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.remove("show");
+    }
+
+    function saveReceiptPdf() {
+      window.print();
+    }
+
+    async function shareReceipt() {
+      const ref = document.getElementById("rcRef").textContent || "Transaction-Receipt";
+      const summary = [
+        document.getElementById("rcBankName").textContent,
+        "إيصال التحويل / Transfer Receipt",
+        ref,
+        "التاريخ: " + document.getElementById("rcDate").textContent,
+        "المبلغ: " + document.getElementById("rcAmount").textContent,
+        "من: " + document.getElementById("rcFrom").innerText.replace(/\n/g, " - "),
+        "إلى: " + document.getElementById("rcTo").innerText.replace(/\n/g, " - "),
+        "الغرض: " + document.getElementById("rcPurpose").textContent
+      ].join("\n");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Transaction-Receipt", text: summary });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(summary).catch(() => {});
+        alert("تم نسخ تفاصيل الإيصال؛ استخدم زر (حفظ PDF) لتصديره كملف PDF.");
+      } else {
+        window.print();
+      }
     }
 
     function saveDue() {

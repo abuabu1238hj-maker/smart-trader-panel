@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b2545" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="البنك" />
+  <link rel="manifest" href="/smart-trader-panel/bank/manifest.json" />
   <title>مباشر — المحفظة المصرفية</title>
   <style>
     :root {
@@ -776,6 +781,14 @@
       ["home", "transfer", "due", "more"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/smart-trader-panel/bank/sw.js", {
+          scope: "/smart-trader-panel/bank/"
+        }).catch(() => {});
       });
     }
 

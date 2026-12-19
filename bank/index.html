@@ -1,1 +1,785 @@
-<h1>Bank</h1>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b2545" />
+  <title>مباشر — المحفظة المصرفية</title>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --blue: #1e56a0;
+      --blue-soft: #eaf1fb;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #0f2537;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --danger-bg: #fff1f2;
+      --danger-bd: #fda4af;
+      --danger-tx: #9f1239;
+      --ok-bg: #ecfdf5;
+      --ok-tx: #065f46;
+      --in-tx: #047857;
+      --out-tx: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* الهيدر العلوي عند الدخول */
+    .hero {
+      background: linear-gradient(145deg, var(--navy) 0%, #153e75 55%, var(--blue) 100%);
+      color: #fff;
+      padding: 18px 16px 76px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .greet small {
+      display: block;
+      font-size: 12px;
+      opacity: 0.82;
+    }
+
+    .greet strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: -60px auto 0;
+      padding: 0 14px;
+    }
+
+    /* بطاقة الحساب الرئيسية */
+    .account-card {
+      background: linear-gradient(135deg, #0d2b52 0%, #1a4d8f 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(11, 37, 69, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .acc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .acc-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .bal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 10px;
+      gap: 8px;
+    }
+
+    .bal-amount {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .eye-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .acc-iban {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      opacity: 0.85;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+      gap: 8px;
+    }
+
+    .acc-iban span {
+      direction: ltr;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    /* إشعار المطلوب */
+    .due-banner {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-bd);
+      color: var(--danger-tx);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
+    }
+
+    .due-banner.show {
+      display: flex;
+    }
+
+    .due-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .due-body {
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* الاختصارات السريعة */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 37, 55, 0.05);
+    }
+
+    .q-btn {
+      background: none;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .q-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* البطاقات العامة */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 37, 55, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title small {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* سجل العمليات */
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid #eef2f6;
+      gap: 10px;
+    }
+
+    .tx-item:first-child {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      background: #fef2f2;
+      color: var(--out-tx);
+    }
+
+    .tx-dot.in {
+      background: #ecfdf5;
+      color: var(--in-tx);
+    }
+
+    .tx-name {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tx-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-amt {
+      font-size: 13.5px;
+      font-weight: 900;
+      direction: ltr;
+      white-space: nowrap;
+      color: var(--out-tx);
+    }
+
+    .tx-amt.in {
+      color: var(--in-tx);
+    }
+
+    /* النماذج */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.12);
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok-tx);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-btn span {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="avatar">م</div>
+        <div class="greet">
+          <small>أهلاً بك</small>
+          <strong id="holderNameView">الحساب الجاري</strong>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="icon-btn" title="المطلوب" onclick="switchTab('due')">!</button>
+        <button class="icon-btn" title="الإعدادات" onclick="switchTab('more')">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بطاقة الحساب -->
+    <section class="account-card">
+      <div class="acc-head">
+        <span>الرصيد المتاح</span>
+        <span class="acc-badge">حساب جاري</span>
+      </div>
+      <div class="bal-row">
+        <div id="balanceText" class="bal-amount">0.00 SAR</div>
+        <button id="eyeToggle" class="eye-btn" onclick="toggleBalance()">إخفاء</button>
+      </div>
+      <div class="acc-iban">
+        <span id="ibanText">SA00 0000 0000 0000 0000 0000</span>
+        <button class="eye-btn" style="padding:4px 8px;font-size:11px;" onclick="copyIban()">نسخ</button>
+      </div>
+    </section>
+
+    <!-- شريط المطلوب -->
+    <section id="dueBanner" class="due-banner" onclick="switchTab('due')">
+      <div style="font-size:18px;line-height:1;">⚠️</div>
+      <div>
+        <div class="due-title">المطلوب</div>
+        <div id="dueBannerText" class="due-body"></div>
+      </div>
+    </section>
+
+    <!-- تبويب الرئيسية -->
+    <section id="tab-home">
+      <div class="quick-grid">
+        <button class="q-btn" onclick="switchTab('transfer')">
+          <div class="q-icon">⇄</div>
+          <span>تحويل</span>
+        </button>
+        <button class="q-btn" onclick="quickDeposit()">
+          <div class="q-icon">＋</div>
+          <span>إضافة أموال</span>
+        </button>
+        <button class="q-btn" onclick="switchTab('due')">
+          <div class="q-icon">!</div>
+          <span>المطلوب</span>
+        </button>
+        <button class="q-btn" onclick="switchTab('more')">
+          <div class="q-icon">≡</div>
+          <span>الإعدادات</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>آخر العمليات</span>
+          <small onclick="switchTab('transfer')">عملية جديدة</small>
+        </h2>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <!-- تبويب التحويل -->
+    <section id="tab-transfer" class="hidden">
+      <div class="card">
+        <h2 class="card-title"><span>تحويل بنكي</span></h2>
+        <label>اسم المستفيد</label>
+        <input id="beneficiary" placeholder="مثال: حساب فرعي أو اسم المستفيد" />
+        <label>رقم الحساب أو الآيبان (اختياري)</label>
+        <input id="toIban" placeholder="SA..." dir="ltr" />
+        <div class="row2">
+          <div>
+            <label>المبلغ</label>
+            <input id="amount" type="number" step="0.01" placeholder="0.00" />
+          </div>
+          <div>
+            <label>العملة</label>
+            <select id="currency">
+              <option value="SAR">SAR</option>
+              <option value="USD">USD</option>
+              <option value="YER">YER</option>
+            </select>
+          </div>
+        </div>
+        <label>خانة المطلوب (يظهر في التنبيه العلوي بعد التحويل)</label>
+        <input id="transferDue" placeholder="مثال: سداد التزام خلال 24 ساعة" />
+        <button class="btn" onclick="doTransfer()">تنفيذ التحويل</button>
+        <div id="txStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- تبويب المطلوب -->
+    <section id="tab-due" class="hidden">
+      <div class="card">
+        <h2 class="card-title"><span>إدارة خانة المطلوب</span></h2>
+        <label>نص المطلوب</label>
+        <textarea id="dueText" rows="3" placeholder="اكتب نص المطلوب أو التنبيه الذي سيظهر عند الدخول..."></textarea>
+        <label>المهلة الزمنية (بالساعات - اختياري)</label>
+        <input id="dueHours" type="number" min="0" placeholder="مثال: 24" />
+        <button class="btn" onclick="saveDue()">حفظ وإظهار المطلوب</button>
+        <button class="btn secondary" onclick="clearDue()">إخفاء وحذف المطلوب</button>
+        <div id="dueStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- تبويب المزيد / الإعدادات -->
+    <section id="tab-more" class="hidden">
+      <div class="card">
+        <h2 class="card-title"><span>إعدادات الحساب</span></h2>
+        <label>اسم صاحب الحساب</label>
+        <input id="holderInput" placeholder="الحساب الجاري" />
+        <label>الرصيد</label>
+        <input id="initBalance" type="number" step="0.01" />
+        <label>رقم الآيبان</label>
+        <input id="ibanInput" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" />
+        <button class="btn" onclick="saveAccount()">حفظ التغييرات</button>
+        <button class="btn secondary" onclick="clearHistory()">مسح سجل العمليات فقط</button>
+        <div id="cfgStatus" class="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-btn active" onclick="switchTab('home')">
+      <span>⌂</span>الرئيسية
+    </button>
+    <button id="nav-transfer" class="nav-btn" onclick="switchTab('transfer')">
+      <span>⇄</span>التحويل
+    </button>
+    <button id="nav-due" class="nav-btn" onclick="switchTab('due')">
+      <span>!</span>المطلوب
+    </button>
+    <button id="nav-more" class="nav-btn" onclick="switchTab('more')">
+      <span>≡</span>المزيد
+    </button>
+  </nav>
+
+  <script>
+    // مفاتيح معزولة تماماً عن Smart Trader
+    const K = {
+      holder: "bank_holder_v1",
+      iban: "bank_iban_v1",
+      bal: "bank_balance_v1",
+      hide: "bank_hide_bal_v1",
+      tx: "bank_tx_v1",
+      due: "bank_due_v1",
+      exp: "bank_due_exp_v1"
+    };
+
+    function getState() {
+      return {
+        holder: localStorage.getItem(K.holder) || "الحساب الجاري",
+        iban: localStorage.getItem(K.iban) || "SA00 0000 0000 0000 0000 0000",
+        bal: Number(localStorage.getItem(K.bal) ?? "250000"),
+        hide: localStorage.getItem(K.hide) === "1",
+        tx: JSON.parse(localStorage.getItem(K.tx) || "[]"),
+        due: localStorage.getItem(K.due) || "",
+        exp: Number(localStorage.getItem(K.exp) || "0")
+      };
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function render() {
+      const s = getState();
+      document.getElementById("holderNameView").textContent = s.holder;
+      document.getElementById("holderInput").value = s.holder;
+      document.getElementById("ibanText").textContent = s.iban;
+      document.getElementById("ibanInput").value = s.iban;
+      document.getElementById("initBalance").value = s.bal;
+      document.getElementById("dueText").value = s.due;
+
+      const balEl = document.getElementById("balanceText");
+      const eyeEl = document.getElementById("eyeToggle");
+      if (s.hide) {
+        balEl.textContent = "•••••• SAR";
+        eyeEl.textContent = "إظهار";
+      } else {
+        balEl.textContent = fmt(s.bal) + " SAR";
+        eyeEl.textContent = "إخفاء";
+      }
+
+      const banner = document.getElementById("dueBanner");
+      const bannerText = document.getElementById("dueBannerText");
+      if (s.due.trim()) {
+        const left = s.exp > Date.now()
+          ? ` — المهلة المتبقية: ${Math.ceil((s.exp - Date.now()) / 3600000)} ساعة`
+          : "";
+        bannerText.textContent = s.due + left;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+
+      const list = document.getElementById("txList");
+      if (!s.tx.length) {
+        list.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:6px 0;">لا توجد عمليات مسجّلة حتى الآن.</div>';
+      } else {
+        list.innerHTML = s.tx.slice(0, 15).map(item => {
+          const isIn = item.type === "in";
+          return `
+            <div class="tx-item">
+              <div class="tx-left">
+                <div class="tx-dot ${isIn ? "in" : ""}">${isIn ? "↓" : "↑"}</div>
+                <div>
+                  <div class="tx-name">${item.to}</div>
+                  <div class="tx-meta">${item.due ? "المطلوب: " + item.due : (item.date || "")}</div>
+                </div>
+              </div>
+              <div class="tx-amt ${isIn ? "in" : ""}">${isIn ? "+" : "-"}${fmt(item.amt)} ${item.cur}</div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function toggleBalance() {
+      const s = getState();
+      localStorage.setItem(K.hide, s.hide ? "0" : "1");
+      render();
+    }
+
+    function copyIban() {
+      const iban = getState().iban;
+      if (navigator.clipboard) navigator.clipboard.writeText(iban).catch(() => {});
+      alert("تم نسخ رقم الآيبان");
+    }
+
+    function quickDeposit() {
+      const raw = prompt("أدخل المبلغ المراد إضافته للرصيد:", "1000");
+      const amt = Number(raw);
+      if (!amt || amt <= 0) return;
+      const s = getState();
+      localStorage.setItem(K.bal, String(s.bal + amt));
+      s.tx.unshift({
+        type: "in",
+        to: "إضافة أموال",
+        amt,
+        cur: "SAR",
+        due: "",
+        date: new Date().toLocaleDateString("ar-SA")
+      });
+      localStorage.setItem(K.tx, JSON.stringify(s.tx));
+      render();
+    }
+
+    function doTransfer() {
+      const to = document.getElementById("beneficiary").value.trim() || "مستفيد";
+      const amt = Number(document.getElementById("amount").value);
+      const cur = document.getElementById("currency").value || "SAR";
+      const due = document.getElementById("transferDue").value.trim();
+      const status = document.getElementById("txStatus");
+
+      if (!amt || amt <= 0) return;
+      const s = getState();
+      localStorage.setItem(K.bal, String(Math.max(0, s.bal - amt)));
+      if (due) localStorage.setItem(K.due, due);
+
+      s.tx.unshift({
+        type: "out",
+        to,
+        amt,
+        cur,
+        due,
+        date: new Date().toLocaleDateString("ar-SA")
+      });
+      localStorage.setItem(K.tx, JSON.stringify(s.tx));
+
+      document.getElementById("amount").value = "";
+      document.getElementById("toIban").value = "";
+      document.getElementById("transferDue").value = "";
+      showMsg(status, "تم تسجيل التحويل وتحديث الرصيد وخانة المطلوب.");
+      render();
+    }
+
+    function saveDue() {
+      const due = document.getElementById("dueText").value.trim();
+      const hours = Number(document.getElementById("dueHours").value || "0");
+      localStorage.setItem(K.due, due);
+      if (hours > 0) {
+        localStorage.setItem(K.exp, String(Date.now() + hours * 3600000));
+      } else {
+        localStorage.removeItem(K.exp);
+      }
+      showMsg(document.getElementById("dueStatus"), "تم تحديث خانة المطلوب.");
+      render();
+    }
+
+    function clearDue() {
+      localStorage.removeItem(K.due);
+      localStorage.removeItem(K.exp);
+      document.getElementById("dueText").value = "";
+      document.getElementById("dueHours").value = "";
+      showMsg(document.getElementById("dueStatus"), "تم إخفاء إشعار المطلوب.");
+      render();
+    }
+
+    function saveAccount() {
+      const holder = document.getElementById("holderInput").value.trim() || "الحساب الجاري";
+      const bal = Number(document.getElementById("initBalance").value);
+      const iban = document.getElementById("ibanInput").value.trim() || "SA00 0000 0000 0000 0000 0000";
+      localStorage.setItem(K.holder, holder);
+      localStorage.setItem(K.iban, iban);
+      if (!Number.isNaN(bal) && bal >= 0) localStorage.setItem(K.bal, String(bal));
+      showMsg(document.getElementById("cfgStatus"), "تم حفظ إعدادات الحساب.");
+      render();
+    }
+
+    function clearHistory() {
+      localStorage.setItem(K.tx, "[]");
+      showMsg(document.getElementById("cfgStatus"), "تم مسح سجل العمليات.");
+      render();
+    }
+
+    function showMsg(el, text) {
+      el.textContent = text;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function switchTab(tab) {
+      ["home", "transfer", "due", "more"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

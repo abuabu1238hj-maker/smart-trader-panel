@@ -269,7 +269,7 @@
     }
 
     .tx-item:first-child { border-top: 0; padding-top: 2px; }
-    .tx-left { display: flex; align-items: center; gap: 10px; }
+    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .tx-dot {
       width: 36px;
@@ -281,6 +281,7 @@
       font-weight: 900;
       background: #fef2f2;
       color: var(--out-tx);
+      flex-shrink: 0;
     }
 
     .tx-dot.in { background: #ecfdf5; color: var(--in-tx); }
@@ -385,12 +386,12 @@
     .receipt-modal {
       position: fixed;
       inset: 0;
-      background: rgba(11, 37, 69, 0.75);
+      background: rgba(11, 37, 69, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 60;
+      z-index: 999;
       overflow-y: auto;
     }
 
@@ -473,6 +474,7 @@
       border-radius: 8px;
       padding: 4px;
       background: #fff;
+      display: block;
     }
 
     .rc-actions {
@@ -617,6 +619,7 @@
         <input id="ibanInput" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" />
         <button class="btn" onclick="saveAccount()">حفظ التغييرات</button>
         <button class="btn secondary" onclick="clearHistory()">مسح سجل العمليات فقط</button>
+        <button class="btn secondary" onclick="forceResetCache()">تحديث الكاش وإعادة تحميل التطبيق</button>
         <div id="cfgStatus" class="status"></div>
       </div>
     </section>
@@ -699,7 +702,7 @@
   </div>
 
   <script>
-    const K = {
+    const BANK_KEYS = {
       holder: "bank_holder_v1",
       iban: "bank_iban_v1",
       bal: "bank_balance_v1",
@@ -709,15 +712,30 @@
       exp: "bank_due_exp_v1"
     };
 
+    function escHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getState() {
+      let tx = [];
+      try {
+        tx = JSON.parse(localStorage.getItem(BANK_KEYS.tx) || "[]");
+        if (!Array.isArray(tx)) tx = [];
+      } catch (_) {
+        tx = [];
+      }
       return {
-        holder: localStorage.getItem(K.holder) || "الحساب الجاري",
-        iban: localStorage.getItem(K.iban) || "SA00 0000 0000 0000 0000 0000",
-        bal: Number(localStorage.getItem(K.bal) ?? "250000"),
-        hide: localStorage.getItem(K.hide) === "1",
-        tx: JSON.parse(localStorage.getItem(K.tx) || "[]"),
-        due: localStorage.getItem(K.due) || "",
-        exp: Number(localStorage.getItem(K.exp) || "0")
+        holder: localStorage.getItem(BANK_KEYS.holder) || "الحساب الجاري",
+        iban: localStorage.getItem(BANK_KEYS.iban) || "SA00 0000 0000 0000 0000 0000",
+        bal: Number(localStorage.getItem(BANK_KEYS.bal) ?? "250000"),
+        hide: localStorage.getItem(BANK_KEYS.hide) === "1",
+        tx,
+        due: localStorage.getItem(BANK_KEYS.due) || "",
+        exp: Number(localStorage.getItem(BANK_KEYS.exp) || "0")
       };
     }
 
@@ -773,25 +791,34 @@
       } else {
         list.innerHTML = s.tx.slice(0, 15).map((item, i) => {
           const isIn = item.type === "in";
+          const name = escHtml(item.to || "عملية");
+          const meta = escHtml(item.due ? "المطلوب: " + item.due : (item.date || ""));
           return `
-            <div class="tx-item" onclick="openReceiptByIndex(${i})">
+            <div class="tx-item" data-tx-index="${i}">
               <div class="tx-left">
                 <div class="tx-dot ${isIn ? "in" : ""}">${isIn ? "↓" : "↑"}</div>
                 <div>
-                  <div class="tx-name">${item.to}</div>
-                  <div class="tx-meta">${item.due ? "المطلوب: " + item.due : (item.date || "")}</div>
+                  <div class="tx-name">${name}</div>
+                  <div class="tx-meta">${meta}</div>
                 </div>
               </div>
-              <div class="tx-amt ${isIn ? "in" : ""}">${isIn ? "+" : "-"}${fmt(item.amt)} ${item.cur}</div>
+              <div class="tx-amt ${isIn ? "in" : ""}">${isIn ? "+" : "-"}${fmt(item.amt)} ${escHtml(item.cur || "SAR")}</div>
             </div>
           `;
         }).join("");
+
+        list.querySelectorAll(".tx-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.getAttribute("data-tx-index"));
+            openReceiptByIndex(idx);
+          });
+        });
       }
     }
 
     function toggleBalance() {
       const s = getState();
-      localStorage.setItem(K.hide, s.hide ? "0" : "1");
+      localStorage.setItem(BANK_KEYS.hide, s.hide ? "0" : "1");
       render();
     }
 
@@ -806,9 +833,9 @@
       const amt = Number(raw);
       if (!amt || amt <= 0) return;
       const s = getState();
-      localStorage.setItem(K.bal, String(s.bal + amt));
+      localStorage.setItem(BANK_KEYS.bal, String(s.bal + amt));
       const now = new Date();
-      s.tx.unshift({
+      const txItem = {
         type: "in",
         to: "إضافة أموال",
         iban: s.iban,
@@ -818,9 +845,11 @@
         ref: "DP-" + now.getTime().toString().slice(-8),
         date: now.toLocaleDateString("ar-SA"),
         dateFull: formatReceiptDate(now)
-      });
-      localStorage.setItem(K.tx, JSON.stringify(s.tx));
+      };
+      s.tx.unshift(txItem);
+      localStorage.setItem(BANK_KEYS.tx, JSON.stringify(s.tx));
       render();
+      openReceipt(txItem);
     }
 
     function doTransfer() {
@@ -833,8 +862,8 @@
 
       if (!amt || amt <= 0) return;
       const s = getState();
-      localStorage.setItem(K.bal, String(Math.max(0, s.bal - amt)));
-      if (due) localStorage.setItem(K.due, due);
+      localStorage.setItem(BANK_KEYS.bal, String(Math.max(0, s.bal - amt)));
+      if (due) localStorage.setItem(BANK_KEYS.due, due);
 
       const now = new Date();
       const txItem = {
@@ -850,7 +879,7 @@
       };
 
       s.tx.unshift(txItem);
-      localStorage.setItem(K.tx, JSON.stringify(s.tx));
+      localStorage.setItem(BANK_KEYS.tx, JSON.stringify(s.tx));
 
       document.getElementById("amount").value = "";
       document.getElementById("toIban").value = "";
@@ -888,16 +917,26 @@
     }
 
     function openReceipt(item) {
-      const s = getState();
-      const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
-      document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
-      document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
-      document.getElementById("rcFrom").innerHTML = `${s.holder}<br><span style="color:#475569;font-size:11px;">${s.iban}</span>`;
-      document.getElementById("rcTo").innerHTML = `${item.to}${item.iban ? `<br><span style="color:#475569;font-size:11px;">${item.iban}</span>` : ""}`;
-      document.getElementById("rcPurpose").textContent = item.due || "تحويل";
-      document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
-      document.getElementById("rcQr").src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
-      document.getElementById("receiptModal").classList.add("show");
+      try {
+        const s = getState();
+        const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
+        document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
+        document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
+        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder)}<br><span style="color:#475569;font-size:11px;">${escHtml(s.iban)}</span>`;
+        document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#475569;font-size:11px;">${escHtml(item.iban)}</span>` : ""}`;
+        document.getElementById("rcPurpose").textContent = item.due || (item.type === "in" ? "إيداع" : "تحويل");
+        document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
+
+        const qrEl = document.getElementById("rcQr");
+        try {
+          qrEl.src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
+          qrEl.style.display = "block";
+        } catch (_) {
+          qrEl.style.display = "none";
+        }
+      } finally {
+        document.getElementById("receiptModal").classList.add("show");
+      }
     }
 
     function closeReceipt() {
@@ -938,19 +977,19 @@
     function saveDue() {
       const due = document.getElementById("dueText").value.trim();
       const hours = Number(document.getElementById("dueHours").value || "0");
-      localStorage.setItem(K.due, due);
+      localStorage.setItem(BANK_KEYS.due, due);
       if (hours > 0) {
-        localStorage.setItem(K.exp, String(Date.now() + hours * 3600000));
+        localStorage.setItem(BANK_KEYS.exp, String(Date.now() + hours * 3600000));
       } else {
-        localStorage.removeItem(K.exp);
+        localStorage.removeItem(BANK_KEYS.exp);
       }
       showMsg(document.getElementById("dueStatus"), "تم تحديث خانة المطلوب.");
       render();
     }
 
     function clearDue() {
-      localStorage.removeItem(K.due);
-      localStorage.removeItem(K.exp);
+      localStorage.removeItem(BANK_KEYS.due);
+      localStorage.removeItem(BANK_KEYS.exp);
       document.getElementById("dueText").value = "";
       document.getElementById("dueHours").value = "";
       showMsg(document.getElementById("dueStatus"), "تم إخفاء إشعار المطلوب.");
@@ -961,17 +1000,39 @@
       const holder = document.getElementById("holderInput").value.trim() || "الحساب الجاري";
       const bal = Number(document.getElementById("initBalance").value);
       const iban = document.getElementById("ibanInput").value.trim() || "SA00 0000 0000 0000 0000 0000";
-      localStorage.setItem(K.holder, holder);
-      localStorage.setItem(K.iban, iban);
-      if (!Number.isNaN(bal) && bal >= 0) localStorage.setItem(K.bal, String(bal));
+      localStorage.setItem(BANK_KEYS.holder, holder);
+      localStorage.setItem(BANK_KEYS.iban, iban);
+      if (!Number.isNaN(bal) && bal >= 0) localStorage.setItem(BANK_KEYS.bal, String(bal));
       showMsg(document.getElementById("cfgStatus"), "تم حفظ إعدادات الحساب.");
       render();
     }
 
     function clearHistory() {
-      localStorage.setItem(K.tx, "[]");
+      localStorage.setItem(BANK_KEYS.tx, "[]");
       showMsg(document.getElementById("cfgStatus"), "تم مسح سجل العمليات.");
       render();
+    }
+
+    async function forceResetCache() {
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const reg of regs) {
+            if (reg.scope.includes("/smart-trader-panel/bank/")) {
+              await reg.unregister();
+            }
+          }
+        }
+        if ("caches" in window) {
+          const names = await caches.keys();
+          for (const name of names) {
+            if (name.includes("bank")) await caches.delete(name);
+          }
+        }
+      } catch (_) {}
+      const url = new URL(location.href);
+      url.searchParams.set("r", String(Date.now()));
+      location.replace(url.toString());
     }
 
     function showMsg(el, text) {

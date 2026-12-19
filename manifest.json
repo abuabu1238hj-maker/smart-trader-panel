@@ -1,9 +1,11 @@
 {
   "name": "Smart Trader",
   "short_name": "Smart Trader",
+  "id": "./admin.html",
   "start_url": "./admin.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#07090e",
   "theme_color": "#07090e",
   "icons": [

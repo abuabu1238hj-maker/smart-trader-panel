@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-trader-pwa-v1";
+const CACHE_NAME = "smart-trader-pwa-v2";
 const ASSETS_TO_CACHE = [
   "./admin.html",
   "./manifest.json"

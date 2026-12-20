@@ -59,19 +59,18 @@
 
     .brand { display: flex; align-items: center; gap: 10px; }
 
-    .avatar {
-      width: 40px;
-      height: 40px;
+    .logo-mark {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #ffffff;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
     }
 
-    .greet small { display: block; font-size: 12px; opacity: 0.85; }
+    .greet small { display: block; font-size: 12px; opacity: 0.88; }
     .greet strong { font-size: 16px; font-weight: 800; }
 
     .hero-actions { display: flex; gap: 8px; }
@@ -112,7 +111,7 @@
     }
 
     .bal-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 10px; gap: 8px; }
-    .bal-amount { font-size: 28px; font-weight: 900; letter-spacing: 0.3px; direction: ltr; text-align: right; }
+    .bal-amount { font-size: 28px; font-weight: 900; letter-spacing: 0.4px; direction: ltr; text-align: right; }
 
     .eye-btn {
       background: rgba(255, 255, 255, 0.16);
@@ -130,13 +129,13 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      opacity: 0.9;
+      opacity: 0.92;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
       padding-top: 10px;
       gap: 8px;
     }
 
-    .acc-iban span { direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .acc-iban span { direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.5px; }
 
     .due-banner {
       background: var(--danger-bg);
@@ -472,10 +471,12 @@
       border-bottom: 2px solid #1b36e6;
       padding-bottom: 14px;
       margin-bottom: 14px;
+      gap: 10px;
     }
 
-    .rc-brand { font-weight: 900; color: #1b36e6; font-size: 18px; line-height: 1.3; }
-    .rc-brand small { display: block; color: #1f2937; font-weight: 700; font-size: 13px; }
+    .rc-brand { display: flex; align-items: center; gap: 10px; color: #1b36e6; }
+    .rc-brand-text { font-weight: 900; font-size: 17px; line-height: 1.25; }
+    .rc-brand-text small { display: block; color: #1f2937; font-weight: 700; font-size: 12.5px; }
     .rc-title { text-align: left; }
     .rc-title strong { display: block; font-size: 20px; font-weight: 900; }
     .rc-title span { font-size: 14px; color: #1b36e6; font-weight: 800; }
@@ -503,7 +504,13 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <div class="avatar">ر</div>
+        <div class="logo-mark" aria-label="شعار مصرف الراجحي">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 9L52 21V43L32 55L12 43V21L32 9Z" stroke="#1b36e6" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M32 19L43 26V40L32 47L21 40V26L32 19Z" stroke="#1b36e6" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="33" r="4" fill="#1b36e6"/>
+          </svg>
+        </div>
         <div class="greet">
           <small>مصرف الراجحي</small>
           <strong id="holderNameView">الحساب الجاري</strong>
@@ -739,8 +746,15 @@
       <div>
         <div class="rc-head">
           <div class="rc-brand">
-            <span id="rcBankName">مصرف الراجحي</span>
-            <small>alrajhi bank</small>
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 9L52 21V43L32 55L12 43V21L32 9Z" stroke="#1b36e6" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M32 19L43 26V40L32 47L21 40V26L32 19Z" stroke="#1b36e6" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle cx="32" cy="33" r="4" fill="#1b36e6"/>
+            </svg>
+            <div class="rc-brand-text">
+              <span id="rcBankName">مصرف الراجحي</span>
+              <small>alrajhi bank</small>
+            </div>
           </div>
           <div class="rc-title">
             <strong>إيصال التحويل</strong>
@@ -802,6 +816,14 @@
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function maskIbanZeros(iban) {
+      const raw = String(iban || "").trim();
+      if (!raw) return "";
+      return raw
+        .replace(/0{2,}/g, (m) => "*".repeat(m.length))
+        .replace(/(SA)\*\*/i, "$1**");
+    }
+
     function toggleCustomPurpose() {
       const sel = document.getElementById("purposeSelect").value;
       document.getElementById("customPurpose").classList.toggle("hidden", sel !== "custom");
@@ -836,7 +858,7 @@
         }
         document.getElementById("cfName").textContent = document.getElementById("beneficiary").value.trim();
         document.getElementById("cfBank").textContent = document.getElementById("bankName").value;
-        document.getElementById("cfIban").textContent = document.getElementById("toIban").value.trim() || "—";
+        document.getElementById("cfIban").textContent = maskIbanZeros(document.getElementById("toIban").value.trim()) || "—";
         document.getElementById("cfAmount").textContent = `${fmt(amt)} ${document.getElementById("currency").value}`;
         document.getElementById("cfPurpose").textContent = getSelectedPurpose();
       }
@@ -879,10 +901,11 @@
 
     function render() {
       const s = getState();
+      const maskedIban = maskIbanZeros(s.iban);
       document.getElementById("holderNameView").textContent = s.holder || "الحساب الجاري";
       document.getElementById("holderInput").value = s.holder;
-      document.getElementById("ibanText").textContent = s.iban;
-      document.getElementById("ibanInput").value = s.iban;
+      document.getElementById("ibanText").textContent = maskedIban;
+      document.getElementById("ibanInput").value = maskedIban;
       document.getElementById("initBalance").value = s.bal;
       document.getElementById("dueText").value = s.due;
       document.getElementById("dueFee").value = s.fee || "";
@@ -890,7 +913,7 @@
 
       const balEl = document.getElementById("balanceText");
       const eyeEl = document.getElementById("eyeToggle");
-      balEl.textContent = s.hide ? "•••••• SAR" : fmt(s.bal) + " SAR";
+      balEl.textContent = s.hide ? "****** SAR" : fmt(s.bal) + " SAR";
       eyeEl.textContent = s.hide ? "إظهار" : "إخفاء";
 
       const banner = document.getElementById("dueBanner");
@@ -933,7 +956,7 @@
       const s = getState();
       const to = document.getElementById("beneficiary").value.trim() || "مستفيد";
       const bank = document.getElementById("bankName").value;
-      const toIban = document.getElementById("toIban").value.trim();
+      const toIban = maskIbanZeros(document.getElementById("toIban").value.trim());
       const amt = Number(document.getElementById("amount").value);
       const cur = document.getElementById("currency").value || "SAR";
       const purpose = getSelectedPurpose();
@@ -1018,7 +1041,7 @@
     }
 
     function copyIban() {
-      const iban = getState().iban;
+      const iban = maskIbanZeros(getState().iban);
       if (!iban) return;
       if (navigator.clipboard) navigator.clipboard.writeText(iban).catch(() => {});
       alert("تم نسخ رقم الآيبان");
@@ -1032,7 +1055,7 @@
       localStorage.setItem(BANK_KEYS.bal, String(s.bal + amt));
       const now = new Date();
       const txItem = {
-        type: "in", to: "إضافة أموال", iban: s.iban, amt, cur: "SAR", purpose: "إيداع",
+        type: "in", to: "إضافة أموال", iban: maskIbanZeros(s.iban), amt, cur: "SAR", purpose: "إيداع",
         ref: "DP-" + now.getTime().toString().slice(-8), date: now.toLocaleDateString("ar-SA"), dateFull: formatReceiptDate(now)
       };
       s.tx.unshift(txItem);
@@ -1063,11 +1086,13 @@
     function openReceipt(item) {
       try {
         const s = getState();
+        const fromIban = maskIbanZeros(s.iban);
+        const toIban = maskIbanZeros(item.iban);
         const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
         document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
         document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
-        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder || "الحساب الجاري")}${s.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(s.iban)}</span>` : ""}`;
-        document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(item.iban)}</span>` : ""}`;
+        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder || "الحساب الجاري")}${fromIban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(fromIban)}</span>` : ""}`;
+        document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${toIban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(toIban)}</span>` : ""}`;
         document.getElementById("rcPurpose").textContent = item.purpose || item.due || (item.type === "in" ? "إيداع" : "تحويل");
         document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
         document.getElementById("rcQr").src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);

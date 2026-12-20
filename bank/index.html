@@ -527,7 +527,7 @@
         <button id="eyeToggle" class="eye-btn" onclick="toggleBalance()">إخفاء</button>
       </div>
       <div class="acc-iban">
-        <span id="ibanText">SA00 0000 0000 0000 0000 0000</span>
+        <span id="ibanText"></span>
         <button class="eye-btn" style="padding:4px 8px;font-size:11px;" onclick="copyIban()">نسخ</button>
       </div>
     </section>
@@ -583,7 +583,7 @@
         <div id="step-1">
           <h2 class="card-title"><span>بيانات المستفيد</span></h2>
           <label>اسم المستفيد *</label>
-          <input id="beneficiary" placeholder="مثال: زكريا المطوع بن فالح العتيبي" />
+          <input id="beneficiary" value="" autocomplete="off" />
           <label>اسم البنك *</label>
           <select id="bankName">
             <option value="مصرف الراجحي" selected>مصرف الراجحي</option>
@@ -593,7 +593,7 @@
             <option value="بنك آخر">بنك آخر</option>
           </select>
           <label>رقم الحساب أو الآيبان *</label>
-          <input id="toIban" placeholder="SA06 8000 0377 6080 1622 5471" dir="ltr" />
+          <input id="toIban" value="" dir="ltr" autocomplete="off" />
           <button class="btn" onclick="goStep(2)">حفظ واستمرار ←</button>
         </div>
 
@@ -601,7 +601,7 @@
         <div id="step-2" class="hidden">
           <h2 class="card-title"><span>أدخل المبلغ</span></h2>
           <label>المبلغ *</label>
-          <input id="amount" type="number" step="0.01" placeholder="0.00" />
+          <input id="amount" type="number" step="0.01" value="" />
           <div class="row2">
             <div>
               <label>العملة *</label>
@@ -623,7 +623,7 @@
               </select>
             </div>
           </div>
-          <input id="customPurpose" class="hidden" style="margin-top:8px;" placeholder="اكتب الغرض المخصص..." />
+          <input id="customPurpose" class="hidden" style="margin-top:8px;" value="" />
 
           <div class="keypad">
             <button type="button" class="key-btn" onclick="keyPress('1')">1</button>
@@ -687,15 +687,15 @@
       <div class="card">
         <h2 class="card-title"><span>إدارة خانة المطلوب</span></h2>
         <label>نص المطلوب</label>
-        <textarea id="dueText" rows="3" placeholder="اكتب نص المطلوب أو التنبيه الذي سيظهر عند الدخول..."></textarea>
+        <textarea id="dueText" rows="3"></textarea>
         <div class="row2">
           <div>
             <label>المهلة الزمنية (بالساعات)</label>
-            <input id="dueHours" type="number" min="0" placeholder="مثال: 24" />
+            <input id="dueHours" type="number" min="0" value="" />
           </div>
           <div>
             <label>مبلغ التأكيد المطلوب (اختياري)</label>
-            <input id="dueFee" type="number" step="0.01" placeholder="مثال: 18500" />
+            <input id="dueFee" type="number" step="0.01" value="" />
           </div>
         </div>
         <label>حالة تنفيذ التحويل</label>
@@ -703,7 +703,7 @@
           <option value="success">ناجح (إصدار إيصال مباشرة)</option>
           <option value="fail_due">فشل (يتطلب تأكيد المستفيد / المطلوب)</option>
         </select>
-        <button class="btn" onclick="saveDue()">حفظ وإظهار المطلوب</button>
+        <button class="btn" onclick="saveDue()">حفظ إعدادات المطلوب</button>
         <button class="btn secondary" onclick="clearDue()">إخفاء وحذف المطلوب</button>
         <div id="dueStatus" class="status"></div>
       </div>
@@ -713,11 +713,11 @@
       <div class="card">
         <h2 class="card-title"><span>إعدادات الحساب</span></h2>
         <label>اسم صاحب الحساب</label>
-        <input id="holderInput" placeholder="الحساب الجاري" />
+        <input id="holderInput" value="" />
         <label>الرصيد</label>
         <input id="initBalance" type="number" step="0.01" />
         <label>رقم الآيبان</label>
-        <input id="ibanInput" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" />
+        <input id="ibanInput" dir="ltr" value="" />
         <button class="btn" onclick="saveAccount()">حفظ التغييرات</button>
         <button class="btn secondary" onclick="clearHistory()">مسح سجل العمليات فقط</button>
         <button class="btn secondary" onclick="forceResetCache()">تحديث الكاش وإعادة تحميل التطبيق</button>
@@ -796,6 +796,7 @@
     };
 
     let lastWizardTx = null;
+    let showDueOnConfirm = false;
 
     function escHtml(v) {
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -852,14 +853,14 @@
       let tx = [];
       try { tx = JSON.parse(localStorage.getItem(BANK_KEYS.tx) || "[]"); if (!Array.isArray(tx)) tx = []; } catch (_) { tx = []; }
       return {
-        holder: localStorage.getItem(BANK_KEYS.holder) || "الحساب الجاري",
-        iban: localStorage.getItem(BANK_KEYS.iban) || "SA00 0000 0000 0000 0000 0000",
+        holder: localStorage.getItem(BANK_KEYS.holder) ?? "الحساب الجاري",
+        iban: localStorage.getItem(BANK_KEYS.iban) ?? "",
         bal: Number(localStorage.getItem(BANK_KEYS.bal) ?? "250000"),
         hide: localStorage.getItem(BANK_KEYS.hide) === "1",
         tx,
         due: localStorage.getItem(BANK_KEYS.due) || "",
         exp: Number(localStorage.getItem(BANK_KEYS.exp) || "0"),
-        fee: Number(localStorage.getItem(BANK_KEYS.fee) || "18500"),
+        fee: Number(localStorage.getItem(BANK_KEYS.fee) || "0"),
         mode: localStorage.getItem(BANK_KEYS.mode) || "success"
       };
     }
@@ -878,7 +879,7 @@
 
     function render() {
       const s = getState();
-      document.getElementById("holderNameView").textContent = s.holder;
+      document.getElementById("holderNameView").textContent = s.holder || "الحساب الجاري";
       document.getElementById("holderInput").value = s.holder;
       document.getElementById("ibanText").textContent = s.iban;
       document.getElementById("ibanInput").value = s.iban;
@@ -894,7 +895,7 @@
 
       const banner = document.getElementById("dueBanner");
       const bannerText = document.getElementById("dueBannerText");
-      if (s.due.trim()) {
+      if (showDueOnConfirm && s.due.trim()) {
         const left = s.exp > Date.now() ? ` — المهلة المتبقية: ${Math.ceil((s.exp - Date.now()) / 3600000)} ساعة` : "";
         bannerText.textContent = s.due + left;
         banner.classList.add("show");
@@ -936,6 +937,9 @@
       const amt = Number(document.getElementById("amount").value);
       const cur = document.getElementById("currency").value || "SAR";
       const purpose = getSelectedPurpose();
+
+      showDueOnConfirm = Boolean(s.due.trim());
+      render();
 
       goStep(4);
       document.getElementById("processingBox").classList.remove("hidden");
@@ -998,8 +1002,12 @@
     }
 
     function resetWizard() {
+      showDueOnConfirm = false;
+      document.getElementById("beneficiary").value = "";
+      document.getElementById("toIban").value = "";
       document.getElementById("amount").value = "";
       document.getElementById("customPurpose").value = "";
+      render();
       goStep(1);
     }
 
@@ -1011,6 +1019,7 @@
 
     function copyIban() {
       const iban = getState().iban;
+      if (!iban) return;
       if (navigator.clipboard) navigator.clipboard.writeText(iban).catch(() => {});
       alert("تم نسخ رقم الآيبان");
     }
@@ -1057,7 +1066,7 @@
         const ref = item.ref || ("TX-" + Date.now().toString().slice(-8));
         document.getElementById("rcDate").textContent = item.dateFull || item.date || formatReceiptDate();
         document.getElementById("rcAmount").textContent = `${fmt(item.amt)} ${item.cur || "SAR"}`;
-        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder)}<br><span style="color:#374151;font-size:12px;">${escHtml(s.iban)}</span>`;
+        document.getElementById("rcFrom").innerHTML = `${escHtml(s.holder || "الحساب الجاري")}${s.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(s.iban)}</span>` : ""}`;
         document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(item.iban)}</span>` : ""}`;
         document.getElementById("rcPurpose").textContent = item.purpose || item.due || (item.type === "in" ? "إيداع" : "تحويل");
         document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
@@ -1090,26 +1099,29 @@
       const mode = document.getElementById("transferMode").value;
       localStorage.setItem(BANK_KEYS.due, due);
       localStorage.setItem(BANK_KEYS.mode, mode);
-      if (fee > 0) localStorage.setItem(BANK_KEYS.fee, String(fee));
+      localStorage.setItem(BANK_KEYS.fee, fee > 0 ? String(fee) : "0");
       if (hours > 0) localStorage.setItem(BANK_KEYS.exp, String(Date.now() + hours * 3600000));
       else localStorage.removeItem(BANK_KEYS.exp);
-      showMsg(document.getElementById("dueStatus"), "تم حفظ إعدادات المطلوب وحالة التحويل.");
+      showMsg(document.getElementById("dueStatus"), "تم حفظ إعدادات المطلوب (سيظهر عند تأكيد التحويل فقط).");
       render();
     }
 
     function clearDue() {
+      showDueOnConfirm = false;
       localStorage.removeItem(BANK_KEYS.due);
       localStorage.removeItem(BANK_KEYS.exp);
+      localStorage.removeItem(BANK_KEYS.fee);
       document.getElementById("dueText").value = "";
       document.getElementById("dueHours").value = "";
-      showMsg(document.getElementById("dueStatus"), "تم إخفاء إشعار المطلوب.");
+      document.getElementById("dueFee").value = "";
+      showMsg(document.getElementById("dueStatus"), "تم إخفاء وحذف المطلوب.");
       render();
     }
 
     function saveAccount() {
-      const holder = document.getElementById("holderInput").value.trim() || "الحساب الجاري";
+      const holder = document.getElementById("holderInput").value.trim();
       const bal = Number(document.getElementById("initBalance").value);
-      const iban = document.getElementById("ibanInput").value.trim() || "SA00 0000 0000 0000 0000 0000";
+      const iban = document.getElementById("ibanInput").value.trim();
       localStorage.setItem(BANK_KEYS.holder, holder);
       localStorage.setItem(BANK_KEYS.iban, iban);
       if (!Number.isNaN(bal) && bal >= 0) localStorage.setItem(BANK_KEYS.bal, String(bal));
@@ -1146,10 +1158,12 @@
     }
 
     function switchTab(tab) {
+      if (tab !== "transfer") showDueOnConfirm = false;
       ["home", "transfer", "due", "more"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("nav-" + t).classList.toggle("active", t === tab);
       });
+      render();
     }
 
     if ("serviceWorker" in navigator) {

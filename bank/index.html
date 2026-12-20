@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b2545" />
+  <meta name="theme-color" content="#1b36e6" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="البنك" />
+  <meta name="apple-mobile-web-app-title" content="مصرف الراجحي" />
   <link rel="manifest" href="/smart-trader-panel/bank/manifest.json" />
-  <title>مباشر — المحفظة المصرفية</title>
+  <title>مصرف الراجحي — المحفظة المصرفية</title>
   <style>
     :root {
       --navy: #0b2545;
@@ -264,7 +264,7 @@
 
     .btn {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 13px;
       border: 0;
       border-radius: 13px;
@@ -276,6 +276,7 @@
     }
 
     .btn.secondary { background: #e5e7eb; color: var(--navy); margin-top: 8px; }
+    .btn.outline { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); margin-top: 8px; }
 
     .status {
       margin-top: 10px;
@@ -289,6 +290,127 @@
     }
 
     .status.show { display: block; }
+
+    /* معالج التحويل 4 خطوات */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .step-node.active .step-circle {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .step-node.active { color: var(--blue); font-weight: 900; }
+
+    .step-node.done .step-circle {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+
+    .summary-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 13px;
+    }
+
+    .summary-row:last-child { border-bottom: 0; }
+    .summary-row span { color: var(--muted); font-weight: 700; }
+    .summary-row strong { color: var(--text); font-weight: 900; text-align: left; word-break: break-word; }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .key-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .result-box { text-align: center; padding: 10px 4px; }
+
+    .result-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .result-badge.fail { background: #ffe4e6; color: #be123c; }
+    .result-badge.ok { background: #dcfce7; color: #15803d; }
+
+    .fail-alert {
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      color: #9f1239;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #dbeafe;
+      border-top-color: var(--blue);
+      border-radius: 999px;
+      margin: 18px auto;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .bottom-nav {
       position: fixed;
@@ -320,7 +442,7 @@
     .nav-btn.active { color: var(--blue); font-weight: 900; }
     .hidden { display: none !important; }
 
-    /* نافذة الإيصال: ملء الصفحة بالكامل ووضوح عالٍ */
+    /* نافذة الإيصال */
     .receipt-modal {
       position: fixed;
       inset: 0;
@@ -335,10 +457,8 @@
     .receipt-sheet {
       width: 100%;
       min-height: 100vh;
-      max-width: 100%;
       background: #ffffff;
       color: #111827;
-      border-radius: 0;
       padding: 22px 18px 28px;
       display: flex;
       flex-direction: column;
@@ -357,77 +477,23 @@
     .rc-brand { font-weight: 900; color: #1b36e6; font-size: 18px; line-height: 1.3; }
     .rc-brand small { display: block; color: #1f2937; font-weight: 700; font-size: 13px; }
     .rc-title { text-align: left; }
-    .rc-title strong { display: block; font-size: 20px; font-weight: 900; color: #111827; }
+    .rc-title strong { display: block; font-size: 20px; font-weight: 900; }
     .rc-title span { font-size: 14px; color: #1b36e6; font-weight: 800; }
 
-    .rc-sub {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #111827;
-      margin-bottom: 16px;
-      gap: 8px;
-    }
-
-    .rc-sec {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 900;
-      color: #1b36e6;
-      border-bottom: 1.5px solid #111827;
-      padding-bottom: 7px;
-      margin-bottom: 6px;
-    }
-
-    .rc-row {
-      display: grid;
-      grid-template-columns: 84px 1fr 84px;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 0;
-      border-bottom: 1px solid #e5e7eb;
-      font-size: 14.5px;
-    }
-
-    .rc-lbl-ar { font-weight: 900; color: #111827; text-align: right; }
-    .rc-val { text-align: center; font-weight: 800; color: #111827; line-height: 1.55; word-break: break-word; }
-    .rc-lbl-en { font-weight: 800; color: #111827; text-align: left; direction: ltr; }
-
-    .rc-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1.5px solid #e5e7eb;
-      gap: 12px;
-    }
-
-    .rc-qr {
-      width: 96px;
-      height: 96px;
-      border: 1.5px solid #111827;
-      border-radius: 8px;
-      padding: 4px;
-      background: #fff;
-      display: block;
-    }
-
-    .rc-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .rc-sub { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 16px; gap: 8px; }
+    .rc-sec { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; color: #1b36e6; border-bottom: 1.5px solid #111827; padding-bottom: 7px; margin-bottom: 6px; }
+    .rc-row { display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; gap: 10px; padding: 15px 0; border-bottom: 1px solid #e5e7eb; font-size: 14.5px; }
+    .rc-lbl-ar { font-weight: 900; text-align: right; }
+    .rc-val { text-align: center; font-weight: 800; line-height: 1.55; word-break: break-word; }
+    .rc-lbl-en { font-weight: 800; text-align: left; direction: ltr; }
+    .rc-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding-top: 16px; border-top: 1.5px solid #e5e7eb; gap: 12px; }
+    .rc-qr { width: 96px; height: 96px; border: 1.5px solid #111827; border-radius: 8px; padding: 4px; background: #fff; }
+    .rc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 22px; }
 
     @page { size: A4 portrait; margin: 10mm; }
-
     @media print {
       body > *:not(#receiptModal) { display: none !important; }
-      #receiptModal { position: static !important; background: #fff !important; display: block !important; }
+      #receiptModal { position: static !important; display: block !important; }
       .receipt-sheet { min-height: auto !important; padding: 0 !important; }
       .rc-actions { display: none !important; }
     }
@@ -437,9 +503,9 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <div class="avatar">م</div>
+        <div class="avatar">ر</div>
         <div class="greet">
-          <small>أهلاً بك</small>
+          <small>مصرف الراجحي</small>
           <strong id="holderNameView">الحساب الجاري</strong>
         </div>
       </div>
@@ -503,42 +569,117 @@
       </div>
     </section>
 
+    <!-- تبويب التحويل (معالج 4 خطوات) -->
     <section id="tab-transfer" class="hidden">
       <div class="card">
-        <h2 class="card-title"><span>تحويل بنكي</span></h2>
-        <label>اسم المستفيد</label>
-        <input id="beneficiary" placeholder="مثال: حساب فرعي أو اسم المستفيد" />
-        <label>رقم الحساب أو الآيبان (اختياري)</label>
-        <input id="toIban" placeholder="SA..." dir="ltr" />
-        <div class="row2">
-          <div>
-            <label>المبلغ</label>
-            <input id="amount" type="number" step="0.01" placeholder="0.00" />
+        <div class="stepper" id="stepper">
+          <div class="step-node active" data-step="1"><div class="step-circle">1</div><div>بيانات المستفيد</div></div>
+          <div class="step-node" data-step="2"><div class="step-circle">2</div><div>المبلغ</div></div>
+          <div class="step-node" data-step="3"><div class="step-circle">3</div><div>التأكيد</div></div>
+          <div class="step-node" data-step="4"><div class="step-circle">4</div><div>النتيجة</div></div>
+        </div>
+
+        <!-- خطوة 1 -->
+        <div id="step-1">
+          <h2 class="card-title"><span>بيانات المستفيد</span></h2>
+          <label>اسم المستفيد *</label>
+          <input id="beneficiary" placeholder="مثال: زكريا المطوع بن فالح العتيبي" />
+          <label>اسم البنك *</label>
+          <select id="bankName">
+            <option value="مصرف الراجحي" selected>مصرف الراجحي</option>
+            <option value="البنك الأهلي السعودي">البنك الأهلي السعودي</option>
+            <option value="بنك الرياض">بنك الرياض</option>
+            <option value="بنك الإنماء">بنك الإنماء</option>
+            <option value="بنك آخر">بنك آخر</option>
+          </select>
+          <label>رقم الحساب أو الآيبان *</label>
+          <input id="toIban" placeholder="SA06 8000 0377 6080 1622 5471" dir="ltr" />
+          <button class="btn" onclick="goStep(2)">حفظ واستمرار ←</button>
+        </div>
+
+        <!-- خطوة 2 -->
+        <div id="step-2" class="hidden">
+          <h2 class="card-title"><span>أدخل المبلغ</span></h2>
+          <label>المبلغ *</label>
+          <input id="amount" type="number" step="0.01" placeholder="0.00" />
+          <div class="row2">
+            <div>
+              <label>العملة *</label>
+              <select id="currency">
+                <option value="SAR">SAR - ريال سعودي</option>
+                <option value="USD">USD - دولار أمريكي</option>
+                <option value="YER">YER - ريال يمني</option>
+              </select>
+            </div>
+            <div>
+              <label>غرض التحويل *</label>
+              <select id="purposeSelect" onchange="toggleCustomPurpose()">
+                <option value="أرباح تداول">أرباح تداول</option>
+                <option value="شراء">شراء</option>
+                <option value="مصروفات">مصروفات</option>
+                <option value="تحويل شخصي">تحويل شخصي</option>
+                <option value="استثمار">استثمار</option>
+                <option value="custom">أخرى (مخصص)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label>العملة</label>
-            <select id="currency">
-              <option value="SAR">SAR</option>
-              <option value="USD">USD</option>
-              <option value="YER">YER</option>
-            </select>
+          <input id="customPurpose" class="hidden" style="margin-top:8px;" placeholder="اكتب الغرض المخصص..." />
+
+          <div class="keypad">
+            <button type="button" class="key-btn" onclick="keyPress('1')">1</button>
+            <button type="button" class="key-btn" onclick="keyPress('2')">2</button>
+            <button type="button" class="key-btn" onclick="keyPress('3')">3</button>
+            <button type="button" class="key-btn" onclick="keyPress('4')">4</button>
+            <button type="button" class="key-btn" onclick="keyPress('5')">5</button>
+            <button type="button" class="key-btn" onclick="keyPress('6')">6</button>
+            <button type="button" class="key-btn" onclick="keyPress('7')">7</button>
+            <button type="button" class="key-btn" onclick="keyPress('8')">8</button>
+            <button type="button" class="key-btn" onclick="keyPress('9')">9</button>
+            <button type="button" class="key-btn" onclick="keyPress('.')">.</button>
+            <button type="button" class="key-btn" onclick="keyPress('0')">0</button>
+            <button type="button" class="key-btn" onclick="keyBack()">⌫</button>
+          </div>
+
+          <button class="btn" onclick="goStep(3)">حفظ واستمرار ←</button>
+          <button class="btn secondary" onclick="goStep(1)">← العودة</button>
+        </div>
+
+        <!-- خطوة 3 -->
+        <div id="step-3" class="hidden">
+          <h2 class="card-title"><span>تأكد من البيانات</span></h2>
+          <div class="summary-box">
+            <div class="summary-row"><span>اسم المستفيد</span><strong id="cfName"></strong></div>
+            <div class="summary-row"><span>البنك</span><strong id="cfBank"></strong></div>
+            <div class="summary-row"><span>رقم الحساب / الآيبان</span><strong id="cfIban" dir="ltr"></strong></div>
+            <div class="summary-row"><span>المبلغ</span><strong id="cfAmount" dir="ltr"></strong></div>
+            <div class="summary-row"><span>الغرض</span><strong id="cfPurpose"></strong></div>
+            <div class="summary-row"><span>الرسوم</span><strong>0.00</strong></div>
+          </div>
+          <button class="btn" onclick="executeTransferWizard()">✓ تنفيذ العملية</button>
+          <button class="btn outline" onclick="goStep(2)">تعديل المبلغ</button>
+          <button class="btn secondary" onclick="goStep(1)">تعديل بيانات المستفيد</button>
+        </div>
+
+        <!-- خطوة 4 -->
+        <div id="step-4" class="hidden">
+          <div id="processingBox" class="result-box">
+            <div class="spinner"></div>
+            <div style="font-weight:900;font-size:15px;">جاري معالجة العملية...</div>
+            <div style="color:var(--muted);font-size:12.5px;margin-top:4px;">نراجع تفاصيل العملية، يرجى الانتظار قليلاً</div>
+          </div>
+
+          <div id="resultBox" class="result-box hidden">
+            <div id="resBadge" class="result-badge fail">!</div>
+            <div id="resTitle" style="font-weight:900;font-size:18px;margin-bottom:6px;">فشل التحويل</div>
+            <div id="resAlert" class="fail-alert"></div>
+            <div id="resAmount" style="font-weight:900;font-size:16px;margin-top:6px;" dir="ltr"></div>
+            <div id="resBeneficiary" style="color:var(--muted);font-size:13px;margin-top:4px;"></div>
+
+            <button id="resReceiptBtn" class="btn hidden" onclick="openLastWizardReceipt()">عرض الإيصال وحفظ PDF</button>
+            <button class="btn" onclick="executeTransferWizard()">↻ المحاولة مرة أخرى</button>
+            <button class="btn secondary" onclick="resetWizard()">+ عملية جديدة</button>
           </div>
         </div>
-        <label>تحديد الغرض (Purpose)</label>
-        <select id="purposeSelect" onchange="toggleCustomPurpose()">
-          <option value="استثمار">استثمار</option>
-          <option value="تحويل">تحويل</option>
-          <option value="حوالة عائلية">حوالة عائلية</option>
-          <option value="سداد التزام">سداد التزام</option>
-          <option value="رواتب">رواتب</option>
-          <option value="مشتريات">مشتريات</option>
-          <option value="custom">مخصص (اكتب يدوياً)</option>
-        </select>
-        <input id="customPurpose" class="hidden" style="margin-top:8px;" placeholder="اكتب الغرض المخصص..." />
-        <label>تنبيه خانة المطلوب (اختياري)</label>
-        <input id="transferDue" placeholder="مثال: سداد خلال 24 ساعة" />
-        <button class="btn" onclick="doTransfer()">تنفيذ وإصدار الإيصال</button>
-        <div id="txStatus" class="status"></div>
       </div>
     </section>
 
@@ -547,8 +688,21 @@
         <h2 class="card-title"><span>إدارة خانة المطلوب</span></h2>
         <label>نص المطلوب</label>
         <textarea id="dueText" rows="3" placeholder="اكتب نص المطلوب أو التنبيه الذي سيظهر عند الدخول..."></textarea>
-        <label>المهلة الزمنية (بالساعات - اختياري)</label>
-        <input id="dueHours" type="number" min="0" placeholder="مثال: 24" />
+        <div class="row2">
+          <div>
+            <label>المهلة الزمنية (بالساعات)</label>
+            <input id="dueHours" type="number" min="0" placeholder="مثال: 24" />
+          </div>
+          <div>
+            <label>مبلغ التأكيد المطلوب (اختياري)</label>
+            <input id="dueFee" type="number" step="0.01" placeholder="مثال: 18500" />
+          </div>
+        </div>
+        <label>حالة تنفيذ التحويل</label>
+        <select id="transferMode">
+          <option value="success">ناجح (إصدار إيصال مباشرة)</option>
+          <option value="fail_due">فشل (يتطلب تأكيد المستفيد / المطلوب)</option>
+        </select>
         <button class="btn" onclick="saveDue()">حفظ وإظهار المطلوب</button>
         <button class="btn secondary" onclick="clearDue()">إخفاء وحذف المطلوب</button>
         <div id="dueStatus" class="status"></div>
@@ -579,14 +733,14 @@
     <button id="nav-more" class="nav-btn" onclick="switchTab('more')"><span>≡</span>المزيد</button>
   </nav>
 
-  <!-- نافذة الإيصال (ملء الصفحة بالكامل) -->
+  <!-- نافذة الإيصال -->
   <div id="receiptModal" class="receipt-modal" onclick="if(event.target===this)closeReceipt()">
     <div class="receipt-sheet">
       <div>
         <div class="rc-head">
           <div class="rc-brand">
-            <span id="rcBankName">مباشر — المحفظة المصرفية</span>
-            <small>Bank Wallet</small>
+            <span id="rcBankName">مصرف الراجحي</span>
+            <small>alrajhi bank</small>
           </div>
           <div class="rc-title">
             <strong>إيصال التحويل</strong>
@@ -604,26 +758,10 @@
           <span>Transfer Details</span>
         </div>
 
-        <div class="rc-row">
-          <div class="rc-lbl-ar">المبلغ</div>
-          <div class="rc-val" id="rcAmount"></div>
-          <div class="rc-lbl-en">Amount</div>
-        </div>
-        <div class="rc-row">
-          <div class="rc-lbl-ar">من</div>
-          <div class="rc-val" id="rcFrom"></div>
-          <div class="rc-lbl-en">From</div>
-        </div>
-        <div class="rc-row">
-          <div class="rc-lbl-ar">إلى</div>
-          <div class="rc-val" id="rcTo"></div>
-          <div class="rc-lbl-en">To</div>
-        </div>
-        <div class="rc-row">
-          <div class="rc-lbl-ar">الغرض</div>
-          <div class="rc-val" id="rcPurpose"></div>
-          <div class="rc-lbl-en">Purpose</div>
-        </div>
+        <div class="rc-row"><div class="rc-lbl-ar">المبلغ</div><div class="rc-val" id="rcAmount"></div><div class="rc-lbl-en">Amount</div></div>
+        <div class="rc-row"><div class="rc-lbl-ar">من</div><div class="rc-val" id="rcFrom"></div><div class="rc-lbl-en">From</div></div>
+        <div class="rc-row"><div class="rc-lbl-ar">إلى</div><div class="rc-val" id="rcTo"></div><div class="rc-lbl-en">To</div></div>
+        <div class="rc-row"><div class="rc-lbl-ar">الغرض</div><div class="rc-val" id="rcPurpose"></div><div class="rc-lbl-en">Purpose</div></div>
       </div>
 
       <div>
@@ -652,15 +790,15 @@
       hide: "bank_hide_bal_v1",
       tx: "bank_tx_v1",
       due: "bank_due_v1",
-      exp: "bank_due_exp_v1"
+      exp: "bank_due_exp_v1",
+      fee: "bank_due_fee_v1",
+      mode: "bank_transfer_mode_v1"
     };
 
+    let lastWizardTx = null;
+
     function escHtml(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function toggleCustomPurpose() {
@@ -670,18 +808,49 @@
 
     function getSelectedPurpose() {
       const sel = document.getElementById("purposeSelect").value;
-      if (sel === "custom") {
-        return document.getElementById("customPurpose").value.trim() || "تحويل";
+      return sel === "custom" ? (document.getElementById("customPurpose").value.trim() || "أخرى") : sel;
+    }
+
+    function keyPress(ch) {
+      const inp = document.getElementById("amount");
+      if (ch === "." && inp.value.includes(".")) return;
+      inp.value = (inp.value || "") + ch;
+    }
+
+    function keyBack() {
+      const inp = document.getElementById("amount");
+      inp.value = inp.value.slice(0, -1);
+    }
+
+    function goStep(step) {
+      if (step >= 2 && !document.getElementById("beneficiary").value.trim()) {
+        alert("يرجى إدخال اسم المستفيد");
+        return;
       }
-      return sel;
+      if (step >= 3) {
+        const amt = Number(document.getElementById("amount").value);
+        if (!amt || amt <= 0) {
+          alert("يرجى إدخال مبلغ صحيح");
+          return;
+        }
+        document.getElementById("cfName").textContent = document.getElementById("beneficiary").value.trim();
+        document.getElementById("cfBank").textContent = document.getElementById("bankName").value;
+        document.getElementById("cfIban").textContent = document.getElementById("toIban").value.trim() || "—";
+        document.getElementById("cfAmount").textContent = `${fmt(amt)} ${document.getElementById("currency").value}`;
+        document.getElementById("cfPurpose").textContent = getSelectedPurpose();
+      }
+
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById("step-" + n).classList.toggle("hidden", n !== step);
+        const node = document.querySelector(`.step-node[data-step="${n}"]`);
+        node.classList.toggle("active", n === step);
+        node.classList.toggle("done", n < step);
+      });
     }
 
     function getState() {
       let tx = [];
-      try {
-        tx = JSON.parse(localStorage.getItem(BANK_KEYS.tx) || "[]");
-        if (!Array.isArray(tx)) tx = [];
-      } catch (_) { tx = []; }
+      try { tx = JSON.parse(localStorage.getItem(BANK_KEYS.tx) || "[]"); if (!Array.isArray(tx)) tx = []; } catch (_) { tx = []; }
       return {
         holder: localStorage.getItem(BANK_KEYS.holder) || "الحساب الجاري",
         iban: localStorage.getItem(BANK_KEYS.iban) || "SA00 0000 0000 0000 0000 0000",
@@ -689,7 +858,9 @@
         hide: localStorage.getItem(BANK_KEYS.hide) === "1",
         tx,
         due: localStorage.getItem(BANK_KEYS.due) || "",
-        exp: Number(localStorage.getItem(BANK_KEYS.exp) || "0")
+        exp: Number(localStorage.getItem(BANK_KEYS.exp) || "0"),
+        fee: Number(localStorage.getItem(BANK_KEYS.fee) || "18500"),
+        mode: localStorage.getItem(BANK_KEYS.mode) || "success"
       };
     }
 
@@ -713,16 +884,13 @@
       document.getElementById("ibanInput").value = s.iban;
       document.getElementById("initBalance").value = s.bal;
       document.getElementById("dueText").value = s.due;
+      document.getElementById("dueFee").value = s.fee || "";
+      document.getElementById("transferMode").value = s.mode;
 
       const balEl = document.getElementById("balanceText");
       const eyeEl = document.getElementById("eyeToggle");
-      if (s.hide) {
-        balEl.textContent = "•••••• SAR";
-        eyeEl.textContent = "إظهار";
-      } else {
-        balEl.textContent = fmt(s.bal) + " SAR";
-        eyeEl.textContent = "إخفاء";
-      }
+      balEl.textContent = s.hide ? "•••••• SAR" : fmt(s.bal) + " SAR";
+      eyeEl.textContent = s.hide ? "إظهار" : "إخفاء";
 
       const banner = document.getElementById("dueBanner");
       const bannerText = document.getElementById("dueBannerText");
@@ -754,11 +922,85 @@
             </div>
           `;
         }).join("");
-
-        list.querySelectorAll(".tx-item").forEach((el) => {
+        list.querySelectorAll(".tx-item").forEach(el => {
           el.addEventListener("click", () => openReceiptByIndex(Number(el.getAttribute("data-tx-index"))));
         });
       }
+    }
+
+    function executeTransferWizard() {
+      const s = getState();
+      const to = document.getElementById("beneficiary").value.trim() || "مستفيد";
+      const bank = document.getElementById("bankName").value;
+      const toIban = document.getElementById("toIban").value.trim();
+      const amt = Number(document.getElementById("amount").value);
+      const cur = document.getElementById("currency").value || "SAR";
+      const purpose = getSelectedPurpose();
+
+      goStep(4);
+      document.getElementById("processingBox").classList.remove("hidden");
+      document.getElementById("resultBox").classList.add("hidden");
+
+      setTimeout(() => {
+        document.getElementById("processingBox").classList.add("hidden");
+        const resBox = document.getElementById("resultBox");
+        const badge = document.getElementById("resBadge");
+        const title = document.getElementById("resTitle");
+        const alertBox = document.getElementById("resAlert");
+        const receiptBtn = document.getElementById("resReceiptBtn");
+
+        document.getElementById("resAmount").textContent = `${fmt(amt)} ${cur}`;
+        document.getElementById("resBeneficiary").textContent = `المستفيد ${to} — ${bank}`;
+
+        if (s.mode === "fail_due") {
+          badge.className = "result-badge fail";
+          badge.textContent = "!";
+          title.textContent = "فشل التحويل";
+          alertBox.className = "fail-alert";
+          alertBox.textContent = `لإكمال التحويل يتوجب تأكيد المستفيد ${fmt(s.fee)} ${cur}`;
+          alertBox.classList.remove("hidden");
+          receiptBtn.classList.add("hidden");
+          resBox.classList.remove("hidden");
+          return;
+        }
+
+        const now = new Date();
+        const txItem = {
+          type: "out",
+          to,
+          bank,
+          iban: toIban,
+          amt,
+          cur,
+          purpose,
+          ref: "TX-" + now.getTime().toString().slice(-8),
+          date: now.toLocaleDateString("ar-SA"),
+          dateFull: formatReceiptDate(now)
+        };
+        lastWizardTx = txItem;
+
+        localStorage.setItem(BANK_KEYS.bal, String(Math.max(0, s.bal - amt)));
+        s.tx.unshift(txItem);
+        localStorage.setItem(BANK_KEYS.tx, JSON.stringify(s.tx));
+        render();
+
+        badge.className = "result-badge ok";
+        badge.textContent = "✓";
+        title.textContent = "تم التحويل بنجاح";
+        alertBox.classList.add("hidden");
+        receiptBtn.classList.remove("hidden");
+        resBox.classList.remove("hidden");
+      }, 900);
+    }
+
+    function openLastWizardReceipt() {
+      if (lastWizardTx) openReceipt(lastWizardTx);
+    }
+
+    function resetWizard() {
+      document.getElementById("amount").value = "";
+      document.getElementById("customPurpose").value = "";
+      goStep(1);
     }
 
     function toggleBalance() {
@@ -781,59 +1023,11 @@
       localStorage.setItem(BANK_KEYS.bal, String(s.bal + amt));
       const now = new Date();
       const txItem = {
-        type: "in",
-        to: "إضافة أموال",
-        iban: s.iban,
-        amt,
-        cur: "SAR",
-        purpose: "إيداع",
-        due: "",
-        ref: "DP-" + now.getTime().toString().slice(-8),
-        date: now.toLocaleDateString("ar-SA"),
-        dateFull: formatReceiptDate(now)
+        type: "in", to: "إضافة أموال", iban: s.iban, amt, cur: "SAR", purpose: "إيداع",
+        ref: "DP-" + now.getTime().toString().slice(-8), date: now.toLocaleDateString("ar-SA"), dateFull: formatReceiptDate(now)
       };
       s.tx.unshift(txItem);
       localStorage.setItem(BANK_KEYS.tx, JSON.stringify(s.tx));
-      render();
-      openReceipt(txItem);
-    }
-
-    function doTransfer() {
-      const to = document.getElementById("beneficiary").value.trim() || "مستفيد";
-      const toIban = document.getElementById("toIban").value.trim();
-      const amt = Number(document.getElementById("amount").value);
-      const cur = document.getElementById("currency").value || "SAR";
-      const purpose = getSelectedPurpose();
-      const due = document.getElementById("transferDue").value.trim();
-      const status = document.getElementById("txStatus");
-
-      if (!amt || amt <= 0) return;
-      const s = getState();
-      localStorage.setItem(BANK_KEYS.bal, String(Math.max(0, s.bal - amt)));
-      if (due) localStorage.setItem(BANK_KEYS.due, due);
-
-      const now = new Date();
-      const txItem = {
-        type: "out",
-        to,
-        iban: toIban,
-        amt,
-        cur,
-        purpose,
-        due,
-        ref: "TX-" + now.getTime().toString().slice(-8),
-        date: now.toLocaleDateString("ar-SA"),
-        dateFull: formatReceiptDate(now)
-      };
-
-      s.tx.unshift(txItem);
-      localStorage.setItem(BANK_KEYS.tx, JSON.stringify(s.tx));
-
-      document.getElementById("amount").value = "";
-      document.getElementById("toIban").value = "";
-      document.getElementById("customPurpose").value = "";
-      document.getElementById("transferDue").value = "";
-      showMsg(status, "تم تسجيل التحويل وإصدار الإيصال.");
       render();
       openReceipt(txItem);
     }
@@ -841,23 +1035,15 @@
     function buildQrSvgDataUrl(text) {
       const safe = String(text || "RECEIPT").slice(0, 48);
       let hash = 2166136261;
-      for (let i = 0; i < safe.length; i++) {
-        hash ^= safe.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
+      for (let i = 0; i < safe.length; i++) { hash ^= safe.charCodeAt(i); hash = Math.imul(hash, 16777619); }
       const n = 15, cell = 4;
       let rects = "";
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3);
-          const bit = isFinder
-            ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0)
-            : (((hash >>> ((r * n + c) % 31)) ^ (r * 7 + c * 13)) & 1);
-          if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
-        }
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const isFinder = (r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3);
+        const bit = isFinder ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0) : (((hash >>> ((r * n + c) % 31)) ^ (r * 7 + c * 13)) & 1);
+        if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n * cell}" height="${n * cell}" viewBox="0 0 ${n * cell} ${n * cell}"><rect width="100%" height="100%" fill="#fff"/>${rects}</svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${n * cell}" height="${n * cell}" viewBox="0 0 ${n * cell} ${n * cell}"><rect width="100%" height="100%" fill="#fff"/>${rects}</svg>`);
     }
 
     function openReceiptByIndex(idx) {
@@ -875,12 +1061,7 @@
         document.getElementById("rcTo").innerHTML = `${escHtml(item.to || "مستفيد")}${item.iban ? `<br><span style="color:#374151;font-size:12px;">${escHtml(item.iban)}</span>` : ""}`;
         document.getElementById("rcPurpose").textContent = item.purpose || item.due || (item.type === "in" ? "إيداع" : "تحويل");
         document.getElementById("rcRef").textContent = `المرجع: ${ref}`;
-
-        const qrEl = document.getElementById("rcQr");
-        try {
-          qrEl.src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
-          qrEl.style.display = "block";
-        } catch (_) { qrEl.style.display = "none"; }
+        document.getElementById("rcQr").src = buildQrSvgDataUrl(`${ref}|${item.amt}|${item.to}`);
       } finally {
         document.getElementById("receiptModal").classList.add("show");
       }
@@ -890,34 +1071,29 @@
     function saveReceiptPdf() { window.print(); }
 
     async function shareReceipt() {
-      const ref = document.getElementById("rcRef").textContent || "Transaction-Receipt";
       const summary = [
         document.getElementById("rcBankName").textContent,
-        "إيصال التحويل / Transfer Receipt",
-        ref,
+        document.getElementById("rcRef").textContent,
         "التاريخ: " + document.getElementById("rcDate").textContent,
         "المبلغ: " + document.getElementById("rcAmount").textContent,
-        "من: " + document.getElementById("rcFrom").innerText.replace(/\n/g, " - "),
         "إلى: " + document.getElementById("rcTo").innerText.replace(/\n/g, " - "),
         "الغرض: " + document.getElementById("rcPurpose").textContent
       ].join("\n");
-
-      if (navigator.share) {
-        try { await navigator.share({ title: "Transaction-Receipt", text: summary }); return; } catch (_) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(summary).catch(() => {});
-        alert("تم نسخ تفاصيل الإيصال؛ استخدم زر (حفظ PDF) لتصديره كملف PDF.");
-      } else { window.print(); }
+      if (navigator.share) { try { await navigator.share({ title: "Transaction-Receipt", text: summary }); return; } catch (_) {} }
+      if (navigator.clipboard) { await navigator.clipboard.writeText(summary).catch(() => {}); alert("تم نسخ تفاصيل الإيصال."); }
     }
 
     function saveDue() {
       const due = document.getElementById("dueText").value.trim();
       const hours = Number(document.getElementById("dueHours").value || "0");
+      const fee = Number(document.getElementById("dueFee").value || "0");
+      const mode = document.getElementById("transferMode").value;
       localStorage.setItem(BANK_KEYS.due, due);
+      localStorage.setItem(BANK_KEYS.mode, mode);
+      if (fee > 0) localStorage.setItem(BANK_KEYS.fee, String(fee));
       if (hours > 0) localStorage.setItem(BANK_KEYS.exp, String(Date.now() + hours * 3600000));
       else localStorage.removeItem(BANK_KEYS.exp);
-      showMsg(document.getElementById("dueStatus"), "تم تحديث خانة المطلوب.");
+      showMsg(document.getElementById("dueStatus"), "تم حفظ إعدادات المطلوب وحالة التحويل.");
       render();
     }
 
@@ -951,15 +1127,11 @@
       try {
         if ("serviceWorker" in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
-          for (const reg of regs) {
-            if (reg.scope.includes("/smart-trader-panel/bank/")) await reg.unregister();
-          }
+          for (const reg of regs) if (reg.scope.includes("/smart-trader-panel/bank/")) await reg.unregister();
         }
         if ("caches" in window) {
           const names = await caches.keys();
-          for (const name of names) {
-            if (name.includes("bank")) await caches.delete(name);
-          }
+          for (const name of names) if (name.includes("bank")) await caches.delete(name);
         }
       } catch (_) {}
       const url = new URL(location.href);
@@ -982,9 +1154,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/smart-trader-panel/bank/sw.js", {
-          scope: "/smart-trader-panel/bank/"
-        }).catch(() => {});
+        navigator.serviceWorker.register("/smart-trader-panel/bank/sw.js", { scope: "/smart-trader-panel/bank/" }).catch(() => {});
       });
     }
 

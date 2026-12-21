@@ -166,6 +166,54 @@
       color: var(--muted);
     }
 
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-hi);
+    }
+
+    .grid-ex {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ex-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ex-btn.active {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #090c12;
+      border-color: transparent;
+    }
+
     .grid-coins {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -674,20 +722,41 @@
       <div class="grid-coins" id="coinsBox"></div>
 
       <div class="step-head">
-        <span>2. عنوان المحفظة</span>
-        <span class="step-meta">Destination</span>
+        <span>2. طريقة الاستلام / الإيداع</span>
+        <span class="step-meta" id="modeMeta">On-Chain</span>
       </div>
-      <div class="field">
-        <input type="text" id="addressInput" dir="ltr" placeholder="أدخل عنوان الاستلام" oninput="checkAddress()" />
-        <button type="button" class="btn-paste" onclick="pasteAddr()">لصق</button>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeOnchainBtn" onclick="setTransferMode('onchain')">On-Chain</button>
+        <button type="button" class="mode-btn" id="modeUidBtn" onclick="setTransferMode('uid')">إيداع عبر UID</button>
       </div>
-      <div class="hint" id="addressHint"></div>
 
-      <div class="step-head">
-        <span>3. شبكة التحويل</span>
-        <span class="step-meta" id="netMeta">TRC20</span>
+      <div id="onchainFields">
+        <div class="field">
+          <input type="text" id="addressInput" dir="ltr" placeholder="أدخل عنوان الاستلام" oninput="checkAddress()" />
+          <button type="button" class="btn-paste" onclick="pasteAddr('addressInput')">لصق</button>
+        </div>
+        <div class="hint" id="addressHint"></div>
+
+        <div class="step-head">
+          <span>3. شبكة التحويل</span>
+          <span class="step-meta" id="netMeta">TRC20</span>
+        </div>
+        <div class="grid-nets" id="netsBox"></div>
       </div>
-      <div class="grid-nets" id="netsBox"></div>
+
+      <div id="uidFields" class="hidden">
+        <div class="grid-ex" id="exBox">
+          <button type="button" class="ex-btn active" data-ex="OKX" onclick="selectExchange('OKX')">OKX</button>
+          <button type="button" class="ex-btn" data-ex="Binance" onclick="selectExchange('Binance')">Binance</button>
+          <button type="button" class="ex-btn" data-ex="Bybit" onclick="selectExchange('Bybit')">Bybit</button>
+          <button type="button" class="ex-btn" data-ex="MEXC" onclick="selectExchange('MEXC')">MEXC</button>
+        </div>
+        <div class="field">
+          <input type="text" id="uidInput" dir="ltr" inputmode="numeric" placeholder="أدخل معرف المحفظة (UID)" oninput="checkAddress()" />
+          <button type="button" class="btn-paste" onclick="pasteAddr('uidInput')">لصق</button>
+        </div>
+        <div class="hint" id="uidHint"></div>
+      </div>
 
       <div class="step-head">
         <span>4. مبلغ السحب</span>
@@ -732,10 +801,10 @@
       </div>
 
       <div class="rows">
-        <div class="row"><span>الشبكة</span><span class="val" id="confNet"></span></div>
+        <div class="row"><span>الشبكة / المنصة</span><span class="val" id="confNet"></span></div>
         <div class="row"><span>المبلغ</span><span class="val" id="confAmount"></span></div>
         <div class="row">
-          <span>العنوان</span>
+          <span>العنوان / UID</span>
           <span class="val-group">
             <span class="val" id="confAddr"></span>
             <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
@@ -768,10 +837,10 @@
 
       <div class="rows">
         <div class="row"><span>العملة</span><span class="val" id="outCoin"></span></div>
-        <div class="row"><span>الشبكة</span><span class="val" id="outNet"></span></div>
+        <div class="row"><span>الشبكة / المنصة</span><span class="val" id="outNet"></span></div>
         <div class="row"><span>المبلغ</span><span class="val" id="outAmount"></span></div>
         <div class="row">
-          <span>العنوان</span>
+          <span>العنوان / UID</span>
           <span class="val-group">
             <span class="val" id="outAddr"></span>
             <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
@@ -837,6 +906,8 @@
 
     let activeCoin = "USDT";
     let activeNet = "TRC20";
+    let transferMode = "onchain";
+    let activeExchange = "OKX";
     let activeTx = "";
     let currentAddr = "";
     let currentAmt = 0;
@@ -857,7 +928,7 @@
       if (mode === "form") {
         noticeBtn.classList.remove("hidden");
         backBtn.classList.add("hidden");
-        tag.textContent = "On-Chain";
+        tag.textContent = transferMode === "uid" ? `UID · ${activeExchange}` : "On-Chain";
       } else if (mode === "broadcast") {
         noticeBtn.classList.add("hidden");
         backBtn.classList.add("hidden");
@@ -869,8 +940,30 @@
       } else {
         noticeBtn.classList.add("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = "On-Chain";
+        tag.textContent = transferMode === "uid" ? `UID · ${activeExchange}` : "On-Chain";
       }
+    }
+
+    function setTransferMode(mode) {
+      transferMode = mode;
+      const isUid = mode === "uid";
+      document.getElementById("modeOnchainBtn").classList.toggle("active", !isUid);
+      document.getElementById("modeUidBtn").classList.toggle("active", isUid);
+      document.getElementById("onchainFields").classList.toggle("hidden", isUid);
+      document.getElementById("uidFields").classList.toggle("hidden", !isUid);
+      document.getElementById("modeMeta").textContent = isUid ? `UID (${activeExchange})` : "On-Chain";
+      syncHeader("form");
+      checkAddress();
+    }
+
+    function selectExchange(ex) {
+      activeExchange = ex;
+      document.querySelectorAll("#exBox .ex-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ex === ex);
+      });
+      document.getElementById("modeMeta").textContent = `UID (${activeExchange})`;
+      syncHeader("form");
+      checkAddress();
     }
 
     function clearTimers() {
@@ -941,6 +1034,20 @@
     }
 
     function checkAddress() {
+      if (transferMode === "uid") {
+        const uid = document.getElementById("uidInput").value.trim();
+        const hint = document.getElementById("uidHint");
+        if (!uid) {
+          hint.textContent = "";
+          hint.className = "hint";
+          return false;
+        }
+        const ok = /^[0-9]{5,24}$/.test(uid);
+        hint.textContent = ok ? `معرف ${activeExchange} UID جاهز للإيداع.` : "أدخل أرقام UID صحيحة (5 إلى 24 رقماً).";
+        hint.className = ok ? "hint ok" : "hint err";
+        return ok;
+      }
+
       const addr = document.getElementById("addressInput").value.trim();
       const hint = document.getElementById("addressHint");
       if (!addr) {
@@ -954,15 +1061,15 @@
       return ok;
     }
 
-    async function pasteAddr() {
+    async function pasteAddr(inputId = "addressInput") {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
-          document.getElementById("addressInput").value = text.trim();
+          document.getElementById(inputId).value = text.trim();
           checkAddress();
         }
       } catch {
-        document.getElementById("addressInput").focus();
+        document.getElementById(inputId).focus();
       }
     }
 
@@ -1031,12 +1138,17 @@
 
     function beginBroadcast() {
       clearTimers();
-      const addr = document.getElementById("addressInput").value.trim();
+      const isUid = transferMode === "uid";
+      const addr = isUid
+        ? document.getElementById("uidInput").value.trim()
+        : document.getElementById("addressInput").value.trim();
       const amt = Number(document.getElementById("amountInput").value);
       const hint = document.getElementById("formHint");
 
       if (!checkAddress()) {
-        hint.textContent = "يرجى إدخال عنوان محفظة صحيح قبل المتابعة.";
+        hint.textContent = isUid
+          ? `يرجى إدخال معرف محفظة (${activeExchange} UID) صحيح قبل المتابعة.`
+          : "يرجى إدخال عنوان محفظة صحيح قبل المتابعة.";
         hint.className = "hint err";
         return;
       }
@@ -1065,12 +1177,16 @@
 
       let blocks = 0;
       fill.style.width = "0%";
-      status.textContent = "التحقق من العقد وتأكيد الكتل (0/12)";
+      status.textContent = isUid
+        ? `التحقق من معرف ${activeExchange} UID (0/12)`
+        : "التحقق من العقد وتأكيد الكتل (0/12)";
 
       timerId = setInterval(() => {
         blocks = Math.min(blocks + 3, 12);
         fill.style.width = `${(blocks / 12) * 100}%`;
-        status.textContent = `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
+        status.textContent = isUid
+          ? `التحقق من معرف ${activeExchange} UID (${blocks}/12)`
+          : `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
         if (blocks >= 12) {
           clearInterval(timerId);
           timerId = null;
@@ -1088,8 +1204,9 @@
       document.getElementById("confirmPanel").classList.remove("hidden");
 
       const formattedAmt = `${amt.toLocaleString()} ${activeCoin}`;
+      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
       document.getElementById("heroAmount").textContent = formattedAmt;
-      document.getElementById("confNet").textContent = activeNet;
+      document.getElementById("confNet").textContent = routeLabel;
       document.getElementById("confAmount").textContent = formattedAmt;
 
       const addrEl = document.getElementById("confAddr");
@@ -1119,9 +1236,10 @@
         alertStack.classList.remove("has-deadline");
       }
 
+      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
       document.getElementById("caseCode").textContent = makeCaseRef();
       document.getElementById("outCoin").textContent = activeCoin;
-      document.getElementById("outNet").textContent = activeNet;
+      document.getElementById("outNet").textContent = routeLabel;
       document.getElementById("outAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
 
       const addrEl = document.getElementById("outAddr");
@@ -1153,3 +1271,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]

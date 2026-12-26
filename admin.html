@@ -53,7 +53,7 @@
 
     .header {
       display: grid;
-      grid-template-columns: 92px 1fr 92px;
+      grid-template-columns: 98px 1fr 98px;
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
@@ -63,19 +63,13 @@
       margin-bottom: 12px;
     }
 
-    .header-side-start {
+    .header-side-start, .header-side-end {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
       gap: 5px;
     }
 
-    .header-side-end {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-    }
+    .header-side-end { justify-content: flex-end; }
 
     .brand-center {
       display: flex;
@@ -140,8 +134,28 @@
       white-space: nowrap;
     }
 
-    .btn-back-icon:hover {
-      border-color: var(--line);
+    .stealth-lock-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.24;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .stealth-lock-btn:hover,
+    .stealth-lock-btn:active {
+      opacity: 0.85;
+      border-color: var(--line-soft);
       color: var(--gold-hi);
     }
 
@@ -257,9 +271,7 @@
       padding: 3px 10px;
     }
 
-    .field:focus-within {
-      border-color: var(--gold);
-    }
+    .field:focus-within { border-color: var(--gold); }
 
     input, textarea, select.cfg-select {
       width: 100%;
@@ -277,10 +289,6 @@
       border-radius: 11px;
       padding: 10px 12px;
       resize: vertical;
-    }
-
-    input[type="datetime-local"]:focus, textarea:focus, input[type="number"].cfg-num:focus, select.cfg-select:focus {
-      border-color: var(--gold);
     }
 
     .bal-editor {
@@ -315,17 +323,8 @@
       cursor: pointer;
     }
 
-    .bal-op-btn.plus {
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.1);
-    }
-
-    .bal-op-btn.minus {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.1);
-    }
+    .bal-op-btn.plus { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.1); }
+    .bal-op-btn.minus { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; background: rgba(239, 68, 68, 0.1); }
 
     .btn-paste {
       background: var(--panel-2);
@@ -339,578 +338,135 @@
       white-space: nowrap;
     }
 
-    .hint {
-      min-height: 18px;
-      font-size: 11.5px;
-      margin: 6px 0 14px;
-      color: var(--muted);
-    }
-
+    .hint { min-height: 18px; font-size: 11.5px; margin: 6px 0 14px; color: var(--muted); }
     .hint.ok { color: var(--ok); }
     .hint.err { color: #fca5a5; }
 
-    .grid-nets {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 15px;
-    }
+    .grid-nets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 15px; }
+    .net { text-align: right; padding: 9px; border-radius: 11px; border: 1px solid var(--line-soft); background: var(--panel-2); cursor: pointer; }
+    .net.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+    .net strong { display: block; font-size: 12.5px; color: var(--gold-hi); }
+    .net span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
-    .net {
-      text-align: right;
-      padding: 9px;
-      border-radius: 11px;
-      border: 1px solid var(--line-soft);
-      background: var(--panel-2);
-      cursor: pointer;
-    }
-
-    .net.active {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.12);
-    }
-
-    .net strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--gold-hi);
-    }
-
-    .net span {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pcts {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 8px 0 14px;
-    }
-
-    .pct {
-      padding: 7px 0;
-      border-radius: 8px;
-      border: 1px solid var(--line-soft);
-      background: var(--panel-2);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pct:hover {
-      color: var(--gold-hi);
-      border-color: var(--line);
-    }
+    .pcts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 14px; }
+    .pct { padding: 7px 0; border-radius: 8px; border: 1px solid var(--line-soft); background: var(--panel-2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .summary-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 13px;
-      border-radius: 11px;
-      background: var(--bg);
-      border: 1px dashed var(--line);
-      margin-bottom: 14px;
-      font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 13px; border-radius: 11px; background: var(--bg);
+      border: 1px dashed var(--line); margin-bottom: 14px; font-size: 13px;
     }
-
-    .summary-box strong {
-      color: var(--gold-hi);
-      direction: ltr;
-    }
+    .summary-box strong { color: var(--gold-hi); direction: ltr; }
 
     .btn-primary {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, var(--gold-hi), var(--gold));
-      color: #090c12;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
+      color: #090c12; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center;
     }
-
     .btn-secondary {
-      width: 100%;
-      padding: 11px;
-      margin-top: 8px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--gold-hi);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 11px; margin-top: 8px; border-radius: 11px;
+      border: 1px solid var(--line); background: transparent; color: var(--gold-hi);
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-
-    .config-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .config-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
     .btn-clear {
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line-soft);
-      background: var(--panel-2);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-soft);
+      background: var(--panel-2); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
     .hidden { display: none !important; }
-
     .center { text-align: center; padding: 14px 4px; }
-
     .spinner {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      border: 3px solid rgba(212, 175, 55, 0.18);
-      border-top-color: var(--gold-hi);
-      animation: rot 0.9s linear infinite;
+      width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.18); border-top-color: var(--gold-hi); animation: rot 0.9s linear infinite;
     }
-
     @keyframes rot { to { transform: rotate(360deg); } }
 
-    .bar {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg);
-      overflow: hidden;
-      margin: 12px 0;
-    }
-
-    .bar > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-hi));
-      transition: width 0.35s ease;
-    }
+    .bar { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; margin: 12px 0; }
+    .bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); transition: width 0.35s ease; }
 
     .tx-code {
-      background: var(--bg);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12px;
-      color: var(--muted);
-      direction: ltr;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      background: var(--bg); border: 1px solid var(--line-soft); border-radius: 10px;
+      padding: 9px 11px; font-size: 12px; color: var(--muted); direction: ltr;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .confirm-banner {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      border-right: 4px solid var(--gold-hi);
-      color: var(--gold-hi);
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.5;
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: var(--warn-bg); border: 1px solid var(--warn-line); border-right: 4px solid var(--gold-hi);
+      color: var(--gold-hi); font-size: 13px; font-weight: 800; text-align: center; line-height: 1.5;
     }
 
-    .hero-amount {
-      text-align: center;
-      padding: 18px 8px 20px;
-      border-bottom: 1px solid var(--line-soft);
-      margin-bottom: 14px;
-    }
-
-    .hero-amount-val {
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--gold-hi);
-      direction: ltr;
-      letter-spacing: 0.3px;
-      line-height: 1.25;
-    }
-
-    .hero-amount-sub {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .hero-amount { text-align: center; padding: 18px 8px 20px; border-bottom: 1px solid var(--line-soft); margin-bottom: 14px; }
+    .hero-amount-val { font-size: 30px; font-weight: 900; color: var(--gold-hi); direction: ltr; }
+    .hero-amount-sub { margin-top: 6px; font-size: 12px; color: var(--muted); }
 
     .btn-confirm-full {
-      width: 100%;
-      padding: 15px;
-      margin-top: 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
-      color: #090c12;
-      font-size: 15.5px;
-      font-weight: 900;
-      cursor: pointer;
-      text-align: center;
+      width: 100%; padding: 15px; margin-top: 18px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #090c12;
+      font-size: 15.5px; font-weight: 900; cursor: pointer;
     }
 
-    .badge-red {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      color: #fecaca;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .badge-red { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--err-bg); border: 1px solid var(--err-line); color: #fecaca; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    .badge-amber { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--gold-hi); font-size: 12px; font-weight: 800; margin-bottom: 10px; }
 
-    .badge-amber {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      color: var(--gold-hi);
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
+    .alert-red { background: var(--err-bg); border: 1px solid var(--err-line); border-right: 4px solid var(--err); border-radius: 12px; padding: 12px; color: #fee2e2; margin-bottom: 14px; }
+    .alert-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .alert-subbox { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(10, 12, 18, 0.35); overflow-wrap: anywhere; }
+    .alert-subbox.req { font-size: 13.5px; font-weight: 700; line-height: 1.65; white-space: pre-wrap; }
+    .alert-subbox.time { font-size: 12px; font-weight: 700; color: #fecaca; gap: 2px; }
+    .alert-sublabel { font-size: 10.5px; color: #fca5a5; }
 
-    .alert-red {
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      border-right: 4px solid var(--err);
-      border-radius: 12px;
-      padding: 12px;
-      color: #fee2e2;
-      margin-bottom: 14px;
-    }
+    .details-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; padding: 0 2px; }
+    .details-title { font-size: 12.5px; font-weight: 800; color: var(--gold-hi); }
+    .details-case { font-size: 11px; color: var(--muted); direction: ltr; }
 
-    .alert-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .alert-subbox {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(10, 12, 18, 0.35);
-      overflow-wrap: anywhere;
-    }
-
-    .alert-subbox.req {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.65;
-      white-space: pre-wrap;
-    }
-
-    .alert-stack:not(.has-deadline) .alert-subbox.req {
-      border: none;
-      background: transparent;
-      padding: 4px 8px;
-    }
-
-    .alert-subbox.time {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: #fecaca;
-      gap: 2px;
-    }
-
-    .alert-sublabel {
-      font-size: 10.5px;
-      color: #fca5a5;
-      font-weight: 600;
-    }
-
-    .details-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      padding: 0 2px;
-    }
-
-    .details-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--gold-hi);
-      letter-spacing: 0.2px;
-    }
-
-    .details-case {
-      font-size: 11px;
-      color: var(--muted);
-      direction: ltr;
-    }
-
-    .rows {
-      background: var(--bg);
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
+    .rows { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 12px; padding: 6px 12px; font-size: 12.5px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
     .row:last-child { border-bottom: none; }
     .row span:first-child { color: var(--muted); white-space: nowrap; }
-
-    .val-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      max-width: 72%;
-      min-width: 0;
-    }
-
-    .val {
-      color: var(--ink);
-      font-weight: 600;
-      direction: ltr;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .val-group { display: inline-flex; align-items: center; gap: 6px; max-width: 72%; min-width: 0; }
+    .val { color: var(--ink); font-weight: 600; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .val.ok-txt { color: #86efac; }
     .val.gold-txt { color: var(--gold-hi); }
 
-    .mini-copy {
-      background: var(--panel-2);
-      border: 1px solid var(--line-soft);
-      color: var(--gold-hi);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .mini-copy { background: var(--panel-2); border: 1px solid var(--line-soft); color: var(--gold-hi); border-radius: 6px; padding: 2px 6px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .audit-foot { margin-top: 10px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 2px; }
+    .saved { margin-top: 8px; font-size: 12px; color: var(--ok); display: none; }
 
-    .audit-foot {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 2px;
-    }
+    .timer-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px; text-align: center; margin: 12px 0 14px; }
+    .timer-caption { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .timer-clock { font-size: 34px; font-weight: 900; color: var(--gold-hi); direction: ltr; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+    .timer-units { display: grid; grid-template-columns: repeat(3, 1fr); direction: ltr; text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .timer-bar { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; margin-top: 12px; }
+    .timer-bar > i { display: block; height: 100%; width: 65%; background: linear-gradient(90deg, var(--gold), var(--ok)); transition: width 0.5s ease; }
 
-    .saved {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--ok);
-      display: none;
-    }
+    .elapsed-line { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .elapsed-line strong { color: #86efac; direction: ltr; }
 
-    .timer-box {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-      margin: 12px 0 14px;
-    }
+    .ledger-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .stat-card { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-card strong { display: block; font-size: 15px; color: var(--gold-hi); }
+    .stat-card span { font-size: 10.5px; color: var(--muted); }
 
-    .timer-caption {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .ledger-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; }
+    .tx-item { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 12px; padding: 11px 12px; }
+    .tx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .tx-ref { font-size: 12px; font-weight: 800; color: var(--gold-hi); direction: ltr; }
 
-    .timer-clock {
-      font-size: 34px;
-      font-weight: 900;
-      color: var(--gold-hi);
-      direction: ltr;
-      letter-spacing: 2px;
-      font-variant-numeric: tabular-nums;
-    }
+    .pill-ok { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45); color: #86efac; }
+    .pill-pending { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--err-bg); border: 1px solid var(--err-line); color: #fecaca; }
 
-    .timer-units {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      direction: ltr;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .tx-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink); margin-bottom: 4px; }
+    .tx-sub { font-size: 11px; color: var(--muted); direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+    .tx-time-row { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .tx-reason { font-size: 11px; color: #fca5a5; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; }
 
-    .timer-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .timer-bar > i {
-      display: block;
-      height: 100%;
-      width: 65%;
-      background: linear-gradient(90deg, var(--gold), var(--ok));
-      transition: width 0.5s ease;
-    }
-
-    .ledger-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .stat-card {
-      background: var(--bg);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 15px;
-      color: var(--gold-hi);
-    }
-
-    .stat-card span {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .ledger-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 420px;
-      overflow-y: auto;
-    }
-
-    .tx-item {
-      background: var(--bg);
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 11px 12px;
-    }
-
-    .tx-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .tx-ref {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-hi);
-      direction: ltr;
-    }
-
-    .pill-ok {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-
-    .pill-pending {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      color: #fecaca;
-    }
-
-    .tx-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .tx-sub {
-      font-size: 11px;
-      color: var(--muted);
-      direction: ltr;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 8px;
-    }
-
-    .tx-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tx-act-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--line-soft);
-      background: var(--panel-2);
-      color: var(--gold-hi);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tx-act-btn.danger {
-      flex: 0 0 auto;
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px dashed var(--line-soft);
-      border-radius: 12px;
-    }
+    .tx-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .tx-act-btn { padding: 6px 6px; border-radius: 8px; border: 1px solid var(--line-soft); background: var(--panel-2); color: var(--gold-hi); font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .tx-act-btn.warn { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .tx-act-btn.ok { color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .tx-act-btn.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .empty-state { text-align: center; padding: 24px 10px; font-size: 12.5px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line-soft); border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -918,10 +474,11 @@
     <header class="header">
       <div class="header-side-start">
         <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إعداد</button>
-        <button type="button" class="btn-back-icon hidden" id="topBackBtn" onclick="goHome()" title="العودة للمحفظة">
+        <button type="button" class="btn-back-icon hidden" id="topBackBtn" onclick="goHome()">
           <span>→</span>
           <span>المحفظة</span>
         </button>
+        <button type="button" class="stealth-lock-btn hidden" id="stealthRestrictBtn" onclick="restrictActiveRecord()" title="تقييد / إيقاف">⚙</button>
       </div>
 
       <div class="brand-center">
@@ -948,7 +505,7 @@
 
       <div id="noticeConfigGroup">
         <div class="step-head">
-          <span>1. نص المطلوب</span>
+          <span>1. نص المطلوب / سبب التقييد</span>
           <span class="step-meta">مطلوب</span>
         </div>
         <textarea id="noticeArea" rows="2" placeholder="مثال: أكمل إجراءات السحب الأساسية"></textarea>
@@ -963,9 +520,9 @@
       <div id="completionConfigGroup" class="hidden">
         <div class="step-head">
           <span>مدة إكمال العملية (بالساعات)</span>
-          <span class="step-meta">افتراضي: 5 ساعات</span>
+          <span class="step-meta">افتراضي: 16 ساعة</span>
         </div>
-        <input type="number" class="cfg-num" id="durationHoursInput" dir="ltr" min="0.1" max="168" step="0.5" placeholder="5" />
+        <input type="number" class="cfg-num" id="durationHoursInput" dir="ltr" min="0.1" max="168" step="0.5" placeholder="16" />
       </div>
 
       <div class="bal-editor">
@@ -1005,18 +562,9 @@
       </div>
 
       <div class="ledger-stats">
-        <div class="stat-card">
-          <strong id="statAll">0</strong>
-          <span>الكل</span>
-        </div>
-        <div class="stat-card">
-          <strong id="statCompleted" style="color:#86efac">0</strong>
-          <span>مكتملة</span>
-        </div>
-        <div class="stat-card">
-          <strong id="statPending" style="color:#fca5a5">0</strong>
-          <span>غير مكتملة</span>
-        </div>
+        <div class="stat-card"><strong id="statAll">0</strong><span>الكل</span></div>
+        <div class="stat-card"><strong id="statCompleted" style="color:#86efac">0</strong><span>مكتملة</span></div>
+        <div class="stat-card"><strong id="statPending" style="color:#fca5a5">0</strong><span>غير مكتملة</span></div>
       </div>
 
       <div class="mode-switch-3">
@@ -1032,16 +580,10 @@
     </section>
 
     <section class="panel" id="formPanel">
-      <div class="step-head">
-        <span>1. اختيار العملة</span>
-        <span class="step-meta" id="coinMeta">USDT</span>
-      </div>
+      <div class="step-head"><span>1. اختيار العملة</span><span class="step-meta" id="coinMeta">USDT</span></div>
       <div class="grid-coins" id="coinsBox"></div>
 
-      <div class="step-head">
-        <span>2. طريقة الاستلام / الإيداع</span>
-        <span class="step-meta" id="modeMeta">On-Chain</span>
-      </div>
+      <div class="step-head"><span>2. طريقة الاستلام / الإيداع</span><span class="step-meta" id="modeMeta">On-Chain</span></div>
       <div class="mode-switch">
         <button type="button" class="mode-btn active" id="modeOnchainBtn" onclick="setTransferMode('onchain')">On-Chain</button>
         <button type="button" class="mode-btn" id="modeUidBtn" onclick="setTransferMode('uid')">إيداع عبر UID</button>
@@ -1053,11 +595,7 @@
           <button type="button" class="btn-paste" onclick="pasteAddr('addressInput')">لصق</button>
         </div>
         <div class="hint" id="addressHint"></div>
-
-        <div class="step-head">
-          <span>3. شبكة التحويل</span>
-          <span class="step-meta" id="netMeta">TRC20</span>
-        </div>
+        <div class="step-head"><span>3. شبكة التحويل</span><span class="step-meta" id="netMeta">TRC20</span></div>
         <div class="grid-nets" id="netsBox"></div>
       </div>
 
@@ -1075,10 +613,7 @@
         <div class="hint" id="uidHint"></div>
       </div>
 
-      <div class="step-head">
-        <span>4. مبلغ السحب</span>
-        <span class="step-meta" id="balanceMeta">الرصيد: 6,618,758 USDT</span>
-      </div>
+      <div class="step-head"><span>4. مبلغ السحب</span><span class="step-meta" id="balanceMeta">الرصيد: 5,847,964 USDT</span></div>
       <div class="field">
         <input type="number" id="amountInput" dir="ltr" min="0" step="any" placeholder="0.00" oninput="refreshReceive()" />
       </div>
@@ -1089,11 +624,7 @@
         <button type="button" class="pct" onclick="setRatio(1)">100%</button>
       </div>
 
-      <div class="summary-box">
-        <span>الكمية المستلمة</span>
-        <strong id="receiveText">0.00 USDT</strong>
-      </div>
-
+      <div class="summary-box"><span>الكمية المستلمة</span><strong id="receiveText">0.00 USDT</strong></div>
       <div class="hint" id="formHint"></div>
       <button type="button" class="btn-primary" onclick="beginBroadcast()">متابعة السحب</button>
     </section>
@@ -1105,9 +636,7 @@
         <div class="step-meta" style="margin-top:5px" id="stepStatus">التحقق من العقد وتأكيد الكتل (0/12)</div>
         <div class="bar"><i id="progressFill"></i></div>
         <div class="tx-code" id="txPreview">TxHash: 0x0000...0000</div>
-        <div class="confirm-banner hidden" id="confirmBanner">
-          تأكيد — تم اكتمال التحقق من الكتل، جاري فتح تفاصيل السحب...
-        </div>
+        <div class="confirm-banner hidden" id="confirmBanner">تأكيد — تم اكتمال التحقق من الكتل، جاري فتح تفاصيل السحب...</div>
       </div>
     </section>
 
@@ -1116,7 +645,6 @@
         <div class="hero-amount-val" id="heroAmount">0 USDT</div>
         <div class="hero-amount-sub">تفاصيل السحب</div>
       </div>
-
       <div class="rows">
         <div class="row"><span>الشبكة / المنصة</span><span class="val" id="confNet"></span></div>
         <div class="row"><span>المبلغ</span><span class="val" id="confAmount"></span></div>
@@ -1128,14 +656,11 @@
           </span>
         </div>
       </div>
-
       <button type="button" class="btn-confirm-full" onclick="openConfiguredOutcome()">تأكيد</button>
     </section>
 
     <section class="panel hidden" id="resultPanel">
-      <div style="text-align:center">
-        <span class="badge-red">قيد المراجعة</span>
-      </div>
+      <div style="text-align:center"><span class="badge-red" id="resultBadge">قيد المراجعة · مقيد</span></div>
 
       <div class="alert-red" id="redAlert">
         <div class="alert-stack" id="redAlertStack">
@@ -1147,73 +672,48 @@
         </div>
       </div>
 
-      <div class="details-bar">
-        <span class="details-title">تفاصيل السحب</span>
-        <span class="details-case" id="caseCode">REF #ST-0000</span>
-      </div>
-
+      <div class="details-bar"><span class="details-title">تفاصيل السحب</span><span class="details-case" id="caseCode">REF #ST-0000</span></div>
       <div class="rows">
         <div class="row"><span>العملة</span><span class="val" id="outCoin"></span></div>
         <div class="row"><span>الشبكة / المنصة</span><span class="val" id="outNet"></span></div>
         <div class="row"><span>المبلغ</span><span class="val" id="outAmount"></span></div>
         <div class="row">
           <span>العنوان / UID</span>
-          <span class="val-group">
-            <span class="val" id="outAddr"></span>
-            <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
-          </span>
+          <span class="val-group"><span class="val" id="outAddr"></span><button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button></span>
         </div>
         <div class="row">
           <span>المعرّف</span>
-          <span class="val-group">
-            <span class="val" id="outTx"></span>
-            <button type="button" class="mini-copy" onclick="copyText(activeTx, this)">نسخ</button>
-          </span>
+          <span class="val-group"><span class="val" id="outTx"></span><button type="button" class="mini-copy" onclick="copyText(activeTx, this)">نسخ</button></span>
         </div>
       </div>
 
-      <div class="audit-foot">
-        <span>حالة الفحص: مقيد بالمتطلبات</span>
-        <span id="auditTime">--:--</span>
-      </div>
-
+      <div class="audit-foot"><span>حالة الفحص: مقيد / متوقف</span><span id="auditTime">--:--</span></div>
       <button type="button" class="btn-secondary" onclick="openLedger('pending')">عرض سجل غير المكتملة</button>
-      <button type="button" class="btn-primary" style="margin-top:8px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
-      <button type="button" class="btn-secondary" onclick="goHome()">العودة للصفحة الرئيسية</button>
+      <button type="button" class="btn-primary" style="margin-top:8px" onclick="goHome()">العودة للصفحة الرئيسية</button>
     </section>
 
     <section class="panel hidden" id="completionPanel">
       <div class="center" style="padding-bottom:6px">
-        <span class="badge-amber">تم استقبال الطلب · قيد الاكتمال</span>
+        <span class="badge-amber" id="compBadge">تم استقبال الطلب · قيد الاكتمال</span>
         <div style="font-size:17px;font-weight:900;color:var(--gold-hi)">متابعة اكتمال العملية</div>
         <div class="step-meta" style="margin-top:4px">يرجى الانتظار حتى انتهاء المؤقت المحدد للتحويل.</div>
       </div>
 
       <div class="timer-box">
         <div class="timer-caption">مؤشر التوقيت المتبقي لإكمال العملية</div>
-        <div class="timer-clock" id="completionClock">05:00:00</div>
-        <div class="timer-units">
-          <span>ساعة</span>
-          <span>دقيقة</span>
-          <span>ثانية</span>
-        </div>
+        <div class="timer-clock" id="completionClock">16:00:00</div>
+        <div class="timer-units"><span>ساعة</span><span>دقيقة</span><span>ثانية</span></div>
         <div class="timer-bar"><i id="completionBar"></i></div>
+        <div class="elapsed-line">الوقت المنقضي: <strong id="completionElapsed">00:00:00</strong></div>
       </div>
 
-      <div class="details-bar">
-        <span class="details-title">تفاصيل محفظة المستلم</span>
-        <span class="details-case" id="compRef">REF #ST-0000</span>
-      </div>
-
+      <div class="details-bar"><span class="details-title">تفاصيل محفظة المستلم</span><span class="details-case" id="compRef">REF #ST-0000</span></div>
       <div class="rows">
         <div class="row"><span>نوع الوجهة</span><span class="val gold-txt" id="compType"></span></div>
         <div class="row"><span>الشبكة / المنصة</span><span class="val" id="compRoute"></span></div>
         <div class="row">
           <span>محفظة / UID المستلم</span>
-          <span class="val-group">
-            <span class="val" id="compDest"></span>
-            <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
-          </span>
+          <span class="val-group"><span class="val" id="compDest"></span><button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button></span>
         </div>
         <div class="row"><span>المبلغ المستحق</span><span class="val ok-txt" id="compAmount"></span></div>
         <div class="row"><span>وقت بدء التوقيت</span><span class="val" id="compStarted"></span></div>
@@ -1234,46 +734,13 @@
     const LEDGER_KEY = "smart_trader_transfers_ledger_v1";
     const FALLBACK_NOTICE = "أكمل إجراءات السحب الأساسية";
 
-    const DEFAULT_BALANCES = {
-      USDT: 6618758,
-      BTC: 5,
-      ETH: 50,
-      SOL: 1200,
-      BNB: 300
-    };
-
+    const DEFAULT_BALANCES = { USDT: 5847964, BTC: 5, ETH: 50, SOL: 1200, BNB: 300 };
     const ASSETS = {
-      USDT: {
-        balance: DEFAULT_BALANCES.USDT,
-        networks: [
-          { code: "TRC20", meta: "Tron · ~1m" },
-          { code: "BEP20", meta: "BSC · ~30s" },
-          { code: "ERC20", meta: "Ethereum · ~3m" }
-        ]
-      },
-      BTC: {
-        balance: DEFAULT_BALANCES.BTC,
-        networks: [
-          { code: "BTC", meta: "Bitcoin · ~15m" },
-          { code: "BEP20", meta: "BSC · ~30s" }
-        ]
-      },
-      ETH: {
-        balance: DEFAULT_BALANCES.ETH,
-        networks: [
-          { code: "ERC20", meta: "Ethereum · ~3m" },
-          { code: "ARBITRUM", meta: "Arbitrum · ~15s" },
-          { code: "BEP20", meta: "BSC · ~30s" }
-        ]
-      },
-      SOL: {
-        balance: DEFAULT_BALANCES.SOL,
-        networks: [{ code: "SOL", meta: "Solana · ~5s" }]
-      },
-      BNB: {
-        balance: DEFAULT_BALANCES.BNB,
-        networks: [{ code: "BEP20", meta: "BSC · ~30s" }]
-      }
+      USDT: { balance: DEFAULT_BALANCES.USDT, networks: [{ code: "TRC20", meta: "Tron · ~1m" }, { code: "BEP20", meta: "BSC · ~30s" }, { code: "ERC20", meta: "Ethereum · ~3m" }] },
+      BTC: { balance: DEFAULT_BALANCES.BTC, networks: [{ code: "BTC", meta: "Bitcoin · ~15m" }, { code: "BEP20", meta: "BSC · ~30s" }] },
+      ETH: { balance: DEFAULT_BALANCES.ETH, networks: [{ code: "ERC20", meta: "Ethereum · ~3m" }, { code: "ARBITRUM", meta: "Arbitrum · ~15s" }, { code: "BEP20", meta: "BSC · ~30s" }] },
+      SOL: { balance: DEFAULT_BALANCES.SOL, networks: [{ code: "SOL", meta: "Solana · ~5s" }] },
+      BNB: { balance: DEFAULT_BALANCES.BNB, networks: [{ code: "BEP20", meta: "BSC · ~30s" }] }
     };
 
     let activeCoin = "USDT";
@@ -1284,77 +751,36 @@
     let activeExchange = "OKX";
     let activeTx = "";
     let activeRef = "REF #ST-0000";
+    let activeRecordId = null;
     let currentAddr = "";
     let currentAmt = 0;
     let txDeducted = false;
     let timerId = null;
     let redirectId = null;
     let completionIntervalId = null;
-    let completionEndTime = 0;
-    let completionTotalMs = 5 * 3600 * 1000;
+    let activeCompletionRecord = null;
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
-    function showConfigFeedback(msg) {
-      const state = document.getElementById("savedState");
-      state.textContent = msg;
-      state.style.display = "block";
-      setTimeout(() => { state.style.display = "none"; }, 1400);
-    }
-
-    function syncBalanceEditor() {
-      const coin = document.getElementById("balCoinSelect").value;
-      const cur = ASSETS[coin]?.balance ?? 0;
-      document.getElementById("balEditorCurrent").textContent = `الحالي: ${cur.toLocaleString()} ${coin}`;
-    }
-
-    function adjustBalance(op) {
-      const coin = document.getElementById("balCoinSelect").value;
-      const raw = Number(document.getElementById("balValueInput").value);
-      if (Number.isNaN(raw) || raw < 0) {
-        showConfigFeedback("أدخل رقماً صحيحاً أكبر من أو يساوي صفر.");
-        return;
-      }
-
-      const current = ASSETS[coin].balance;
-      if (op === "add") {
-        ASSETS[coin].balance = current + raw;
-      } else if (op === "sub") {
-        ASSETS[coin].balance = Math.max(0, current - raw);
-      } else {
-        ASSETS[coin].balance = raw;
-      }
-
-      saveBalances();
-      syncBalanceEditor();
-      if (coin === activeCoin) {
-        refreshBalance();
-      }
-      showConfigFeedback(`تم تحديث رصيد ${coin} إلى ${ASSETS[coin].balance.toLocaleString()}.`);
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
     function loadLedger() {
       try {
         const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]");
         return Array.isArray(raw) ? raw : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
-    function saveLedger(items) {
-      localStorage.setItem(LEDGER_KEY, JSON.stringify(items));
-    }
+    function saveLedger(items) { localStorage.setItem(LEDGER_KEY, JSON.stringify(items)); }
 
-    function recordTransfer(status) {
+    function createLedgerRecord(status, extra = {}) {
       const items = loadLedger();
       const route = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
+      const now = Date.now();
+      const hours = Math.max(0.1, Number(localStorage.getItem(DURATION_KEY)) || 16);
+      const durationMs = hours * 3600 * 1000;
       const entry = {
-        id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        id: `${now}-${Math.floor(Math.random() * 1000)}`,
         ref: activeRef,
         coin: activeCoin,
         mode: transferMode,
@@ -1363,26 +789,45 @@
         amount: currentAmt,
         tx: activeTx,
         status,
-        time: new Date().toLocaleString("ar-EG", {
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit"
-        })
+        reason: extra.reason || "",
+        startTime: now,
+        durationMs,
+        endTime: now + durationMs,
+        startedLabel: new Date(now).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+        time: new Date(now).toLocaleString("ar-EG", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
       };
       items.unshift(entry);
       saveLedger(items);
+      activeRecordId = entry.id;
+      return entry;
+    }
+
+    function formatHms(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function getTimingInfo(item) {
+      const now = Date.now();
+      const start = item.startTime || now;
+      const duration = item.durationMs || (16 * 3600 * 1000);
+      const end = item.endTime || (start + duration);
+      const elapsed = Math.max(0, Math.min(duration, now - start));
+      const remaining = Math.max(0, end - now);
+      const pct = duration > 0 ? Math.max(0, Math.min(100, (remaining / duration) * 100)) : 0;
+      return { elapsed, remaining, pct, duration };
     }
 
     function openLedger(tab = "all") {
       clearTimers();
+      clearCompletionTimer();
       syncHeader("ledger");
-      document.getElementById("configPanel").classList.add("hidden");
-      document.getElementById("formPanel").classList.add("hidden");
-      document.getElementById("broadcastPanel").classList.add("hidden");
-      document.getElementById("confirmPanel").classList.add("hidden");
-      document.getElementById("resultPanel").classList.add("hidden");
-      document.getElementById("completionPanel").classList.add("hidden");
+      ["configPanel", "formPanel", "broadcastPanel", "confirmPanel", "resultPanel", "completionPanel"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
       document.getElementById("ledgerPanel").classList.remove("hidden");
       renderLedger(tab);
     }
@@ -1395,7 +840,7 @@
 
       const all = loadLedger();
       const completed = all.filter((x) => x.status === "completed");
-      const pending = all.filter((x) => x.status === "pending");
+      const pending = all.filter((x) => x.status !== "completed");
 
       document.getElementById("statAll").textContent = String(all.length);
       document.getElementById("statCompleted").textContent = String(completed.length);
@@ -1414,25 +859,30 @@
       container.innerHTML = list.map((item) => {
         const isOk = item.status === "completed";
         const pill = isOk
-          ? `<span class="pill-ok">مكتملة</span>`
-          : `<span class="pill-pending">غير مكتملة</span>`;
-        const nextStatus = isOk ? "pending" : "completed";
-        const nextLabel = isOk ? "نقل لغير المكتملة" : "تحديد كمكتملة";
+          ? `<span class="pill-ok">مكتملة / جارية</span>`
+          : `<span class="pill-pending">مقيّدة / متوقفة</span>`;
+        const timing = getTimingInfo(item);
         const safeDest = String(item.dest || "").replace(/"/g, "&quot;");
+        const reasonHtml = item.reason
+          ? `<div class="tx-reason">سبب التقييد/الفشل: ${item.reason}</div>`
+          : "";
 
         return `
           <div class="tx-item">
-            <div class="tx-top">
-              <span class="tx-ref">${item.ref}</span>
-              ${pill}
-            </div>
+            <div class="tx-top"><span class="tx-ref">${item.ref}</span>${pill}</div>
             <div class="tx-meta">
               <strong style="direction:ltr;color:var(--gold-hi)">${Number(item.amount).toLocaleString()} ${item.coin}</strong>
               <span style="color:var(--muted);font-size:11px">${item.route} · ${item.time}</span>
             </div>
             <div class="tx-sub" title="${safeDest}">${item.dest || "—"}</div>
+            <div class="tx-time-row">
+              <span>منقضي: <strong style="color:#86efac;direction:ltr">${formatHms(timing.elapsed)}</strong></span>
+              <span>متبقي: <strong style="color:var(--gold-hi);direction:ltr">${formatHms(timing.remaining)}</strong></span>
+            </div>
+            ${reasonHtml}
             <div class="tx-actions">
-              <button type="button" class="tx-act-btn" onclick="toggleLedgerStatus('${item.id}', '${nextStatus}')">${nextLabel}</button>
+              <button type="button" class="tx-act-btn ok" onclick="resumeRecord('${item.id}')">متابعة / تشغيل</button>
+              <button type="button" class="tx-act-btn warn" onclick="restrictRecordPrompt('${item.id}')">تقييد / سبب</button>
               <button type="button" class="tx-act-btn danger" onclick="deleteLedgerItem('${item.id}')">حذف</button>
             </div>
           </div>
@@ -1440,25 +890,81 @@
       }).join("");
     }
 
-    function toggleLedgerStatus(id, nextStatus) {
-      const items = loadLedger().map((x) => (x.id === id ? { ...x, status: nextStatus } : x));
-      saveLedger(items);
+    function restrictRecordPrompt(id) {
+      const items = loadLedger();
+      const target = items.find((x) => x.id === id);
+      if (!target) return;
+      const defaultReason = target.reason || localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
+      const input = prompt("اكتب نص إشعار سبب التقييد أو إيقاف العملية:", defaultReason);
+      if (input === null) return;
+      const reason = input.trim() || FALLBACK_NOTICE;
+      const updated = items.map((x) => (x.id === id ? { ...x, status: "restricted", reason } : x));
+      saveLedger(updated);
       renderLedger(activeLedgerTab);
     }
 
+    function restrictActiveRecord() {
+      if (!activeRecordId) return;
+      restrictRecordPrompt(activeRecordId);
+      const updated = loadLedger().find((x) => x.id === activeRecordId);
+      if (updated && updated.status === "restricted") {
+        openRestrictedView(updated);
+      }
+    }
+
+    function resumeRecord(id) {
+      const items = loadLedger();
+      const target = items.find((x) => x.id === id);
+      if (!target) return;
+      const next = items.map((x) => (x.id === id ? { ...x, status: "completed" } : x));
+      saveLedger(next);
+      const resumed = { ...target, status: "completed" };
+      activeRecordId = resumed.id;
+      activeRef = resumed.ref;
+      activeCoin = resumed.coin;
+      activeTx = resumed.tx;
+      currentAddr = resumed.dest;
+      currentAmt = resumed.amount;
+      transferMode = resumed.mode || "onchain";
+      openCompletionScreen(resumed);
+    }
+
     function deleteLedgerItem(id) {
-      const items = loadLedger().filter((x) => x.id !== id);
-      saveLedger(items);
+      saveLedger(loadLedger().filter((x) => x.id !== id));
       renderLedger(activeLedgerTab);
     }
 
     function clearCurrentLedgerTab() {
       const items = loadLedger();
-      const next = activeLedgerTab === "all"
-        ? []
-        : items.filter((x) => x.status !== activeLedgerTab);
+      const next = activeLedgerTab === "all" ? [] : items.filter((x) => (activeLedgerTab === "completed" ? x.status !== "completed" : x.status === "completed"));
       saveLedger(next);
       renderLedger(activeLedgerTab);
+    }
+
+    function showConfigFeedback(msg) {
+      const state = document.getElementById("savedState");
+      state.textContent = msg;
+      state.style.display = "block";
+      setTimeout(() => { state.style.display = "none"; }, 1400);
+    }
+
+    function syncBalanceEditor() {
+      const coin = document.getElementById("balCoinSelect").value;
+      const cur = ASSETS[coin]?.balance ?? 0;
+      document.getElementById("balEditorCurrent").textContent = `الحالي: ${cur.toLocaleString()} ${coin}`;
+    }
+
+    function adjustBalance(op) {
+      const coin = document.getElementById("balCoinSelect").value;
+      const raw = Number(document.getElementById("balValueInput").value);
+      if (Number.isNaN(raw) || raw < 0) { showConfigFeedback("أدخل رقماً صحيحاً."); return; }
+      if (op === "add") ASSETS[coin].balance += raw;
+      else if (op === "sub") ASSETS[coin].balance = Math.max(0, ASSETS[coin].balance - raw);
+      else ASSETS[coin].balance = raw;
+      saveBalances();
+      syncBalanceEditor();
+      if (coin === activeCoin) refreshBalance();
+      showConfigFeedback(`تم تحديث رصيد ${coin} إلى ${ASSETS[coin].balance.toLocaleString()}.`);
     }
 
     function loadBalances() {
@@ -1466,25 +972,19 @@
         const saved = JSON.parse(localStorage.getItem(BALANCES_KEY) || "null");
         if (!saved) return;
         Object.keys(ASSETS).forEach((code) => {
-          if (typeof saved[code] === "number" && saved[code] >= 0) {
-            ASSETS[code].balance = saved[code];
-          }
+          if (typeof saved[code] === "number" && saved[code] >= 0) ASSETS[code].balance = saved[code];
         });
       } catch {}
     }
 
     function saveBalances() {
       const snapshot = {};
-      Object.keys(ASSETS).forEach((code) => {
-        snapshot[code] = ASSETS[code].balance;
-      });
+      Object.keys(ASSETS).forEach((code) => { snapshot[code] = ASSETS[code].balance; });
       localStorage.setItem(BALANCES_KEY, JSON.stringify(snapshot));
     }
 
     function resetBalances() {
-      Object.keys(DEFAULT_BALANCES).forEach((code) => {
-        ASSETS[code].balance = DEFAULT_BALANCES[code];
-      });
+      Object.keys(DEFAULT_BALANCES).forEach((code) => { ASSETS[code].balance = DEFAULT_BALANCES[code]; });
       saveBalances();
       refreshBalance();
       syncBalanceEditor();
@@ -1495,30 +995,27 @@
       const noticeBtn = document.getElementById("topNoticeBtn");
       const ledgerBtn = document.getElementById("topLedgerBtn");
       const backBtn = document.getElementById("topBackBtn");
+      const stealthBtn = document.getElementById("stealthRestrictBtn");
       const tag = document.getElementById("headerTag");
 
+      stealthBtn.classList.add("hidden");
+
       if (mode === "form") {
-        noticeBtn.classList.remove("hidden");
-        ledgerBtn.classList.remove("hidden");
-        backBtn.classList.add("hidden");
-        tag.classList.add("hidden");
+        noticeBtn.classList.remove("hidden"); ledgerBtn.classList.remove("hidden");
+        backBtn.classList.add("hidden"); tag.classList.add("hidden");
       } else if (mode === "broadcast") {
-        noticeBtn.classList.add("hidden");
-        ledgerBtn.classList.add("hidden");
-        backBtn.classList.add("hidden");
-        tag.classList.remove("hidden");
-        tag.textContent = "Sync";
-      } else if (mode === "ledger") {
-        noticeBtn.classList.add("hidden");
-        ledgerBtn.classList.add("hidden");
-        backBtn.classList.remove("hidden");
-        tag.classList.remove("hidden");
-        tag.textContent = "Log";
-      } else {
-        noticeBtn.classList.add("hidden");
-        ledgerBtn.classList.remove("hidden");
-        backBtn.classList.remove("hidden");
+        noticeBtn.classList.add("hidden"); ledgerBtn.classList.add("hidden");
+        backBtn.classList.add("hidden"); tag.classList.remove("hidden"); tag.textContent = "Sync";
+      } else if (mode === "completion") {
+        noticeBtn.classList.add("hidden"); ledgerBtn.classList.remove("hidden");
+        backBtn.classList.remove("hidden"); stealthBtn.classList.remove("hidden");
         tag.classList.add("hidden");
+      } else if (mode === "ledger") {
+        noticeBtn.classList.add("hidden"); ledgerBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden"); tag.classList.remove("hidden"); tag.textContent = "Log";
+      } else {
+        noticeBtn.classList.add("hidden"); ledgerBtn.classList.remove("hidden");
+        backBtn.classList.remove("hidden"); tag.classList.add("hidden");
       }
     }
 
@@ -1549,29 +1046,18 @@
 
     function selectExchange(ex) {
       activeExchange = ex;
-      document.querySelectorAll("#exBox .ex-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.ex === ex);
-      });
+      document.querySelectorAll("#exBox .ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === ex));
       document.getElementById("modeMeta").textContent = `UID (${activeExchange})`;
       checkAddress();
     }
 
     function clearTimers() {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
-      if (redirectId) {
-        clearTimeout(redirectId);
-        redirectId = null;
-      }
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      if (redirectId) { clearTimeout(redirectId); redirectId = null; }
     }
 
     function clearCompletionTimer() {
-      if (completionIntervalId) {
-        clearInterval(completionIntervalId);
-        completionIntervalId = null;
-      }
+      if (completionIntervalId) { clearInterval(completionIntervalId); completionIntervalId = null; }
     }
 
     function renderCoins() {
@@ -1585,10 +1071,7 @@
         b.onclick = () => {
           activeCoin = code;
           activeNet = ASSETS[code].networks[0].code;
-          renderCoins();
-          renderNets();
-          refreshBalance();
-          checkAddress();
+          renderCoins(); renderNets(); refreshBalance(); checkAddress();
         };
         box.appendChild(b);
       });
@@ -1602,11 +1085,7 @@
         b.type = "button";
         b.className = "net" + (n.code === activeNet ? " active" : "");
         b.innerHTML = `<strong>${n.code}</strong><span>${n.meta}</span>`;
-        b.onclick = () => {
-          activeNet = n.code;
-          renderNets();
-          document.getElementById("netMeta").textContent = n.code;
-        };
+        b.onclick = () => { activeNet = n.code; renderNets(); document.getElementById("netMeta").textContent = n.code; };
         box.appendChild(b);
       });
       document.getElementById("netMeta").textContent = activeNet;
@@ -1626,32 +1105,22 @@
 
     function refreshReceive() {
       const val = Number(document.getElementById("amountInput").value) || 0;
-      document.getElementById("receiveText").textContent =
-        `${val.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${activeCoin}`;
+      document.getElementById("receiveText").textContent = `${val.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${activeCoin}`;
     }
 
     function checkAddress() {
       if (transferMode === "uid") {
         const uid = document.getElementById("uidInput").value.trim();
         const hint = document.getElementById("uidHint");
-        if (!uid) {
-          hint.textContent = "";
-          hint.className = "hint";
-          return false;
-        }
+        if (!uid) { hint.textContent = ""; hint.className = "hint"; return false; }
         const ok = /^[0-9]{5,24}$/.test(uid);
         hint.textContent = ok ? `معرف ${activeExchange} UID جاهز للإيداع.` : "أدخل أرقام UID صحيحة (5 إلى 24 رقماً).";
         hint.className = ok ? "hint ok" : "hint err";
         return ok;
       }
-
       const addr = document.getElementById("addressInput").value.trim();
       const hint = document.getElementById("addressHint");
-      if (!addr) {
-        hint.textContent = "";
-        hint.className = "hint";
-        return false;
-      }
+      if (!addr) { hint.textContent = ""; hint.className = "hint"; return false; }
       const ok = addr.length >= 16;
       hint.textContent = ok ? `عنوان ${activeCoin} جاهز للتحقق.` : "طول العنوان غير مكتمل.";
       hint.className = ok ? "hint ok" : "hint err";
@@ -1661,21 +1130,15 @@
     async function pasteAddr(inputId = "addressInput") {
       try {
         const text = await navigator.clipboard.readText();
-        if (text) {
-          document.getElementById(inputId).value = text.trim();
-          checkAddress();
-        }
-      } catch {
-        document.getElementById(inputId).focus();
-      }
+        if (text) { document.getElementById(inputId).value = text.trim(); checkAddress(); }
+      } catch { document.getElementById(inputId).focus(); }
     }
 
     async function copyText(text, btn) {
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        const prev = btn.textContent;
-        btn.textContent = "تم";
+        const prev = btn.textContent; btn.textContent = "تم";
         setTimeout(() => { btn.textContent = prev; }, 900);
       } catch {}
     }
@@ -1684,51 +1147,33 @@
       const panel = document.getElementById("configPanel");
       document.getElementById("noticeArea").value = localStorage.getItem(NOTICE_KEY) || "";
       document.getElementById("deadlineInput").value = localStorage.getItem(DEADLINE_KEY) || "";
-      document.getElementById("durationHoursInput").value = localStorage.getItem(DURATION_KEY) || "5";
+      document.getElementById("durationHoursInput").value = localStorage.getItem(DURATION_KEY) || "16";
       document.getElementById("balCoinSelect").value = activeCoin;
       document.getElementById("balValueInput").value = "";
-      syncBalanceEditor();
-      applyOutcomeUi();
+      syncBalanceEditor(); applyOutcomeUi();
       panel.classList.toggle("hidden");
     }
 
-    function clearDeadline() {
-      document.getElementById("deadlineInput").value = "";
-      localStorage.removeItem(DEADLINE_KEY);
-    }
+    function clearDeadline() { document.getElementById("deadlineInput").value = ""; localStorage.removeItem(DEADLINE_KEY); }
 
     function saveConfig() {
       const txt = document.getElementById("noticeArea").value.trim();
       const deadline = document.getElementById("deadlineInput").value.trim();
       const hoursRaw = Number(document.getElementById("durationHoursInput").value);
-      const validHours = hoursRaw > 0 && hoursRaw <= 168 ? hoursRaw : 5;
-
+      const validHours = hoursRaw > 0 && hoursRaw <= 168 ? hoursRaw : 16;
       localStorage.setItem(OUTCOME_KEY, outcomeMode);
       localStorage.setItem(NOTICE_KEY, txt || FALLBACK_NOTICE);
       localStorage.setItem(DURATION_KEY, String(validHours));
-      if (deadline) {
-        localStorage.setItem(DEADLINE_KEY, deadline);
-      } else {
-        localStorage.removeItem(DEADLINE_KEY);
-      }
-
+      if (deadline) localStorage.setItem(DEADLINE_KEY, deadline);
+      else localStorage.removeItem(DEADLINE_KEY);
       showConfigFeedback("تم حفظ الإعداد بنجاح.");
-      setTimeout(() => {
-        document.getElementById("configPanel").classList.add("hidden");
-      }, 700);
+      setTimeout(() => { document.getElementById("configPanel").classList.add("hidden"); }, 700);
     }
 
     function formatDeadline(raw) {
       if (!raw) return "";
       const dt = new Date(raw);
-      if (Number.isNaN(dt.getTime())) return raw;
-      return dt.toLocaleString("ar-EG", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+      return Number.isNaN(dt.getTime()) ? raw : dt.toLocaleString("ar-EG", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
     function makeTx() {
@@ -1736,80 +1181,40 @@
       return `0x${hex()}${hex()}...${hex()}${hex()}`;
     }
 
-    function makeCaseRef() {
-      return `REF #ST-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
+    function makeCaseRef() { return `REF #ST-${Math.floor(1000 + Math.random() * 9000)}`; }
 
     function beginBroadcast() {
-      clearTimers();
-      clearCompletionTimer();
-      completionEndTime = 0;
+      clearTimers(); clearCompletionTimer();
       txDeducted = false;
-
       const isUid = transferMode === "uid";
-      const addr = isUid
-        ? document.getElementById("uidInput").value.trim()
-        : document.getElementById("addressInput").value.trim();
+      const addr = isUid ? document.getElementById("uidInput").value.trim() : document.getElementById("addressInput").value.trim();
       const amt = Number(document.getElementById("amountInput").value);
       const hint = document.getElementById("formHint");
 
-      if (!checkAddress()) {
-        hint.textContent = isUid
-          ? `يرجى إدخال معرف محفظة (${activeExchange} UID) صحيح قبل المتابعة.`
-          : "يرجى إدخال عنوان محفظة صحيح قبل المتابعة.";
-        hint.className = "hint err";
-        return;
-      }
-      if (!amt || amt <= 0) {
-        hint.textContent = "يرجى إدخال مبلغ أكبر من الصفر.";
-        hint.className = "hint err";
-        return;
-      }
-      if (amt > ASSETS[activeCoin].balance) {
-        hint.textContent = `المبلغ يتجاوز الرصيد المتاح (${ASSETS[activeCoin].balance.toLocaleString()} ${activeCoin}).`;
-        hint.className = "hint err";
-        return;
-      }
-      hint.textContent = "";
-      hint.className = "hint";
+      if (!checkAddress()) { hint.textContent = "يرجى إدخال عنوان أو UID صحيح."; hint.className = "hint err"; return; }
+      if (!amt || amt <= 0) { hint.textContent = "يرجى إدخال مبلغ أكبر من الصفر."; hint.className = "hint err"; return; }
+      if (amt > ASSETS[activeCoin].balance) { hint.textContent = "المبلغ يتجاوز الرصيد المتاح."; hint.className = "hint err"; return; }
+      hint.textContent = ""; hint.className = "hint";
 
-      currentAddr = addr;
-      currentAmt = amt;
-      activeTx = makeTx();
-      activeRef = makeCaseRef();
+      currentAddr = addr; currentAmt = amt; activeTx = makeTx(); activeRef = makeCaseRef();
       syncHeader("broadcast");
-      document.getElementById("configPanel").classList.add("hidden");
-      document.getElementById("ledgerPanel").classList.add("hidden");
-      document.getElementById("formPanel").classList.add("hidden");
-      document.getElementById("confirmPanel").classList.add("hidden");
-      document.getElementById("resultPanel").classList.add("hidden");
-      document.getElementById("completionPanel").classList.add("hidden");
+      ["configPanel", "ledgerPanel", "formPanel", "confirmPanel", "resultPanel", "completionPanel"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("broadcastPanel").classList.remove("hidden");
       document.getElementById("confirmBanner").classList.add("hidden");
-
       document.getElementById("txPreview").textContent = `TxHash: ${activeTx}`;
-      const fill = document.getElementById("progressFill");
-      const status = document.getElementById("stepStatus");
 
       let blocks = 0;
+      const fill = document.getElementById("progressFill");
+      const status = document.getElementById("stepStatus");
       fill.style.width = "0%";
-      status.textContent = isUid
-        ? `التحقق من معرف ${activeExchange} UID (0/12)`
-        : "التحقق من العقد وتأكيد الكتل (0/12)";
-
       timerId = setInterval(() => {
         blocks = Math.min(blocks + 3, 12);
         fill.style.width = `${(blocks / 12) * 100}%`;
-        status.textContent = isUid
-          ? `التحقق من معرف ${activeExchange} UID (${blocks}/12)`
-          : `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
+        status.textContent = isUid ? `التحقق من معرف ${activeExchange} UID (${blocks}/12)` : `التحقق من العقد وتأكيد الكتل (${blocks}/12)`;
         if (blocks >= 12) {
-          clearInterval(timerId);
-          timerId = null;
+          clearInterval(timerId); timerId = null;
           document.getElementById("confirmBanner").classList.remove("hidden");
-          redirectId = setTimeout(() => {
-            showConfirmPage(addr, amt);
-          }, 1200);
+          redirectId = setTimeout(() => showConfirmPage(addr, amt), 1200);
         }
       }, 500);
     }
@@ -1818,96 +1223,62 @@
       syncHeader("confirm");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("confirmPanel").classList.remove("hidden");
-
       const formattedAmt = `${amt.toLocaleString()} ${activeCoin}`;
-      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
       document.getElementById("heroAmount").textContent = formattedAmt;
-      document.getElementById("confNet").textContent = routeLabel;
+      document.getElementById("confNet").textContent = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
       document.getElementById("confAmount").textContent = formattedAmt;
-
-      const addrEl = document.getElementById("confAddr");
-      addrEl.textContent = addr;
-      addrEl.title = addr;
+      document.getElementById("confAddr").textContent = addr;
     }
 
     function openConfiguredOutcome() {
       if (!txDeducted && currentAmt > 0) {
         ASSETS[activeCoin].balance = Math.max(0, ASSETS[activeCoin].balance - currentAmt);
         txDeducted = true;
-        saveBalances();
-        refreshBalance();
+        saveBalances(); refreshBalance();
       }
       if (outcomeMode === "completion") {
-        recordTransfer("completed");
-        openCompletionScreen();
+        const record = createLedgerRecord("completed");
+        openCompletionScreen(record);
       } else {
-        recordTransfer("pending");
-        openFinalResult();
+        const reason = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
+        const record = createLedgerRecord("restricted", { reason });
+        openRestrictedView(record);
       }
     }
 
-    function openFinalResult() {
+    function openRestrictedView(record) {
       clearCompletionTimer();
       syncHeader("result");
-      document.getElementById("confirmPanel").classList.add("hidden");
-      document.getElementById("completionPanel").classList.add("hidden");
-      document.getElementById("ledgerPanel").classList.add("hidden");
+      ["confirmPanel", "completionPanel", "ledgerPanel"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("resultPanel").classList.remove("hidden");
 
-      const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
       const deadlineRaw = localStorage.getItem(DEADLINE_KEY) || "";
-      const alertStack = document.getElementById("redAlertStack");
+      document.getElementById("redMain").textContent = record.reason || localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
       const deadlineBox = document.getElementById("redDeadline");
-      const deadlineVal = document.getElementById("redDeadlineVal");
-
-      document.getElementById("redMain").textContent = mainText;
       if (deadlineRaw) {
-        deadlineVal.textContent = formatDeadline(deadlineRaw);
+        document.getElementById("redDeadlineVal").textContent = formatDeadline(deadlineRaw);
         deadlineBox.classList.remove("hidden");
-        alertStack.classList.add("has-deadline");
       } else {
-        deadlineVal.textContent = "";
         deadlineBox.classList.add("hidden");
-        alertStack.classList.remove("has-deadline");
       }
 
-      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
-      document.getElementById("caseCode").textContent = activeRef;
-      document.getElementById("outCoin").textContent = activeCoin;
-      document.getElementById("outNet").textContent = routeLabel;
-      document.getElementById("outAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
-
-      const addrEl = document.getElementById("outAddr");
-      addrEl.textContent = currentAddr;
-      addrEl.title = currentAddr;
-
-      const txEl = document.getElementById("outTx");
-      txEl.textContent = activeTx;
-      txEl.title = activeTx;
-
-      document.getElementById("auditTime").textContent =
-        new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function formatHms(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
+      document.getElementById("caseCode").textContent = record.ref;
+      document.getElementById("outCoin").textContent = record.coin;
+      document.getElementById("outNet").textContent = record.route;
+      document.getElementById("outAmount").textContent = `${Number(record.amount).toLocaleString()} ${record.coin}`;
+      document.getElementById("outAddr").textContent = record.dest;
+      document.getElementById("outTx").textContent = record.tx;
+      document.getElementById("auditTime").textContent = record.startedLabel || "--:--";
     }
 
     function tickCompletionClock() {
-      const rem = Math.max(0, completionEndTime - Date.now());
-      const clock = document.getElementById("completionClock");
-      const bar = document.getElementById("completionBar");
+      if (!activeCompletionRecord) return;
+      const { elapsed, remaining, pct } = getTimingInfo(activeCompletionRecord);
+      document.getElementById("completionClock").textContent = formatHms(remaining);
+      document.getElementById("completionElapsed").textContent = formatHms(elapsed);
+      document.getElementById("completionBar").style.width = `${pct}%`;
       const status = document.getElementById("compStatus");
-
-      clock.textContent = formatHms(rem);
-      const pct = completionTotalMs > 0 ? Math.max(0, Math.min(100, (rem / completionTotalMs) * 100)) : 0;
-      bar.style.width = `${pct}%`;
-
-      if (rem <= 0) {
+      if (remaining <= 0) {
         status.textContent = "اكتمل المؤقت الزمني";
         status.className = "val ok-txt";
         clearCompletionTimer();
@@ -1917,28 +1288,19 @@
       }
     }
 
-    function openCompletionScreen() {
+    function openCompletionScreen(record) {
+      activeCompletionRecord = record;
+      activeRecordId = record.id;
       syncHeader("completion");
-      document.getElementById("confirmPanel").classList.add("hidden");
-      document.getElementById("resultPanel").classList.add("hidden");
-      document.getElementById("ledgerPanel").classList.add("hidden");
+      ["confirmPanel", "resultPanel", "ledgerPanel"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("completionPanel").classList.remove("hidden");
 
-      const hours = Math.max(0.1, Number(localStorage.getItem(DURATION_KEY)) || 5);
-      completionTotalMs = hours * 3600 * 1000;
-      if (!completionEndTime || completionEndTime <= Date.now()) {
-        completionEndTime = Date.now() + completionTotalMs;
-      }
-
-      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
-      document.getElementById("compRef").textContent = activeRef;
-      document.getElementById("compType").textContent = transferMode === "uid" ? "إيداع UID" : "On-Chain";
-      document.getElementById("compRoute").textContent = routeLabel;
-      document.getElementById("compDest").textContent = currentAddr || "—";
-      document.getElementById("compDest").title = currentAddr || "";
-      document.getElementById("compAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
-      document.getElementById("compStarted").textContent =
-        new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("compRef").textContent = record.ref;
+      document.getElementById("compType").textContent = record.mode === "uid" ? "إيداع UID" : "On-Chain";
+      document.getElementById("compRoute").textContent = record.route;
+      document.getElementById("compDest").textContent = record.dest || "—";
+      document.getElementById("compAmount").textContent = `${Number(record.amount).toLocaleString()} ${record.coin}`;
+      document.getElementById("compStarted").textContent = record.startedLabel || "--:--";
 
       clearCompletionTimer();
       tickCompletionClock();
@@ -1946,15 +1308,9 @@
     }
 
     function goHome() {
-      clearTimers();
-      clearCompletionTimer();
+      clearTimers(); clearCompletionTimer();
       syncHeader("form");
-      document.getElementById("resultPanel").classList.add("hidden");
-      document.getElementById("completionPanel").classList.add("hidden");
-      document.getElementById("confirmPanel").classList.add("hidden");
-      document.getElementById("broadcastPanel").classList.add("hidden");
-      document.getElementById("configPanel").classList.add("hidden");
-      document.getElementById("ledgerPanel").classList.add("hidden");
+      ["resultPanel", "completionPanel", "confirmPanel", "broadcastPanel", "configPanel", "ledgerPanel"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("formPanel").classList.remove("hidden");
     }
 

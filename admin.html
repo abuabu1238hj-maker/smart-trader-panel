@@ -67,12 +67,14 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      gap: 5px;
     }
 
     .header-side-end {
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      gap: 5px;
     }
 
     .brand-center {
@@ -111,13 +113,13 @@
       white-space: nowrap;
     }
 
-    .btn-config {
+    .btn-config, .btn-log-top {
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid var(--line);
       color: var(--gold-hi);
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 9px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -171,6 +173,13 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       margin-bottom: 10px;
+    }
+
+    .mode-switch-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .mode-btn {
@@ -731,13 +740,140 @@
       background: linear-gradient(90deg, var(--gold), var(--ok));
       transition: width 0.5s ease;
     }
+
+    .ledger-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--gold-hi);
+    }
+
+    .stat-card span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .tx-item {
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .tx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tx-ref {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-hi);
+      direction: ltr;
+    }
+
+    .pill-ok {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .pill-pending {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-line);
+      color: #fecaca;
+    }
+
+    .tx-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tx-sub {
+      font-size: 11px;
+      color: var(--muted);
+      direction: ltr;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+
+    .tx-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tx-act-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel-2);
+      color: var(--gold-hi);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tx-act-btn.danger {
+      flex: 0 0 auto;
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--line-soft);
+      border-radius: 12px;
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="header">
       <div class="header-side-start">
-        <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إعداد النتيجة</button>
+        <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إعداد</button>
         <button type="button" class="btn-back-icon hidden" id="topBackBtn" onclick="goHome()" title="العودة للمحفظة">
           <span>→</span>
           <span>المحفظة</span>
@@ -750,7 +886,8 @@
       </div>
 
       <div class="header-side-end">
-        <span class="tag" id="headerTag">On-Chain</span>
+        <button type="button" class="btn-log-top" id="topLedgerBtn" onclick="openLedger('all')">السجل</button>
+        <span class="tag hidden" id="headerTag">On-Chain</span>
       </div>
     </header>
 
@@ -791,7 +928,41 @@
         <button type="button" class="btn-primary" onclick="saveConfig()">حفظ الإعداد</button>
         <button type="button" class="btn-clear" onclick="clearDeadline()">مسح المهلة</button>
       </div>
+      <button type="button" class="btn-secondary" onclick="resetBalances()">إعادة ضبط الأرصدة الافتراضية</button>
       <div class="saved" id="savedState">تم حفظ الإعداد بنجاح.</div>
+    </section>
+
+    <section class="panel hidden" id="ledgerPanel">
+      <div class="step-head">
+        <span>سجل التحويلات</span>
+        <span class="step-meta" id="ledgerCountLabel">0 عملية</span>
+      </div>
+
+      <div class="ledger-stats">
+        <div class="stat-card">
+          <strong id="statAll">0</strong>
+          <span>الكل</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statCompleted" style="color:#86efac">0</strong>
+          <span>مكتملة</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statPending" style="color:#fca5a5">0</strong>
+          <span>غير مكتملة</span>
+        </div>
+      </div>
+
+      <div class="mode-switch-3">
+        <button type="button" class="mode-btn active" id="tabAll" onclick="renderLedger('all')">الكل</button>
+        <button type="button" class="mode-btn" id="tabCompleted" onclick="renderLedger('completed')">المكتملة</button>
+        <button type="button" class="mode-btn" id="tabPending" onclick="renderLedger('pending')">غير المكتملة</button>
+      </div>
+
+      <div class="ledger-list" id="ledgerList"></div>
+
+      <button type="button" class="btn-secondary" onclick="clearCurrentLedgerTab()">مسح القائمة الحالية</button>
+      <button type="button" class="btn-primary" style="margin-top:8px" onclick="goHome()">العودة للمحفظة</button>
     </section>
 
     <section class="panel" id="formPanel">
@@ -940,7 +1111,8 @@
         <span id="auditTime">--:--</span>
       </div>
 
-      <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
+      <button type="button" class="btn-secondary" onclick="openLedger('pending')">عرض سجل غير المكتملة</button>
+      <button type="button" class="btn-primary" style="margin-top:8px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
       <button type="button" class="btn-secondary" onclick="goHome()">العودة للصفحة الرئيسية</button>
     </section>
 
@@ -982,7 +1154,8 @@
         <div class="row"><span>الحالة</span><span class="val gold-txt" id="compStatus">العملية قيد التنفيذ</span></div>
       </div>
 
-      <button type="button" class="btn-primary" style="margin-top:14px" onclick="goHome()">العودة للصفحة الرئيسية</button>
+      <button type="button" class="btn-secondary" onclick="openLedger('completed')">عرض سجل المكتملة</button>
+      <button type="button" class="btn-primary" style="margin-top:8px" onclick="goHome()">العودة للصفحة الرئيسية</button>
     </section>
   </main>
 
@@ -991,11 +1164,21 @@
     const DEADLINE_KEY = "smart_trader_red_deadline_v4";
     const DURATION_KEY = "smart_trader_completion_hours_v1";
     const OUTCOME_KEY = "smart_trader_post_confirm_mode_v1";
+    const BALANCES_KEY = "smart_trader_balances_v1";
+    const LEDGER_KEY = "smart_trader_transfers_ledger_v1";
     const FALLBACK_NOTICE = "أكمل إجراءات السحب الأساسية";
+
+    const DEFAULT_BALANCES = {
+      USDT: 6618758,
+      BTC: 5,
+      ETH: 50,
+      SOL: 1200,
+      BNB: 300
+    };
 
     const ASSETS = {
       USDT: {
-        balance: 6618758,
+        balance: DEFAULT_BALANCES.USDT,
         networks: [
           { code: "TRC20", meta: "Tron · ~1m" },
           { code: "BEP20", meta: "BSC · ~30s" },
@@ -1003,14 +1186,14 @@
         ]
       },
       BTC: {
-        balance: 5,
+        balance: DEFAULT_BALANCES.BTC,
         networks: [
           { code: "BTC", meta: "Bitcoin · ~15m" },
           { code: "BEP20", meta: "BSC · ~30s" }
         ]
       },
       ETH: {
-        balance: 50,
+        balance: DEFAULT_BALANCES.ETH,
         networks: [
           { code: "ERC20", meta: "Ethereum · ~3m" },
           { code: "ARBITRUM", meta: "Arbitrum · ~15s" },
@@ -1018,11 +1201,11 @@
         ]
       },
       SOL: {
-        balance: 1200,
+        balance: DEFAULT_BALANCES.SOL,
         networks: [{ code: "SOL", meta: "Solana · ~5s" }]
       },
       BNB: {
-        balance: 300,
+        balance: DEFAULT_BALANCES.BNB,
         networks: [{ code: "BEP20", meta: "BSC · ~30s" }]
       }
     };
@@ -1031,11 +1214,13 @@
     let activeNet = "TRC20";
     let transferMode = "onchain";
     let outcomeMode = localStorage.getItem(OUTCOME_KEY) === "completion" ? "completion" : "notice";
+    let activeLedgerTab = "all";
     let activeExchange = "OKX";
     let activeTx = "";
     let activeRef = "REF #ST-0000";
     let currentAddr = "";
     let currentAmt = 0;
+    let txDeducted = false;
     let timerId = null;
     let redirectId = null;
     let completionIntervalId = null;
@@ -1048,31 +1233,200 @@
       });
     }
 
+    function loadLedger() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLedger(items) {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(items));
+    }
+
+    function recordTransfer(status) {
+      const items = loadLedger();
+      const route = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
+      const entry = {
+        id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        ref: activeRef,
+        coin: activeCoin,
+        mode: transferMode,
+        route,
+        dest: currentAddr,
+        amount: currentAmt,
+        tx: activeTx,
+        status,
+        time: new Date().toLocaleString("ar-EG", {
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      };
+      items.unshift(entry);
+      saveLedger(items);
+    }
+
+    function openLedger(tab = "all") {
+      clearTimers();
+      syncHeader("ledger");
+      document.getElementById("configPanel").classList.add("hidden");
+      document.getElementById("formPanel").classList.add("hidden");
+      document.getElementById("broadcastPanel").classList.add("hidden");
+      document.getElementById("confirmPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("completionPanel").classList.add("hidden");
+      document.getElementById("ledgerPanel").classList.remove("hidden");
+      renderLedger(tab);
+    }
+
+    function renderLedger(tab = activeLedgerTab) {
+      activeLedgerTab = tab;
+      document.getElementById("tabAll").classList.toggle("active", tab === "all");
+      document.getElementById("tabCompleted").classList.toggle("active", tab === "completed");
+      document.getElementById("tabPending").classList.toggle("active", tab === "pending");
+
+      const all = loadLedger();
+      const completed = all.filter((x) => x.status === "completed");
+      const pending = all.filter((x) => x.status === "pending");
+
+      document.getElementById("statAll").textContent = String(all.length);
+      document.getElementById("statCompleted").textContent = String(completed.length);
+      document.getElementById("statPending").textContent = String(pending.length);
+
+      const list = tab === "completed" ? completed : tab === "pending" ? pending : all;
+      const tabTitle = tab === "completed" ? "مكتملة" : tab === "pending" ? "غير مكتملة" : "الكل";
+      document.getElementById("ledgerCountLabel").textContent = `${tabTitle} · ${list.length}`;
+
+      const container = document.getElementById("ledgerList");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد تحويلات في قائمة (${tabTitle}).</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const isOk = item.status === "completed";
+        const pill = isOk
+          ? `<span class="pill-ok">مكتملة</span>`
+          : `<span class="pill-pending">غير مكتملة</span>`;
+        const nextStatus = isOk ? "pending" : "completed";
+        const nextLabel = isOk ? "نقل لغير المكتملة" : "تحديد كمكتملة";
+        const safeDest = String(item.dest || "").replace(/"/g, "&quot;");
+
+        return `
+          <div class="tx-item">
+            <div class="tx-top">
+              <span class="tx-ref">${item.ref}</span>
+              ${pill}
+            </div>
+            <div class="tx-meta">
+              <strong style="direction:ltr;color:var(--gold-hi)">${Number(item.amount).toLocaleString()} ${item.coin}</strong>
+              <span style="color:var(--muted);font-size:11px">${item.route} · ${item.time}</span>
+            </div>
+            <div class="tx-sub" title="${safeDest}">${item.dest || "—"}</div>
+            <div class="tx-actions">
+              <button type="button" class="tx-act-btn" onclick="toggleLedgerStatus('${item.id}', '${nextStatus}')">${nextLabel}</button>
+              <button type="button" class="tx-act-btn danger" onclick="deleteLedgerItem('${item.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleLedgerStatus(id, nextStatus) {
+      const items = loadLedger().map((x) => (x.id === id ? { ...x, status: nextStatus } : x));
+      saveLedger(items);
+      renderLedger(activeLedgerTab);
+    }
+
+    function deleteLedgerItem(id) {
+      const items = loadLedger().filter((x) => x.id !== id);
+      saveLedger(items);
+      renderLedger(activeLedgerTab);
+    }
+
+    function clearCurrentLedgerTab() {
+      const items = loadLedger();
+      const next = activeLedgerTab === "all"
+        ? []
+        : items.filter((x) => x.status !== activeLedgerTab);
+      saveLedger(next);
+      renderLedger(activeLedgerTab);
+    }
+
+    function loadBalances() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(BALANCES_KEY) || "null");
+        if (!saved) return;
+        Object.keys(ASSETS).forEach((code) => {
+          if (typeof saved[code] === "number" && saved[code] >= 0) {
+            ASSETS[code].balance = saved[code];
+          }
+        });
+      } catch {}
+    }
+
+    function saveBalances() {
+      const snapshot = {};
+      Object.keys(ASSETS).forEach((code) => {
+        snapshot[code] = ASSETS[code].balance;
+      });
+      localStorage.setItem(BALANCES_KEY, JSON.stringify(snapshot));
+    }
+
+    function resetBalances() {
+      Object.keys(DEFAULT_BALANCES).forEach((code) => {
+        ASSETS[code].balance = DEFAULT_BALANCES[code];
+      });
+      saveBalances();
+      refreshBalance();
+      const state = document.getElementById("savedState");
+      state.textContent = "تمت إعادة ضبط الأرصدة الافتراضية.";
+      state.style.display = "block";
+      setTimeout(() => { state.style.display = "none"; }, 1200);
+    }
+
     function syncHeader(mode) {
       const noticeBtn = document.getElementById("topNoticeBtn");
+      const ledgerBtn = document.getElementById("topLedgerBtn");
       const backBtn = document.getElementById("topBackBtn");
       const tag = document.getElementById("headerTag");
 
       if (mode === "form") {
         noticeBtn.classList.remove("hidden");
+        ledgerBtn.classList.remove("hidden");
         backBtn.classList.add("hidden");
-        tag.textContent = transferMode === "uid" ? `UID · ${activeExchange}` : "On-Chain";
+        tag.classList.add("hidden");
       } else if (mode === "broadcast") {
         noticeBtn.classList.add("hidden");
+        ledgerBtn.classList.add("hidden");
         backBtn.classList.add("hidden");
+        tag.classList.remove("hidden");
         tag.textContent = "Sync";
       } else if (mode === "confirm") {
         noticeBtn.classList.add("hidden");
+        ledgerBtn.classList.remove("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = "Confirm";
+        tag.classList.add("hidden");
       } else if (mode === "completion") {
         noticeBtn.classList.add("hidden");
+        ledgerBtn.classList.remove("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = "Completion";
+        tag.classList.add("hidden");
+      } else if (mode === "ledger") {
+        noticeBtn.classList.add("hidden");
+        ledgerBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+        tag.classList.remove("hidden");
+        tag.textContent = "Log";
       } else {
         noticeBtn.classList.add("hidden");
+        ledgerBtn.classList.remove("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = "Review";
+        tag.classList.add("hidden");
       }
     }
 
@@ -1098,7 +1452,6 @@
       document.getElementById("onchainFields").classList.toggle("hidden", isUid);
       document.getElementById("uidFields").classList.toggle("hidden", !isUid);
       document.getElementById("modeMeta").textContent = isUid ? `UID (${activeExchange})` : "On-Chain";
-      syncHeader("form");
       checkAddress();
     }
 
@@ -1108,7 +1461,6 @@
         b.classList.toggle("active", b.dataset.ex === ex);
       });
       document.getElementById("modeMeta").textContent = `UID (${activeExchange})`;
-      syncHeader("form");
       checkAddress();
     }
 
@@ -1266,6 +1618,7 @@
       }
 
       const state = document.getElementById("savedState");
+      state.textContent = "تم حفظ الإعداد بنجاح.";
       state.style.display = "block";
       setTimeout(() => {
         state.style.display = "none";
@@ -1299,6 +1652,7 @@
       clearTimers();
       clearCompletionTimer();
       completionEndTime = 0;
+      txDeducted = false;
 
       const isUid = transferMode === "uid";
       const addr = isUid
@@ -1319,6 +1673,11 @@
         hint.className = "hint err";
         return;
       }
+      if (amt > ASSETS[activeCoin].balance) {
+        hint.textContent = `المبلغ يتجاوز الرصيد المتاح (${ASSETS[activeCoin].balance.toLocaleString()} ${activeCoin}).`;
+        hint.className = "hint err";
+        return;
+      }
       hint.textContent = "";
       hint.className = "hint";
 
@@ -1328,6 +1687,7 @@
       activeRef = makeCaseRef();
       syncHeader("broadcast");
       document.getElementById("configPanel").classList.add("hidden");
+      document.getElementById("ledgerPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.add("hidden");
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
@@ -1379,9 +1739,17 @@
     }
 
     function openConfiguredOutcome() {
+      if (!txDeducted && currentAmt > 0) {
+        ASSETS[activeCoin].balance = Math.max(0, ASSETS[activeCoin].balance - currentAmt);
+        txDeducted = true;
+        saveBalances();
+        refreshBalance();
+      }
       if (outcomeMode === "completion") {
+        recordTransfer("completed");
         openCompletionScreen();
       } else {
+        recordTransfer("pending");
         openFinalResult();
       }
     }
@@ -1391,6 +1759,7 @@
       syncHeader("result");
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("completionPanel").classList.add("hidden");
+      document.getElementById("ledgerPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.remove("hidden");
 
       const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
@@ -1460,6 +1829,7 @@
       syncHeader("completion");
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("ledgerPanel").classList.add("hidden");
       document.getElementById("completionPanel").classList.remove("hidden");
 
       const hours = Math.max(0.1, Number(localStorage.getItem(DURATION_KEY)) || 5);
@@ -1492,9 +1862,11 @@
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("configPanel").classList.add("hidden");
+      document.getElementById("ledgerPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.remove("hidden");
     }
 
+    loadBalances();
     applyOutcomeUi();
     renderCoins();
     renderNets();

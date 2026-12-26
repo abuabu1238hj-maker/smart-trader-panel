@@ -53,7 +53,7 @@
 
     .header {
       display: grid;
-      grid-template-columns: 82px 1fr 82px;
+      grid-template-columns: 92px 1fr 92px;
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
@@ -262,7 +262,7 @@
       outline: none;
     }
 
-    textarea, input[type="datetime-local"] {
+    textarea, input[type="datetime-local"], input[type="number"].cfg-num {
       background: var(--bg);
       border: 1px solid var(--line-soft);
       border-radius: 11px;
@@ -270,7 +270,7 @@
       resize: vertical;
     }
 
-    input[type="datetime-local"]:focus, textarea:focus {
+    input[type="datetime-local"]:focus, textarea:focus, input[type="number"].cfg-num:focus {
       border-color: var(--gold);
     }
 
@@ -522,6 +522,18 @@
       margin-bottom: 12px;
     }
 
+    .badge-amber {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--gold-hi);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
     .alert-red {
       background: var(--err-bg);
       border: 1px solid var(--err-line);
@@ -639,6 +651,9 @@
       text-overflow: ellipsis;
     }
 
+    .val.ok-txt { color: #86efac; }
+    .val.gold-txt { color: var(--gold-hi); }
+
     .mini-copy {
       background: var(--panel-2);
       border: 1px solid var(--line-soft);
@@ -666,13 +681,63 @@
       color: var(--ok);
       display: none;
     }
+
+    .timer-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      margin: 12px 0 14px;
+    }
+
+    .timer-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .timer-clock {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--gold-hi);
+      direction: ltr;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-units {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      direction: ltr;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .timer-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .timer-bar > i {
+      display: block;
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, var(--gold), var(--ok));
+      transition: width 0.5s ease;
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="header">
       <div class="header-side-start">
-        <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إشعار المطلوب</button>
+        <button type="button" class="btn-config" id="topNoticeBtn" onclick="toggleConfig()">إعداد النتيجة</button>
         <button type="button" class="btn-back-icon hidden" id="topBackBtn" onclick="goHome()" title="العودة للمحفظة">
           <span>→</span>
           <span>المحفظة</span>
@@ -691,27 +756,42 @@
 
     <section class="panel hidden" id="configPanel">
       <div class="step-head">
-        <span>إعداد إشعار المطلوب</span>
+        <span>إعداد ما يظهر بعد التأكيد</span>
         <span class="step-meta">يُحفظ محلياً</span>
       </div>
 
-      <div class="step-head" style="margin-top:4px">
-        <span>1. نص المطلوب</span>
-        <span class="step-meta">مطلوب</span>
+      <div class="mode-switch" style="margin-top:4px;margin-bottom:12px">
+        <button type="button" class="mode-btn active" id="outcomeNoticeBtn" onclick="setOutcomeMode('notice')">المطلوب فقط</button>
+        <button type="button" class="mode-btn" id="outcomeCompletionBtn" onclick="setOutcomeMode('completion')">الاكتمال والوقت فقط</button>
       </div>
-      <textarea id="noticeArea" rows="2" placeholder="مثال: أكمل إجراءات السحب الأساسية"></textarea>
 
-      <div class="step-head" style="margin-top:12px">
-        <span>2. المهلة (التاريخ والساعة)</span>
-        <span class="step-meta">اختياري</span>
+      <div id="noticeConfigGroup">
+        <div class="step-head">
+          <span>1. نص المطلوب</span>
+          <span class="step-meta">مطلوب</span>
+        </div>
+        <textarea id="noticeArea" rows="2" placeholder="مثال: أكمل إجراءات السحب الأساسية"></textarea>
+
+        <div class="step-head" style="margin-top:12px">
+          <span>2. المهلة (التاريخ والساعة)</span>
+          <span class="step-meta">اختياري</span>
+        </div>
+        <input type="datetime-local" id="deadlineInput" dir="ltr" />
       </div>
-      <input type="datetime-local" id="deadlineInput" dir="ltr" />
+
+      <div id="completionConfigGroup" class="hidden">
+        <div class="step-head">
+          <span>مدة إكمال العملية (بالساعات)</span>
+          <span class="step-meta">افتراضي: 5 ساعات</span>
+        </div>
+        <input type="number" class="cfg-num" id="durationHoursInput" dir="ltr" min="0.1" max="168" step="0.5" placeholder="5" />
+      </div>
 
       <div class="config-actions">
-        <button type="button" class="btn-primary" onclick="saveConfig()">حفظ الإشعار</button>
+        <button type="button" class="btn-primary" onclick="saveConfig()">حفظ الإعداد</button>
         <button type="button" class="btn-clear" onclick="clearDeadline()">مسح المهلة</button>
       </div>
-      <div class="saved" id="savedState">تم حفظ الإشعار بنجاح.</div>
+      <div class="saved" id="savedState">تم حفظ الإعداد بنجاح.</div>
     </section>
 
     <section class="panel" id="formPanel">
@@ -812,7 +892,7 @@
         </div>
       </div>
 
-      <button type="button" class="btn-confirm-full" onclick="openFinalResult()">تأكيد</button>
+      <button type="button" class="btn-confirm-full" onclick="openConfiguredOutcome()">تأكيد</button>
     </section>
 
     <section class="panel hidden" id="resultPanel">
@@ -863,11 +943,54 @@
       <button type="button" class="btn-primary" style="margin-top:14px" onclick="beginBroadcast()">أعد السحب بعد إكمال المطلوب</button>
       <button type="button" class="btn-secondary" onclick="goHome()">العودة للصفحة الرئيسية</button>
     </section>
+
+    <section class="panel hidden" id="completionPanel">
+      <div class="center" style="padding-bottom:6px">
+        <span class="badge-amber">تم استقبال الطلب · قيد الاكتمال</span>
+        <div style="font-size:17px;font-weight:900;color:var(--gold-hi)">متابعة اكتمال العملية</div>
+        <div class="step-meta" style="margin-top:4px">يرجى الانتظار حتى انتهاء المؤقت المحدد للتحويل.</div>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-caption">مؤشر التوقيت المتبقي لإكمال العملية</div>
+        <div class="timer-clock" id="completionClock">05:00:00</div>
+        <div class="timer-units">
+          <span>ساعة</span>
+          <span>دقيقة</span>
+          <span>ثانية</span>
+        </div>
+        <div class="timer-bar"><i id="completionBar"></i></div>
+      </div>
+
+      <div class="details-bar">
+        <span class="details-title">تفاصيل محفظة المستلم</span>
+        <span class="details-case" id="compRef">REF #ST-0000</span>
+      </div>
+
+      <div class="rows">
+        <div class="row"><span>نوع الوجهة</span><span class="val gold-txt" id="compType"></span></div>
+        <div class="row"><span>الشبكة / المنصة</span><span class="val" id="compRoute"></span></div>
+        <div class="row">
+          <span>محفظة / UID المستلم</span>
+          <span class="val-group">
+            <span class="val" id="compDest"></span>
+            <button type="button" class="mini-copy" onclick="copyText(currentAddr, this)">نسخ</button>
+          </span>
+        </div>
+        <div class="row"><span>المبلغ المستحق</span><span class="val ok-txt" id="compAmount"></span></div>
+        <div class="row"><span>وقت بدء التوقيت</span><span class="val" id="compStarted"></span></div>
+        <div class="row"><span>الحالة</span><span class="val gold-txt" id="compStatus">العملية قيد التنفيذ</span></div>
+      </div>
+
+      <button type="button" class="btn-primary" style="margin-top:14px" onclick="goHome()">العودة للصفحة الرئيسية</button>
+    </section>
   </main>
 
   <script>
     const NOTICE_KEY = "smart_trader_red_notice_v4";
     const DEADLINE_KEY = "smart_trader_red_deadline_v4";
+    const DURATION_KEY = "smart_trader_completion_hours_v1";
+    const OUTCOME_KEY = "smart_trader_post_confirm_mode_v1";
     const FALLBACK_NOTICE = "أكمل إجراءات السحب الأساسية";
 
     const ASSETS = {
@@ -907,12 +1030,17 @@
     let activeCoin = "USDT";
     let activeNet = "TRC20";
     let transferMode = "onchain";
+    let outcomeMode = localStorage.getItem(OUTCOME_KEY) === "completion" ? "completion" : "notice";
     let activeExchange = "OKX";
     let activeTx = "";
+    let activeRef = "REF #ST-0000";
     let currentAddr = "";
     let currentAmt = 0;
     let timerId = null;
     let redirectId = null;
+    let completionIntervalId = null;
+    let completionEndTime = 0;
+    let completionTotalMs = 5 * 3600 * 1000;
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -937,11 +1065,29 @@
         noticeBtn.classList.add("hidden");
         backBtn.classList.remove("hidden");
         tag.textContent = "Confirm";
+      } else if (mode === "completion") {
+        noticeBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+        tag.textContent = "Completion";
       } else {
         noticeBtn.classList.add("hidden");
         backBtn.classList.remove("hidden");
-        tag.textContent = transferMode === "uid" ? `UID · ${activeExchange}` : "On-Chain";
+        tag.textContent = "Review";
       }
+    }
+
+    function applyOutcomeUi() {
+      const isCompletion = outcomeMode === "completion";
+      document.getElementById("outcomeNoticeBtn").classList.toggle("active", !isCompletion);
+      document.getElementById("outcomeCompletionBtn").classList.toggle("active", isCompletion);
+      document.getElementById("noticeConfigGroup").classList.toggle("hidden", isCompletion);
+      document.getElementById("completionConfigGroup").classList.toggle("hidden", !isCompletion);
+    }
+
+    function setOutcomeMode(mode) {
+      outcomeMode = mode === "completion" ? "completion" : "notice";
+      localStorage.setItem(OUTCOME_KEY, outcomeMode);
+      applyOutcomeUi();
     }
 
     function setTransferMode(mode) {
@@ -974,6 +1120,13 @@
       if (redirectId) {
         clearTimeout(redirectId);
         redirectId = null;
+      }
+    }
+
+    function clearCompletionTimer() {
+      if (completionIntervalId) {
+        clearInterval(completionIntervalId);
+        completionIntervalId = null;
       }
     }
 
@@ -1087,6 +1240,8 @@
       const panel = document.getElementById("configPanel");
       document.getElementById("noticeArea").value = localStorage.getItem(NOTICE_KEY) || "";
       document.getElementById("deadlineInput").value = localStorage.getItem(DEADLINE_KEY) || "";
+      document.getElementById("durationHoursInput").value = localStorage.getItem(DURATION_KEY) || "5";
+      applyOutcomeUi();
       panel.classList.toggle("hidden");
     }
 
@@ -1098,8 +1253,12 @@
     function saveConfig() {
       const txt = document.getElementById("noticeArea").value.trim();
       const deadline = document.getElementById("deadlineInput").value.trim();
+      const hoursRaw = Number(document.getElementById("durationHoursInput").value);
+      const validHours = hoursRaw > 0 && hoursRaw <= 168 ? hoursRaw : 5;
 
+      localStorage.setItem(OUTCOME_KEY, outcomeMode);
       localStorage.setItem(NOTICE_KEY, txt || FALLBACK_NOTICE);
+      localStorage.setItem(DURATION_KEY, String(validHours));
       if (deadline) {
         localStorage.setItem(DEADLINE_KEY, deadline);
       } else {
@@ -1138,6 +1297,9 @@
 
     function beginBroadcast() {
       clearTimers();
+      clearCompletionTimer();
+      completionEndTime = 0;
+
       const isUid = transferMode === "uid";
       const addr = isUid
         ? document.getElementById("uidInput").value.trim()
@@ -1163,11 +1325,13 @@
       currentAddr = addr;
       currentAmt = amt;
       activeTx = makeTx();
+      activeRef = makeCaseRef();
       syncHeader("broadcast");
       document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.add("hidden");
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("completionPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.remove("hidden");
       document.getElementById("confirmBanner").classList.add("hidden");
 
@@ -1214,9 +1378,19 @@
       addrEl.title = addr;
     }
 
+    function openConfiguredOutcome() {
+      if (outcomeMode === "completion") {
+        openCompletionScreen();
+      } else {
+        openFinalResult();
+      }
+    }
+
     function openFinalResult() {
+      clearCompletionTimer();
       syncHeader("result");
       document.getElementById("confirmPanel").classList.add("hidden");
+      document.getElementById("completionPanel").classList.add("hidden");
       document.getElementById("resultPanel").classList.remove("hidden");
 
       const mainText = localStorage.getItem(NOTICE_KEY) || FALLBACK_NOTICE;
@@ -1237,7 +1411,7 @@
       }
 
       const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
-      document.getElementById("caseCode").textContent = makeCaseRef();
+      document.getElementById("caseCode").textContent = activeRef;
       document.getElementById("outCoin").textContent = activeCoin;
       document.getElementById("outNet").textContent = routeLabel;
       document.getElementById("outAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
@@ -1254,16 +1428,74 @@
         new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     }
 
+    function formatHms(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function tickCompletionClock() {
+      const rem = Math.max(0, completionEndTime - Date.now());
+      const clock = document.getElementById("completionClock");
+      const bar = document.getElementById("completionBar");
+      const status = document.getElementById("compStatus");
+
+      clock.textContent = formatHms(rem);
+      const pct = completionTotalMs > 0 ? Math.max(0, Math.min(100, (rem / completionTotalMs) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+
+      if (rem <= 0) {
+        status.textContent = "اكتمل المؤقت الزمني";
+        status.className = "val ok-txt";
+        clearCompletionTimer();
+      } else {
+        status.textContent = "العملية قيد التنفيذ";
+        status.className = "val gold-txt";
+      }
+    }
+
+    function openCompletionScreen() {
+      syncHeader("completion");
+      document.getElementById("confirmPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("completionPanel").classList.remove("hidden");
+
+      const hours = Math.max(0.1, Number(localStorage.getItem(DURATION_KEY)) || 5);
+      completionTotalMs = hours * 3600 * 1000;
+      if (!completionEndTime || completionEndTime <= Date.now()) {
+        completionEndTime = Date.now() + completionTotalMs;
+      }
+
+      const routeLabel = transferMode === "uid" ? `UID · ${activeExchange}` : activeNet;
+      document.getElementById("compRef").textContent = activeRef;
+      document.getElementById("compType").textContent = transferMode === "uid" ? "إيداع UID" : "On-Chain";
+      document.getElementById("compRoute").textContent = routeLabel;
+      document.getElementById("compDest").textContent = currentAddr || "—";
+      document.getElementById("compDest").title = currentAddr || "";
+      document.getElementById("compAmount").textContent = `${currentAmt.toLocaleString()} ${activeCoin}`;
+      document.getElementById("compStarted").textContent =
+        new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+
+      clearCompletionTimer();
+      tickCompletionClock();
+      completionIntervalId = setInterval(tickCompletionClock, 1000);
+    }
+
     function goHome() {
       clearTimers();
+      clearCompletionTimer();
       syncHeader("form");
       document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("completionPanel").classList.add("hidden");
       document.getElementById("confirmPanel").classList.add("hidden");
       document.getElementById("broadcastPanel").classList.add("hidden");
       document.getElementById("configPanel").classList.add("hidden");
       document.getElementById("formPanel").classList.remove("hidden");
     }
 
+    applyOutcomeUi();
     renderCoins();
     renderNets();
     refreshBalance();
@@ -1271,4 +1503,3 @@
   </script>
 </body>
 </html>
-```[cite: 5]

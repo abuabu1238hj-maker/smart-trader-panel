@@ -261,7 +261,7 @@
       border-color: var(--gold);
     }
 
-    input, textarea {
+    input, textarea, select.cfg-select {
       width: 100%;
       background: transparent;
       border: none;
@@ -271,7 +271,7 @@
       outline: none;
     }
 
-    textarea, input[type="datetime-local"], input[type="number"].cfg-num {
+    textarea, input[type="datetime-local"], input[type="number"].cfg-num, select.cfg-select {
       background: var(--bg);
       border: 1px solid var(--line-soft);
       border-radius: 11px;
@@ -279,8 +279,52 @@
       resize: vertical;
     }
 
-    input[type="datetime-local"]:focus, textarea:focus, input[type="number"].cfg-num:focus {
+    input[type="datetime-local"]:focus, textarea:focus, input[type="number"].cfg-num:focus, select.cfg-select:focus {
       border-color: var(--gold);
+    }
+
+    .bal-editor {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+    }
+
+    .bal-grid {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bal-ops {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .bal-op-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--gold-hi);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bal-op-btn.plus {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .bal-op-btn.minus {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
     }
 
     .btn-paste {
@@ -924,11 +968,33 @@
         <input type="number" class="cfg-num" id="durationHoursInput" dir="ltr" min="0.1" max="168" step="0.5" placeholder="5" />
       </div>
 
+      <div class="bal-editor">
+        <div class="step-head" style="margin-bottom:6px">
+          <span>تعديل الرصيد يدوياً (زيادة / إنقاص)</span>
+          <span class="step-meta" id="balEditorCurrent">0</span>
+        </div>
+        <div class="bal-grid">
+          <select class="cfg-select" id="balCoinSelect" onchange="syncBalanceEditor()">
+            <option value="USDT">USDT</option>
+            <option value="BTC">BTC</option>
+            <option value="ETH">ETH</option>
+            <option value="SOL">SOL</option>
+            <option value="BNB">BNB</option>
+          </select>
+          <input type="number" class="cfg-num" id="balValueInput" dir="ltr" min="0" step="any" placeholder="أدخل القيمة" />
+        </div>
+        <div class="bal-ops">
+          <button type="button" class="bal-op-btn plus" onclick="adjustBalance('add')">+ زيادة</button>
+          <button type="button" class="bal-op-btn minus" onclick="adjustBalance('sub')">- إنقاص</button>
+          <button type="button" class="bal-op-btn" onclick="adjustBalance('set')">تعيين مباشر</button>
+        </div>
+      </div>
+
       <div class="config-actions">
         <button type="button" class="btn-primary" onclick="saveConfig()">حفظ الإعداد</button>
         <button type="button" class="btn-clear" onclick="clearDeadline()">مسح المهلة</button>
       </div>
-      <button type="button" class="btn-secondary" onclick="resetBalances()">إعادة ضبط الأرصدة الافتراضية</button>
+      <button type="button" class="btn-secondary" onclick="resetBalances()">إعادة ضبط الأرصدة الافتراضية (اختياري)</button>
       <div class="saved" id="savedState">تم حفظ الإعداد بنجاح.</div>
     </section>
 
@@ -1233,6 +1299,44 @@
       });
     }
 
+    function showConfigFeedback(msg) {
+      const state = document.getElementById("savedState");
+      state.textContent = msg;
+      state.style.display = "block";
+      setTimeout(() => { state.style.display = "none"; }, 1400);
+    }
+
+    function syncBalanceEditor() {
+      const coin = document.getElementById("balCoinSelect").value;
+      const cur = ASSETS[coin]?.balance ?? 0;
+      document.getElementById("balEditorCurrent").textContent = `الحالي: ${cur.toLocaleString()} ${coin}`;
+    }
+
+    function adjustBalance(op) {
+      const coin = document.getElementById("balCoinSelect").value;
+      const raw = Number(document.getElementById("balValueInput").value);
+      if (Number.isNaN(raw) || raw < 0) {
+        showConfigFeedback("أدخل رقماً صحيحاً أكبر من أو يساوي صفر.");
+        return;
+      }
+
+      const current = ASSETS[coin].balance;
+      if (op === "add") {
+        ASSETS[coin].balance = current + raw;
+      } else if (op === "sub") {
+        ASSETS[coin].balance = Math.max(0, current - raw);
+      } else {
+        ASSETS[coin].balance = raw;
+      }
+
+      saveBalances();
+      syncBalanceEditor();
+      if (coin === activeCoin) {
+        refreshBalance();
+      }
+      showConfigFeedback(`تم تحديث رصيد ${coin} إلى ${ASSETS[coin].balance.toLocaleString()}.`);
+    }
+
     function loadLedger() {
       try {
         const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]");
@@ -1383,10 +1487,8 @@
       });
       saveBalances();
       refreshBalance();
-      const state = document.getElementById("savedState");
-      state.textContent = "تمت إعادة ضبط الأرصدة الافتراضية.";
-      state.style.display = "block";
-      setTimeout(() => { state.style.display = "none"; }, 1200);
+      syncBalanceEditor();
+      showConfigFeedback("تمت إعادة ضبط الأرصدة الافتراضية.");
     }
 
     function syncHeader(mode) {
@@ -1406,16 +1508,6 @@
         backBtn.classList.add("hidden");
         tag.classList.remove("hidden");
         tag.textContent = "Sync";
-      } else if (mode === "confirm") {
-        noticeBtn.classList.add("hidden");
-        ledgerBtn.classList.remove("hidden");
-        backBtn.classList.remove("hidden");
-        tag.classList.add("hidden");
-      } else if (mode === "completion") {
-        noticeBtn.classList.add("hidden");
-        ledgerBtn.classList.remove("hidden");
-        backBtn.classList.remove("hidden");
-        tag.classList.add("hidden");
       } else if (mode === "ledger") {
         noticeBtn.classList.add("hidden");
         ledgerBtn.classList.add("hidden");
@@ -1593,6 +1685,9 @@
       document.getElementById("noticeArea").value = localStorage.getItem(NOTICE_KEY) || "";
       document.getElementById("deadlineInput").value = localStorage.getItem(DEADLINE_KEY) || "";
       document.getElementById("durationHoursInput").value = localStorage.getItem(DURATION_KEY) || "5";
+      document.getElementById("balCoinSelect").value = activeCoin;
+      document.getElementById("balValueInput").value = "";
+      syncBalanceEditor();
       applyOutcomeUi();
       panel.classList.toggle("hidden");
     }
@@ -1617,13 +1712,10 @@
         localStorage.removeItem(DEADLINE_KEY);
       }
 
-      const state = document.getElementById("savedState");
-      state.textContent = "تم حفظ الإعداد بنجاح.";
-      state.style.display = "block";
+      showConfigFeedback("تم حفظ الإعداد بنجاح.");
       setTimeout(() => {
-        state.style.display = "none";
         document.getElementById("configPanel").classList.add("hidden");
-      }, 800);
+      }, 700);
     }
 
     function formatDeadline(raw) {
@@ -1871,6 +1963,7 @@
     renderCoins();
     renderNets();
     refreshBalance();
+    syncBalanceEditor();
     syncHeader("form");
   </script>
 </body>
